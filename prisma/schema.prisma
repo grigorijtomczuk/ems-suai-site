@@ -1,0 +1,61 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id       Int    @id @default(autoincrement())
+  login    String @unique
+  password String
+
+  @@map("user")
+}
+
+model News {
+  id        Int       @id @default(autoincrement())
+  title     String    @unique
+  text      String
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime? @default(now()) @map("updated_at")
+
+  tags   Tag[]
+  images Image[]
+
+  @@map("news")
+}
+
+model Tag {
+  id   Int    @id @default(autoincrement())
+  news News[]
+
+  @@map("tag")
+}
+
+model Project {
+  id            Int       @id @default(autoincrement())
+  title         String    @unique
+  text          String
+  showcaseImage Bytes     @map("showcase_image")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime? @default(now()) @map("updated_at")
+
+  images Image[]
+
+  @@map("project")
+}
+
+model Image {
+  id        Int   @id @default(autoincrement())
+  image     Bytes
+  projectID Int   @map("fk_project_id")
+  newsID    Int   @map("fk_news_id")
+
+  project Project @relation(fields: [projectID], references: [id])
+  news    News    @relation(fields: [newsID], references: [id])
+
+  @@map("image")
+}

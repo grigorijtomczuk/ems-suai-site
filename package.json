@@ -9,6 +9,9 @@
     "postinstall": "nuxt prepare",
     "preview": "nuxt preview"
   },
+  "dependencies": {
+    "sass": "^1.70.0"
+  },
   "devDependencies": {
     "nuxt": "^3.9.3",
     "typescript": "^5.3.3",

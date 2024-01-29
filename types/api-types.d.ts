@@ -7,41 +7,37 @@ interface IUser {
 interface ITag {
   id: number;
   name: string;
+  news: INews[];
 }
 
 interface IImage {
   id: number;
-  image: Blob;
-}
-
-interface INewsImage extends IImage {
-  newsID: number;
-}
-
-interface IProjectImage extends IImage {
-  projectID: number;
+  image: Buffer;
+  news?: INews[];
+  projects?: IProject[];
 }
 
 interface INews {
   id: number;
   title: string;
   text: string;
-  createdAt: Date;
-  updatedAt: Date;
-  imageIDs: number[];
   tags: ITag[];
+  images: IImage[];
+  createdAt: Date;
+  updatedAt?: Date;
 }
 
 interface IProject {
   id: number;
   title: string;
   text: string;
+  showcaseImage?: IImage;
+  images: IImage[];
   createdAt: Date;
-  updatedAt: Date;
-  showcaseImageID: number;
-  imageIDs: number[];
+  updatedAt?: Date;
 }
 
+// setResponseStatus(event, <code>)?
 interface IResponseStatusCode {
   status: number;
   message: string;
@@ -72,4 +68,51 @@ interface IGetAllProjectsResponse extends IResponseStatusCode {
   projects: IProject[];
 }
 
-// TODO: requests/responses
+interface IGetUserByIdRequest {
+  id: number;
+}
+interface IGetUserByLoginRequest {
+  login: string;
+}
+interface IGetUserResponse extends IResponseStatusCode {
+  user: IUser;
+}
+
+interface IGetTagByIdRequest {
+  id: number;
+}
+interface IGetTagByNameRequest {
+  name: string;
+}
+interface IGetTagResponse extends IResponseStatusCode {
+  tag: ITag;
+}
+
+interface IGetImageByIdRequest {
+  id: number;
+}
+interface IGetImageResponse extends IResponseStatusCode {
+  image: IImage;
+}
+
+interface IGetNewsByIdRequest {
+  id: number;
+}
+interface IGetNewsByTitleRequest {
+  title: string;
+}
+interface IGetNewsResponse extends IResponseStatusCode {
+  news: INews;
+}
+
+interface IGetProjectByIdRequest {
+  id: number;
+}
+interface IGetProjectByTitleRequest {
+  title: string;
+}
+interface IGetProjectResponse extends IResponseStatusCode {
+  project: IProject;
+}
+
+// TODO: create update delete requests/responses

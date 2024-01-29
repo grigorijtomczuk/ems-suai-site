@@ -18,6 +18,26 @@ model User {
   @@map("user")
 }
 
+model Tag {
+  id   Int    @id @default(autoincrement())
+  name String @unique
+  news News[]
+
+  @@map("tag")
+}
+
+model Image {
+  id        Int   @id @default(autoincrement())
+  image     Bytes
+  projectID Int   @map("fk_project_id")
+  newsID    Int   @map("fk_news_id")
+
+  news    News    @relation(fields: [newsID], references: [id])
+  project Project @relation(fields: [projectID], references: [id])
+
+  @@map("image")
+}
+
 model News {
   id        Int       @id @default(autoincrement())
   title     String    @unique
@@ -31,13 +51,6 @@ model News {
   @@map("news")
 }
 
-model Tag {
-  id   Int    @id @default(autoincrement())
-  news News[]
-
-  @@map("tag")
-}
-
 model Project {
   id            Int       @id @default(autoincrement())
   title         String    @unique
@@ -49,16 +62,4 @@ model Project {
   images Image[]
 
   @@map("project")
-}
-
-model Image {
-  id        Int   @id @default(autoincrement())
-  image     Bytes
-  projectID Int   @map("fk_project_id")
-  newsID    Int   @map("fk_news_id")
-
-  project Project @relation(fields: [projectID], references: [id])
-  news    News    @relation(fields: [newsID], references: [id])
-
-  @@map("image")
 }

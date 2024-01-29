@@ -27,54 +27,34 @@ model Tag {
 }
 
 model Image {
-  id           Int           @id @default(autoincrement())
-  image        Bytes
-  newsImage    NewsImage?
-  projectImage ProjectImage?
+  id       Int       @id @default(autoincrement())
+  image    Bytes
+  news     News[]
+  projects Project[]
 
   @@map("image")
 }
 
-model NewsImage {
-  image   Image @relation(fields: [imageId], references: [id])
-  imageId Int   @unique @map("fk_image_id")
-  news    News  @relation(fields: [newsId], references: [id])
-  newsId  Int   @unique @map("fk_news_id")
-
-  @@id([newsId, imageId])
-  @@map("news_image")
-}
-
-model ProjectImage {
-  image     Image   @relation(fields: [imageId], references: [id])
-  imageId   Int     @unique @map("fk_image_id")
-  project   Project @relation(fields: [projectId], references: [id])
-  projectId Int     @unique @map("fk_project_id")
-
-  @@id([projectId, imageId])
-  @@map("project_image")
-}
-
 model News {
-  id        Int         @id @default(autoincrement())
-  title     String      @unique
+  id        Int       @id @default(autoincrement())
+  title     String    @unique
   text      String
-  createdAt DateTime    @default(now()) @map("created_at")
-  updatedAt DateTime?   @default(now()) @map("updated_at")
   tags      Tag[]
-  images    NewsImage[]
+  images    Image[]
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime? @default(now()) @map("updated_at")
 
   @@map("news")
 }
 
 model Project {
-  id            Int            @id @default(autoincrement())
-  title         String         @unique
+  id            Int       @id @default(autoincrement())
+  title         String    @unique
   text          String
-  createdAt     DateTime       @default(now()) @map("created_at")
-  updatedAt     DateTime?      @default(now()) @map("updated_at")
-  showcaseImage Bytes          @map("showcase_image")
-  images        ProjectImage[]
+  showcaseImage Bytes?    @map("showcase_image")
+  images        Image[]
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime? @default(now()) @map("updated_at")
 
   @@map("project")
 }

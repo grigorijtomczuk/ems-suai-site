@@ -11,7 +11,7 @@ interface ITag {
 
 interface IImage {
   id: number;
-  image: ArrayBuffer; // ArrayBuffer?
+  image: Blob;
 }
 
 interface INewsImage extends IImage {
@@ -47,9 +47,29 @@ interface IResponseStatusCode {
   message: string;
 }
 
+interface IGetAllUsersRequest {}
+interface IGetAllUsersResponse extends IResponseStatusCode {
+  users: IUser[];
+}
+
+interface IGetAllTagsRequest {}
+interface IGetAllTagsResponse extends IResponseStatusCode {
+  tags: ITag[];
+}
+
+interface IGetAllImagesRequest {}
+interface IGetAllImagesResponse extends IResponseStatusCode {
+  images: IImage[];
+}
+
 interface IGetAllNewsRequest {}
 interface IGetAllNewsResponse extends IResponseStatusCode {
   news: INews[];
 }
 
-// requests/responses
+interface IGetAllProjectsRequest {}
+interface IGetAllProjectsResponse extends IResponseStatusCode {
+  projects: IProject[];
+}
+
+// TODO: requests/responses

@@ -39,7 +39,7 @@ export interface IProject {
 }
 
 // setResponseStatus(event, <code>)?
-export interface IResponseStatusCode {
+interface IResponseStatusCode {
   status: StatusCode;
   message: keyof typeof StatusCode;
 }
@@ -168,10 +168,52 @@ export interface ICreateProjectResponse extends IResponseStatusCode {
 
 // ---- Update ----
 
+export interface IUpdateUserRequest {
+  login: string | null;
+  password: string | null;
+}
+export interface IUpdateUserResponse extends IResponseStatusCode {
+  user: IUser;
+}
+
+export interface IUpdateTagRequest {
+  name: string;
+}
+export interface IUpdateTagResponse extends IResponseStatusCode {
+  tag: ITag;
+}
+
+export interface IUpdateImageRequest {
+  image: Buffer;
+}
+export interface IUpdateImageResponse extends IResponseStatusCode {
+  image: IImage;
+}
+
+export interface IUpdateNewsRequest {
+  title: string | null;
+  text: string | null;
+  tagIds: number[];
+  imageIds: number[];
+}
+export interface IUpdateNewsResponse extends IResponseStatusCode {
+  news: INews;
+}
+
+export interface IUpdateProjectRequest {
+  title: string | null;
+  text: string | null;
+  showcaseImageId: number | null;
+  imageIds: number[];
+}
+export interface IUpdateProjectResponse extends IResponseStatusCode {
+  project: IProject;
+}
+
 // ----------------
 
 // ---- Delete ----
 
 // ----------------
 
-// TODO: create update delete requests/responses
+// TODO: delete requests/responses

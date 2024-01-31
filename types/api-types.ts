@@ -1,0 +1,135 @@
+import StatusCode from "status-code-enum";
+
+// readonly?
+
+export interface IUser {
+  id: number;
+  login: string;
+  password: string;
+}
+
+export interface ITag {
+  id: number;
+  name: string;
+}
+
+export interface IImage {
+  id: number;
+  image: Buffer;
+}
+
+export interface INews {
+  id: number;
+  title: string;
+  text: string;
+  tagIds: number[];
+  imageIds: number[];
+  createdAt: Date;
+  updatedAt: Date | null;
+}
+
+export interface IProject {
+  id: number;
+  title: string;
+  text: string;
+  showcaseImageId: number | null;
+  imageIds: number[];
+  createdAt: Date;
+  updatedAt: Date | null;
+}
+
+// setResponseStatus(event, <code>)?
+export interface IResponseStatusCode {
+  status: StatusCode;
+  message: keyof typeof StatusCode;
+}
+
+// ---- Get ----
+
+export interface IGetAllUsersRequest {}
+export interface IGetAllUsersResponse extends IResponseStatusCode {
+  users: IUser[];
+}
+
+export interface IGetAllTagsRequest {}
+export interface IGetAllTagsResponse extends IResponseStatusCode {
+  tags: ITag[];
+}
+
+export interface IGetAllImagesRequest {}
+export interface IGetAllImagesResponse extends IResponseStatusCode {
+  images: IImage[];
+}
+
+export interface IGetAllNewsRequest {}
+export interface IGetAllNewsResponse extends IResponseStatusCode {
+  news: INews[];
+}
+
+export interface IGetAllProjectsRequest {}
+export interface IGetAllProjectsResponse extends IResponseStatusCode {
+  projects: IProject[];
+}
+
+export interface IGetUserByIdRequest {
+  id: number;
+}
+export interface IGetUserByLoginRequest {
+  login: string;
+}
+export interface IGetUserResponse extends IResponseStatusCode {
+  user: IUser;
+}
+
+export interface IGetTagByIdRequest {
+  id: number;
+}
+export interface IGetTagByNameRequest {
+  name: string;
+}
+export interface IGetTagResponse extends IResponseStatusCode {
+  tag: ITag;
+}
+
+export interface IGetImageByIdRequest {
+  id: number;
+}
+export interface IGetImageResponse extends IResponseStatusCode {
+  image: IImage;
+}
+
+export interface IGetNewsByIdRequest {
+  id: number;
+}
+export interface IGetNewsByTitleRequest {
+  title: string;
+}
+export interface IGetNewsResponse extends IResponseStatusCode {
+  news: INews;
+}
+
+export interface IGetProjectByIdRequest {
+  id: number;
+}
+export interface IGetProjectByTitleRequest {
+  title: string;
+}
+export interface IGetProjectResponse extends IResponseStatusCode {
+  project: IProject;
+}
+
+// -------------
+
+// ---- Create ----
+
+// ----------------
+
+// ---- Update ----
+
+// ----------------
+
+// ---- Delete ----
+
+// ----------------
+
+// TODO: create update delete requests/responses

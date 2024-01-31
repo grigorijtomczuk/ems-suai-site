@@ -214,6 +214,51 @@ export interface IUpdateProjectResponse extends IResponseStatusCode {
 
 // ---- Delete ----
 
-// ----------------
+export interface IDeleteUserByIdRequest {
+  id: number;
+}
+export interface IDeleteUserByLoginRequest {
+  login: string;
+}
+export interface IDeleteUserResponse extends IResponseStatusCode {
+  user: IUser;
+}
 
-// TODO: delete requests/responses
+export interface IDeleteTagByIdRequest {
+  id: number;
+}
+export interface IDeleteTagByNameRequest {
+  name: string;
+}
+export interface IDeleteTagResponse extends IResponseStatusCode {
+  tag: ITag;
+}
+
+export interface IDeleteImageByIdRequest {
+  id: number;
+}
+export interface IDeleteImageResponse extends IResponseStatusCode {
+  image: IImage;
+}
+
+export interface IDeleteNewsByIdRequest {
+  id: number;
+}
+export interface IDeleteNewsByTitleRequest {
+  title: string;
+}
+export interface IDeleteNewsResponse extends IResponseStatusCode {
+  news: INews;
+}
+
+export interface IDeleteProjectByIdRequest {
+  id: number;
+}
+export interface IDeleteProjectByTitleRequest {
+  title: string;
+}
+export interface IDeleteProjectResponse extends IResponseStatusCode {
+  project: IProject;
+}
+
+// ----------------

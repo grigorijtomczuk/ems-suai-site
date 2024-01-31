@@ -122,6 +122,48 @@ export interface IGetProjectResponse extends IResponseStatusCode {
 
 // ---- Create ----
 
+export interface ICreateUserRequest {
+  login: string;
+  password: string;
+}
+export interface ICreateUserResponse extends IResponseStatusCode {
+  user: IUser;
+}
+
+export interface ICreateTagRequest {
+  name: string;
+}
+export interface ICreateTagResponse extends IResponseStatusCode {
+  tag: ITag;
+}
+
+export interface ICreateImageRequest {
+  image: Buffer;
+}
+export interface ICreateImageResponse extends IResponseStatusCode {
+  image: IImage;
+}
+
+export interface ICreateNewsRequest {
+  title: string;
+  text: string;
+  tagIds: number[];
+  imageIds: number[];
+}
+export interface ICreateNewsResponse extends IResponseStatusCode {
+  news: INews;
+}
+
+export interface ICreateProjectRequest {
+  title: string;
+  text: string;
+  showcaseImageId: null;
+  imageIds: number[];
+}
+export interface ICreateProjectResponse extends IResponseStatusCode {
+  project: IProject;
+}
+
 // ----------------
 
 // ---- Update ----

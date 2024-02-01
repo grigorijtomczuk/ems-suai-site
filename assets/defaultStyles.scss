@@ -1,0 +1,14 @@
+@import url('https://fonts.cdnfonts.com/css/roboto');
+
+body{
+	font-family: 'Roboto';
+    color: var(--dark-text);
+    background-color: var(--dark-backround);
+}
+
+:root{
+    --dark-backround: #2B2D31;
+    --dark-foreground: #151515;
+    --dark-text: white;
+    --dark-input: #262729;
+}

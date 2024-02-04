@@ -1,10 +1,18 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
+import { fileURLToPath } from "url";
+
 export default defineNuxtConfig({
-  typescript: { typeCheck: true, strict: true },
   // modules: ["@nuxtjs/svg"],
-  css: [
-    "~/assets/reset.scss",
-    "~/assets/defaultStyles.scss"
-  ],
-  devtools: { enabled: true },
+  css: ["~/assets/reset.scss", "~/assets/defaultStyles.scss"],
+  alias: {
+    "@/types": fileURLToPath(new URL("./types", import.meta.url)),
+    "@/db": fileURLToPath(new URL("./server/db", import.meta.url)),
+  },
+  typescript: {
+    strict: true,
+    typeCheck: true,
+  },
+  devtools: {
+    enabled: true,
+  },
 });

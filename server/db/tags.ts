@@ -2,7 +2,6 @@ import type {
   ICreateTagRequest,
   IDeleteTagByIdRequest,
   IDeleteTagByNameRequest,
-  IGetAllTagsRequest,
   IGetTagByIdRequest,
   IGetTagByNameRequest,
   IUpdateTagByIdRequest,
@@ -10,8 +9,7 @@ import type {
 
 import prisma from "@/server/utils/prisma";
 
-export const getTags = async ({}: IGetAllTagsRequest) =>
-  await prisma.tag.findMany();
+export const getTags = async () => await prisma.tag.findMany();
 export const getTagById = async ({ id }: IGetTagByIdRequest) =>
   await prisma.tag.findUnique({ where: { id } });
 export const getTagByName = async ({ name }: IGetTagByNameRequest) =>

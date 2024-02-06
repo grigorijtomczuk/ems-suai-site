@@ -2,7 +2,6 @@ import type {
   ICreateUserRequest,
   IDeleteUserByIdRequest,
   IDeleteUserByLoginRequest,
-  IGetAllUsersRequest,
   IGetUserByIdRequest,
   IGetUserByLoginRequest,
   IUpdateUserByIdRequest,
@@ -10,8 +9,7 @@ import type {
 
 import prisma from "@/server/utils/prisma";
 
-export const getUsers = async ({}: IGetAllUsersRequest) =>
-  await prisma.user.findMany();
+export const getUsers = async () => await prisma.user.findMany();
 export const getUserById = async ({ id }: IGetUserByIdRequest) =>
   await prisma.user.findUnique({ where: { id } });
 export const getUserByLogin = async ({ login }: IGetUserByLoginRequest) =>

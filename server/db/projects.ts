@@ -2,7 +2,6 @@ import type {
   ICreateProjectRequest,
   IDeleteProjectByIdRequest,
   IDeleteProjectByTitleRequest,
-  IGetAllProjectsRequest,
   IGetProjectByIdRequest,
   IGetProjectByTitleRequest,
   IUpdateProjectByIdRequest,
@@ -11,8 +10,7 @@ import type {
 import { getImageById } from "@/server/db/images";
 import prisma from "@/server/utils/prisma";
 
-export const getProjects = async ({}: IGetAllProjectsRequest) =>
-  await prisma.project.findMany();
+export const getProjects = async () => await prisma.project.findMany();
 export const getProjectById = async ({ id }: IGetProjectByIdRequest) =>
   await prisma.project.findUnique({ where: { id } });
 export const getProjectByTitle = async ({ title }: IGetProjectByTitleRequest) =>

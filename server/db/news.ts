@@ -2,7 +2,6 @@ import type {
   ICreateNewsRequest,
   IDeleteNewsByIdRequest,
   IDeleteNewsByTitleRequest,
-  IGetAllNewsRequest,
   IGetNewsByIdRequest,
   IGetNewsByTitleRequest,
   IUpdateNewsByIdRequest,
@@ -10,8 +9,7 @@ import type {
 
 import prisma from "@/server/utils/prisma";
 
-export const getNews = async ({}: IGetAllNewsRequest) =>
-  await prisma.news.findMany();
+export const getNews = async () => await prisma.news.findMany();
 export const getNewsById = async ({ id }: IGetNewsByIdRequest) =>
   await prisma.news.findUnique({ where: { id } });
 export const getNewsByTitle = async ({ title }: IGetNewsByTitleRequest) =>

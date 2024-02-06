@@ -1,15 +1,13 @@
 import type {
   ICreateImageRequest,
   IDeleteImageByIdRequest,
-  IGetAllImagesRequest,
   IGetImageByIdRequest,
   IUpdateImageByIdRequest,
 } from "@/types/api-types";
 
 import prisma from "@/server/utils/prisma";
 
-export const getImages = async ({}: IGetAllImagesRequest) =>
-  await prisma.image.findMany();
+export const getImages = async () => await prisma.image.findMany();
 export const getImageById = async ({ id }: IGetImageByIdRequest) =>
   await prisma.image.findUnique({ where: { id } });
 

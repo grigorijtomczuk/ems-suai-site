@@ -168,45 +168,56 @@ export interface ICreateProjectResponse extends IResponseStatusCode {
 
 // ---- Update ----
 
-export interface IUpdateUserRequest {
-  login: string | null;
-  password: string | null;
+export interface IUpdateUserByIdRequest {
+  id: number;
+  data: {
+    login: string | null;
+    password: string | null;
+  };
 }
-export interface IUpdateUserResponse extends IResponseStatusCode {
+export interface IUpdateUserByIdResponse extends IResponseStatusCode {
   user: IUser;
 }
 
-export interface IUpdateTagRequest {
-  name: string;
+export interface IUpdateTagByIdRequest {
+  id: number;
+  data: { name: string };
 }
-export interface IUpdateTagResponse extends IResponseStatusCode {
+export interface IUpdateTagByIdResponse extends IResponseStatusCode {
   tag: ITag;
 }
 
-export interface IUpdateImageRequest {
-  image: Buffer;
+export interface IUpdateImageByIdRequest {
+  id: number;
+  data: { image: Buffer };
 }
-export interface IUpdateImageResponse extends IResponseStatusCode {
+export interface IUpdateImageByIdResponse extends IResponseStatusCode {
   image: IImage;
 }
 
-export interface IUpdateNewsRequest {
-  title: string | null;
-  text: string | null;
-  tagIds: number[];
-  imageIds: number[];
+export interface IUpdateNewsByIdRequest {
+  id: number;
+  data: {
+    title: string | null;
+    text: string | null;
+    tagIds: number[];
+    imageIds: number[];
+  };
 }
-export interface IUpdateNewsResponse extends IResponseStatusCode {
+export interface IUpdateNewsByIdResponse extends IResponseStatusCode {
   news: INews;
 }
 
-export interface IUpdateProjectRequest {
-  title: string | null;
-  text: string | null;
-  showcaseImageId: number | null;
-  imageIds: number[];
+export interface IUpdateProjectByIdRequest {
+  id: number;
+  data: {
+    title: string | null;
+    text: string | null;
+    showcaseImageId: number | null;
+    imageIds: number[];
+  };
 }
-export interface IUpdateProjectResponse extends IResponseStatusCode {
+export interface IUpdateProjectByIdResponse extends IResponseStatusCode {
   project: IProject;
 }
 

@@ -1,4 +1,45 @@
-// import type { ICreateUserRequest } from "@/types/api-types";
+import type {
+  ICreateProjectRequest,
+  IDeleteProjectByIdRequest,
+  IDeleteProjectByTitleRequest,
+  IGetAllProjectsRequest,
+  IGetProjectByIdRequest,
+  IGetProjectByTitleRequest,
+  IUpdateProjectByIdRequest,
+} from "@/types/api-types";
+
+import { getImageById } from "@/server/db/images";
 import prisma from "@/server/utils/prisma";
 
-export const getProjects = async () => await prisma.project.findMany();
+export const getProjects = async ({}: IGetAllProjectsRequest) =>
+  await prisma.project.findMany();
+export const getProjectById = async ({ id }: IGetProjectByIdRequest) =>
+  await prisma.project.findUnique({ where: { id } });
+export const getProjectByTitle = async ({ title }: IGetProjectByTitleRequest) =>
+  await prisma.project.findUnique({ where: { title } });
+
+export const createProject = async (data: ICreateProjectRequest) =>
+  await prisma.project.create({ data });
+
+export const updateProjectById = async ({
+  id,
+  data,
+}: IUpdateProjectByIdRequest) => {
+  const showcaseImage = await getImageById({ id: data.showcaseImageId! });
+  await prisma.project.update({
+    where: { id },
+    data: {
+      title: data.title!,
+      text: data.text!,
+      showcaseImage: showcaseImage?.image,
+      updatedAt: new Date(),
+    },
+  });
+};
+
+export const deleteProjectById = async ({ id }: IDeleteProjectByIdRequest) =>
+  await prisma.project.delete({ where: { id } });
+export const deleteProjectByTitle = async ({
+  title,
+}: IDeleteProjectByTitleRequest) =>
+  await prisma.project.delete({ where: { title } });

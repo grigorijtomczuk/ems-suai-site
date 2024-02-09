@@ -1,8 +1,7 @@
-import {} from "@/server/db/tags";
-
 import type { ICreateTagRequest } from "@/types/api-types";
+import { createTag } from "@/server/db/tags";
 
 export default defineEventHandler(async (event) => {
   const data: ICreateTagRequest = await readBody(event);
-  // return await createUser(data);
+  return await createTag(data);
 });

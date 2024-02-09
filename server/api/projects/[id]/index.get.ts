@@ -1,3 +1,6 @@
+import { getProjectById } from "@/server/db/projects";
+
 export default defineEventHandler((event) => {
-  return event.context.params;
+  const id = parseInt(getRouterParam(event, "id")!);
+  return getProjectById({ id });
 });

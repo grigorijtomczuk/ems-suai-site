@@ -1,3 +1,6 @@
+import { getNewsById } from "@/server/db/news";
+
 export default defineEventHandler((event) => {
-  return event.context.params;
+  const id = parseInt(getRouterParam(event, "id")!);
+  return getNewsById({ id });
 });

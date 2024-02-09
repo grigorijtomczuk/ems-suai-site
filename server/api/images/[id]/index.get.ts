@@ -1,3 +1,6 @@
+import { getImageById } from "@/server/db/images";
+
 export default defineEventHandler((event) => {
-  return event.context.params;
+  const id = parseInt(getRouterParam(event, "id")!);
+  return getImageById({ id });
 });

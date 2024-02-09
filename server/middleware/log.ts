@@ -1,3 +1,3 @@
 export default defineEventHandler((event) => {
-  console.log(`Новый запрос: ${getRequestURL(event)} ${event.method}`);
+  console.log(`${event.method} ${getRequestURL(event).pathname}`);
 });

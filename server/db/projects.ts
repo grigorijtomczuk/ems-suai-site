@@ -16,15 +16,28 @@ export const getProjectById = async ({ id }: IGetProjectByIdRequest) =>
 export const getProjectByTitle = async ({ title }: IGetProjectByTitleRequest) =>
   await prisma.project.findUnique({ where: { title } });
 
-export const createProject = async (data: ICreateProjectRequest) =>
-  await prisma.project.create({ data });
+export const createProject = async (data: ICreateProjectRequest) => {
+  const showcaseImage = await getImageById({ id: data.showcaseImageId! });
+  return await prisma.project.create({
+    data: {
+      title: data.title,
+      text: data.text,
+      showcaseImage: showcaseImage?.image,
+      images: {
+        connect: data.imageIds.map((imageId) => ({
+          id: imageId,
+        })),
+      },
+    },
+  });
+};
 
 export const updateProjectById = async ({
   id,
   data,
 }: IUpdateProjectByIdRequest) => {
   const showcaseImage = await getImageById({ id: data.showcaseImageId! });
-  await prisma.project.update({
+  return await prisma.project.update({
     where: { id },
     data: {
       title: data.title!,

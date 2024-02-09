@@ -16,7 +16,17 @@ export const getNewsByTitle = async ({ title }: IGetNewsByTitleRequest) =>
   await prisma.news.findUnique({ where: { title } });
 
 export const createNews = async (data: ICreateNewsRequest) =>
-  await prisma.news.create({ data });
+  await prisma.news.create({
+    data: {
+      title: data.title,
+      text: data.text,
+      images: {
+        connect: data.imageIds.map((imageId) => ({
+          id: imageId,
+        })),
+      },
+    },
+  });
 
 export const updateNewsById = async ({ id, data }: IUpdateNewsByIdRequest) =>
   await prisma.news.update({

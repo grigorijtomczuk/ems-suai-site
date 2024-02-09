@@ -3,7 +3,16 @@ import { fileURLToPath } from "url";
 
 export default defineNuxtConfig({
   // modules: ["@nuxtjs/svg"],
-  css: ["~/assets/reset.scss", "~/assets/defaultStyles.scss"],
+  css: ["~/assets/reset.scss"],
+  vite: {
+    css: {
+      preprocessorOptions: {
+        scss: {
+          additionalData: '@import "~/assets/defaultStyles.scss";'
+        },
+      },
+    },
+  },
   // alias: {
   //   "@/types": fileURLToPath(new URL("./types", import.meta.url)),
   //   "@/db": fileURLToPath(new URL("./server/db", import.meta.url)),

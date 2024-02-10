@@ -1,14 +1,19 @@
 @import url('https://fonts.cdnfonts.com/css/roboto');
 
-$dark-backround: #2B2D31;
+$dark-background: #2B2D31;
+$dark-background-tr: #2b2d3180;
+
+
 $dark-foreground: #151515;
 $dark-text: white;
 $dark-input: #262729;
 
 $button-accent: orange;
 
-body{
-	font-family: 'Roboto';
+$dot-active: #F3F3F3;
+
+body {
+    font-family: 'Roboto';
     color: $dark-text;
-    background-color: $dark-backround;
+    background-color: $dark-background;
 }

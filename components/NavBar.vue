@@ -14,7 +14,7 @@
   </div>
 </template>
 
-<script>
+<script lang="ts">
 export default {
   methods: {
     toMain() {
@@ -26,10 +26,11 @@ export default {
 
 <style scoped lang="scss">
 .navbar {
+  z-index: 10;
   position: sticky;
   top: 0;
   display: flex;
-  height: 60px;
+  height: 45px;
   justify-content: space-between;
   filter: drop-shadow(2px 0px 10px rgba(0, 0, 0, .5));
   background-color: $dark-foreground;
@@ -39,9 +40,9 @@ export default {
   /* color: var(--dark-text); */
   background-color: $dark-foreground;
   /* border-radius: 30px 30px 0 0; */
-  margin-top: 30px;
+  margin-top: 18px;
   margin-right: 10%;
-  height: 55px;
+  height: 45px;
   border-radius: 30px;
   padding: 0 20px;
   display: flex;
@@ -75,7 +76,7 @@ export default {
 }
 
 .logo_img {
-  padding: 10px;
+  padding: 5px;
   height: 100%;
   object-fit: contain;
   filter: brightness(0) invert(1);

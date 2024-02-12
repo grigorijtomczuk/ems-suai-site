@@ -56,8 +56,7 @@ export default {
 
 <style scoped lang="scss">
 .footer {
-  position: absolute;
-  bottom: 0;
+  margin-top: auto;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -112,10 +111,10 @@ export default {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-  }
-  &_button:hover {
-    color: $dark-accent;
-    border-color: $dark-accent;
+    &:hover {
+      color: $dark-accent;
+      border-color: $dark-accent;
+    }
   }
 }
 

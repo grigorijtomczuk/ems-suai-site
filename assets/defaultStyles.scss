@@ -12,6 +12,11 @@ $button-accent: #ffa500;
 
 $dot-active: #f3f3f3;
 
+::selection {
+  background-color: $button-accent;
+  color: $dark-text;
+}
+
 body {
   background-color: $dark-background;
   color: $dark-text;

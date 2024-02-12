@@ -2,7 +2,7 @@
   <footer class="footer">
     <div class="footer_content">
       <div class="logo" @click="toMain()">
-        <img class="logo_img" src="~/assets/logo.svg" />
+        <img class="logo_img" src="@/assets/logo.svg" />
         <p class="logo_text">ЛВВС<br />4 ИНСТИТУТА</p>
       </div>
       <div class="nav_buttons">

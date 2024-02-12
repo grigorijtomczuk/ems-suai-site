@@ -59,6 +59,10 @@ export default {
   *:hover {
     color: $dark-accent;
   }
+
+  .router-link-exact-active {
+    color: $dark-accent;
+  }
 }
 
 .logo {

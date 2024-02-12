@@ -1,5 +1,5 @@
 <template>
-  <div class="footer">
+  <footer class="footer">
     <div class="footer_content">
       <div class="logo" @click="toMain()">
         <img class="logo_img" src="~/assets/logo.svg" />
@@ -41,7 +41,7 @@
         </div>
       </div>
     </div>
-  </div>
+  </footer>
 </template>
 
 <script lang="ts">

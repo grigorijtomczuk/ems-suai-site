@@ -1,5 +1,5 @@
 <template>
-  <div class="navbar">
+  <nav class="navbar">
     <div class="logo" @click="toMain()">
       <img class="logo_img" src="~/assets/logo.svg" />
       <p class="logo_text">ЛВВС<br />4 ИНСТИТУТА</p>
@@ -11,17 +11,17 @@
       <NuxtLink to="/team">Команда</NuxtLink>
       <NuxtLink to="/gallery">Галерея</NuxtLink>
     </div>
-  </div>
+  </nav>
 </template>
 
 <script lang="ts">
 export default {
   methods: {
     toMain() {
-      this.$router.push('/')
-    }
-  }
-}
+      this.$router.push("/");
+    },
+  },
+};
 </script>
 
 <style scoped lang="scss">
@@ -32,7 +32,7 @@ export default {
   display: flex;
   height: 45px;
   justify-content: space-between;
-  filter: drop-shadow(2px 0px 10px rgba(0, 0, 0, .5));
+  filter: drop-shadow(2px 0px 10px rgba(0, 0, 0, 0.5));
   background-color: $dark-foreground;
 }
 
@@ -59,7 +59,6 @@ export default {
   *:hover {
     color: $button-accent;
   }
-
 }
 
 .logo {

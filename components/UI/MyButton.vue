@@ -4,11 +4,7 @@
   </button>
 </template>
 
-<script>
-export default {};
-</script>
-
-<style lang="scss" scoped>
+<style scoped lang="scss">
 button {
   padding: 10px 20px;
   background-color: transparent;

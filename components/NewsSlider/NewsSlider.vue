@@ -3,13 +3,14 @@
     <NewsCard
       v-for="(newsItem, index) in news"
       :key="newsItem.title"
-      class="mySlides"
-      :class="{ fade_out: index != 0 }"
+      class="my-slides"
+      :class="{ 'fade-out': index != 0 }"
       :label="newsItem.title"
       :img="newsItem.img"
     />
 
     <MyGradient />
+
     <div class="dots">
       <span
         v-for="(newsItem, index) in news"
@@ -44,31 +45,34 @@ export default {
           img: "https://m.media-amazon.com/images/I/31Y+R3Y3nvL._SL1000_.jpg",
         },
         {
-          title: "третья Супер Новость",
+          title: "Третья супер новость",
           img: "https://raw.githubusercontent.com/osef-art/osef-art.github.io/master/src/assets/wallpapers/smoke.jpg",
         },
       ],
     };
   },
+
   mounted() {
     this.$data.sliderTimeout = setTimeout(
       () => this.showSlides(),
       this.$data.sliderChangeInterval,
       "Start Slideshow"
     );
-    console.log("mounted");
+    // console.log("mounted");
   },
+
   unmounted() {
     clearTimeout(this.$data.sliderTimeout);
   },
+
   methods: {
     showSlides() {
       let slideIndex = this.$data.slideIndex;
-      let slides = document.getElementsByClassName("mySlides");
+      let slides = document.getElementsByClassName("my-slides");
       let dots = document.getElementsByClassName("dot");
 
       for (let i = 0; i < slides.length; i++) {
-        slides[i].classList.add("fade_out");
+        slides[i].classList.add("fade-out");
       }
 
       for (let i = 0; i < dots.length; i++) {
@@ -80,7 +84,7 @@ export default {
         slideIndex = 0;
       }
 
-      slides[slideIndex]?.classList.remove("fade_out");
+      slides[slideIndex]?.classList.remove("fade-out");
 
       dots[slideIndex]?.classList.add("active");
 
@@ -107,7 +111,7 @@ export default {
   box-sizing: border-box;
 }
 
-.mySlides {
+.my-slides {
   display: block;
 }
 
@@ -145,7 +149,7 @@ export default {
   background-color: $dark-primary;
 }
 
-.fade_out {
+.fade-out {
   display: none;
   width: 100%;
   top: 0;

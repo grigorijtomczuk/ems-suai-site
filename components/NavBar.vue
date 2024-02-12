@@ -4,7 +4,7 @@
       <img class="logo_img" src="~/assets/logo.svg" />
       <p class="logo_text">ЛВВС<br />4 ИНСТИТУТА</p>
     </div>
-    <div class="nav_buttons">
+    <div class="nav-buttons">
       <NuxtLink to="/">Главная</NuxtLink>
       <NuxtLink to="/news">Новости</NuxtLink>
       <NuxtLink to="/projects">Проекты</NuxtLink>
@@ -36,7 +36,7 @@ export default {
   background-color: $dark-foreground;
 }
 
-.nav_buttons {
+.nav-buttons {
   /* color: var(--dark-text); */
   background-color: $dark-foreground;
   /* border-radius: 30px 30px 0 0; */
@@ -76,16 +76,16 @@ export default {
   :hover {
     cursor: pointer;
   }
-}
 
-.logo_img {
-  padding: 5px;
-  height: 100%;
-  object-fit: contain;
-  filter: brightness(0) invert(1);
-}
+  &_img {
+    padding: 5px;
+    height: 100%;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+  }
 
-.logo_text {
-  align-self: center;
+  &_text {
+    align-self: center;
+  }
 }
 </style>

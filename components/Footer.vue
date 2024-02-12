@@ -5,13 +5,13 @@
         <img class="logo_img" src="@/assets/logo.svg" />
         <p class="logo_text">ЛВВС<br />4 ИНСТИТУТА</p>
       </div>
-      <div class="nav_buttons">
-        <NuxtLink to="/" class="nav_buttons_button">Главная</NuxtLink>
-        <NuxtLink to="/news" class="nav_buttons_button">Новости</NuxtLink>
-        <NuxtLink to="/projects" class="nav_buttons_button">Проекты</NuxtLink>
-        <NuxtLink to="/team" class="nav_buttons_button">Команда</NuxtLink>
-        <NuxtLink to="/gallery" class="nav_buttons_button">Галерея</NuxtLink>
-        <NuxtLink to="#" class="nav_buttons_button"
+      <div class="nav-buttons">
+        <NuxtLink to="/" class="nav-buttons_button">Главная</NuxtLink>
+        <NuxtLink to="/news" class="nav-buttons_button">Новости</NuxtLink>
+        <NuxtLink to="/projects" class="nav-buttons_button">Проекты</NuxtLink>
+        <NuxtLink to="/team" class="nav-buttons_button">Команда</NuxtLink>
+        <NuxtLink to="/gallery" class="nav-buttons_button">Галерея</NuxtLink>
+        <NuxtLink to="#" class="nav-buttons_button"
           >Политика обработки персональных данных</NuxtLink
         >
       </div>
@@ -96,7 +96,7 @@ export default {
   }
 }
 
-.nav_buttons {
+.nav-buttons {
   grid-area: 1 / 2;
   display: flex;
   align-items: center;

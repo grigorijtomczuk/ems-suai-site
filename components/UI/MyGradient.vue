@@ -1,16 +1,21 @@
 <template>
-    <div class="gradient" />
+  <div class="gradient" />
 </template>
 
-<style lang="scss" scoped>
+<style scoped lang="scss">
 .gradient {
-    width: 100%;
-    height: 100%;
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(#ffffff00, #ffffff00, $dark-background-tr, $dark-background);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    #ffffff00,
+    #ffffff00,
+    $dark-background-tr,
+    $dark-background
+  );
 }
 </style>

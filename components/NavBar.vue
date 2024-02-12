@@ -57,7 +57,7 @@ export default {
   }
 
   *:hover {
-    color: $button-accent;
+    color: $dark-accent;
   }
 }
 

@@ -5,9 +5,7 @@
 </template>
 
 <script>
-export default {
-
-}
+export default {};
 </script>
 
 <style lang="scss" scoped>
@@ -21,7 +19,7 @@ button {
   font-family: inherit;
   display: inline-block;
   font-weight: bold;
-  color: $dark-text;
+  color: $dark-primary;
 }
 
 button:hover {

@@ -102,20 +102,20 @@ export default {
   align-items: center;
   gap: 8px;
   &_button {
-    border: 1px solid $dark-text;
+    border: 1px solid $dark-primary;
     border-radius: 3px;
     font-size: 14px;
     padding: 8px 10px;
     text-decoration: none;
-    color: $dark-text;
+    color: $dark-primary;
     // max-width: 175px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
   &_button:hover {
-    color: $button-accent;
-    border-color: $button-accent;
+    color: $dark-accent;
+    border-color: $dark-accent;
   }
 }
 
@@ -130,7 +130,7 @@ export default {
       color: $dark-secondary;
     }
     &_text {
-      color: $dark-text;
+      color: $dark-primary;
     }
   }
 }

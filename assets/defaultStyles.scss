@@ -1,24 +1,22 @@
 @import url("https://fonts.cdnfonts.com/css/roboto");
 
+$dark-foreground: #151515;
 $dark-background: #2b2d31;
 $dark-background-tr: #2b2d3180;
 
-$dark-foreground: #151515;
+$dark-primary: #f3f3f3;
 $dark-secondary: #999999;
-$dark-text: #ffffff;
-$dark-input: #262729;
-
-$button-accent: #ffa500;
-
-$dot-active: #f3f3f3;
+$dark-accent: #ffa500;
+$dark-transparent-accent: #ffa500aa;
+// $dark-input: #262729;
 
 ::selection {
-  background-color: $button-accent;
-  color: $dark-text;
+  background-color: $dark-transparent-accent;
+  color: $dark-primary;
 }
 
 body {
   background-color: $dark-background;
-  color: $dark-text;
+  color: $dark-primary;
   font-family: "Roboto";
 }

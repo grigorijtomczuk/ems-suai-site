@@ -1,3 +1,4 @@
+import { Prisma } from "@prisma/client";
 import StatusCode from "status-code-enum";
 
 // readonly?
@@ -24,8 +25,8 @@ export interface INews {
   text: string;
   tagIds: number[];
   imageIds: number[];
-  createdAt: Date;
-  updatedAt: Date | null;
+  createdAt: string;
+  updatedAt: string | null;
 }
 
 export interface IProject {
@@ -34,8 +35,8 @@ export interface IProject {
   text: string;
   showcaseImageId: number | null;
   imageIds: number[];
-  createdAt: Date;
-  updatedAt: Date | null;
+  createdAt: string;
+  updatedAt: string | null;
 }
 
 // setResponseStatus(event, <code>)?

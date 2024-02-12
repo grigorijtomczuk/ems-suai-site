@@ -1,0 +1,55 @@
+<template>
+  <div class="tile">
+    <div class="title">{{ title }}</div>
+    <div class="date">{{ date }}</div>
+  </div>
+</template>
+
+<script setup lang="ts">
+defineProps({
+  title: {
+    type: String,
+    required: true,
+  },
+  date: {
+    type: String,
+    required: true,
+  },
+  imageId: {
+    type: Number,
+    // required: true,
+  },
+});
+</script>
+
+<style scoped lang="scss">
+.tile {
+  flex: 0 0 calc(25% - 20px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  width: 340px;
+  height: 340px;
+  background: linear-gradient(#3f3f3f, $dark-foreground);
+  border-radius: 50px;
+  padding: 32px;
+  cursor: pointer;
+  user-select: none;
+  transition: $transition-normal;
+  &:hover {
+    filter: brightness(90%);
+  }
+}
+
+.title {
+  font-size: 32px;
+  font-weight: bold;
+}
+
+.date {
+  font-weight: normal;
+  font-size: 16px;
+  color: $dark-secondary;
+}
+</style>

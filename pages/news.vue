@@ -1,16 +1,74 @@
 <template>
-  <div>
-    <h2>News</h2>
-    <pre>{{ news }}</pre>
+  <div class="container">
+    <h1 class="heading">Новости</h1>
+
+    <div class="tags">
+      <div class="tag" v-for="tag_item in tags">
+        <Tag :name="tag_item.name" />
+      </div>
+    </div>
+
+    <div class="news" v-for="news_item in news">
+      <NewsTile
+        :title="news_item.title"
+        :date="formatDateString(news_item.createdAt)"
+        :image-id="news_item.imageIds ? news_item.imageIds[0] : undefined"
+      />
+    </div>
+
+    <div class="page-control">
+      <PageControl />
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { INews } from "@/types/api-types";
+import type { INews, ITag } from "@/types/api-types";
+
+function formatDateString(dateString: string) {
+  const date = new Date(dateString);
+  return `
+  ${date.toLocaleDateString("ru-RU")} ${date.toLocaleTimeString("ru-RU")}
+  `;
+}
 
 useHead({
   title: "Новости",
 });
 
+const tags = (await useFetch("/api/tags").then((tags) => tags.data)) as ITag[];
 const news = (await useFetch("/api/news").then((news) => news.data)) as INews[];
 </script>
+
+<style scoped lang="scss">
+.container {
+  // width: 75%;
+  width: 1420px;
+  margin: 0 auto;
+}
+
+.heading {
+  margin-top: 90px;
+  font-weight: bold;
+  font-size: 64px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.news {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.page-control {
+  width: fit-content;
+  margin: 0 auto;
+}
+</style>

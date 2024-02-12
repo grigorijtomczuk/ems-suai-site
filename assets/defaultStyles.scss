@@ -10,6 +10,8 @@ $dark-accent: #ffa500;
 $dark-transparent-accent: #ffa500aa;
 // $dark-input: #262729;
 
+$transition-normal: all ease 0.15s;
+
 ::selection {
   background-color: $dark-transparent-accent;
   color: $dark-primary;

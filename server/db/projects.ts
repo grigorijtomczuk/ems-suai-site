@@ -17,7 +17,9 @@ export const getProjectByTitle = async ({ title }: IGetProjectByTitleRequest) =>
   await prisma.project.findUnique({ where: { title } });
 
 export const createProject = async (data: ICreateProjectRequest) => {
-  const showcaseImage = await getImageById({ id: data.showcaseImageId! });
+  const showcaseImage = data.showcaseImageId
+    ? await getImageById({ id: data.showcaseImageId! })
+    : null;
   return await prisma.project.create({
     data: {
       title: data.title,

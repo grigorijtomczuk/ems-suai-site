@@ -21,6 +21,13 @@ DATABASE_URL="file:./dev.db"
 $ npm run prisma:dev
 ```
 
+#### Mock-данные для БД
+
+```ts
+// Раскомментировать строку в /server/middleware/populateDatabase.ts:
+await populateDatabase();
+```
+
 #### Dev-сервер на `http://localhost:3000`
 
 ```bash

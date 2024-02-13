@@ -8,8 +8,9 @@
       </div>
     </div>
 
-    <div class="news" v-for="news_item in news">
+    <div class="news">
       <NewsTile
+        v-for="news_item in news"
         :title="news_item.title"
         :date="formatDateString(news_item.createdAt)"
         :image-id="news_item.imageIds ? news_item.imageIds[0] : undefined"
@@ -69,6 +70,6 @@ const news = (await useFetch("/api/news").then((news) => news.data)) as INews[];
 
 .page-control {
   width: fit-content;
-  margin: 0 auto;
+  margin: 60px auto;
 }
 </style>

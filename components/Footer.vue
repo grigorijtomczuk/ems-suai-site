@@ -56,8 +56,6 @@ export default {
 
 <style scoped lang="scss">
 .footer {
-  // position: absolute;
-  // bottom: 0;
   margin-top: auto;
   display: flex;
   align-items: center;

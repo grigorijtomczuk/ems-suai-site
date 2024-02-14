@@ -41,7 +41,7 @@ export default {
   background-color: $dark-foreground;
   /* border-radius: 30px 30px 0 0; */
   margin-top: 18px;
-  margin-right: 10%;
+  margin-right: 15%;
   height: 45px;
   border-radius: 30px;
   padding: 0 20px;
@@ -68,7 +68,7 @@ export default {
 
 .logo {
   display: flex;
-  margin-left: 10%;
+  margin-left: 15%;
 
   -webkit-user-select: none; /* Safari */
   -ms-user-select: none; /* IE 10 and IE 11 */

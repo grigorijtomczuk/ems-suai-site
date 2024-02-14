@@ -2,6 +2,7 @@
 
 export default defineNuxtConfig({
   css: ["~/assets/reset.scss"],
+
   vite: {
     css: {
       preprocessorOptions: {
@@ -11,11 +12,15 @@ export default defineNuxtConfig({
       },
     },
   },
+
   typescript: {
     strict: true,
     typeCheck: true,
   },
+
   devtools: {
     enabled: true,
   },
+
+  modules: ["@nuxt/image"]
 });

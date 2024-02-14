@@ -6,10 +6,13 @@
 
 <style scoped lang="scss">
 button {
-  padding: 10px 28px;
+  padding: 10px 30px;
   background-color: transparent;
-  border-radius: 63px;
-  border: 5px solid $dark-primary;
+  border-radius: 25px;
+  border-width: 4px;
+  font-size: 1.1em;
+  border-color: $dark-primary;
+  border-style: solid;
   font-family: inherit;
   display: inline-block;
   font-weight: bold;

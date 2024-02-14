@@ -41,6 +41,8 @@ img {
 
 .more-btn {
   margin-top: 40px;
+  padding-left: 40px;
+  padding-right: 40px;
 }
 
 .img-text {
@@ -48,7 +50,7 @@ img {
 
   position: absolute;
   top: 50%;
-  left: 10%;
+  left: 15%;
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;

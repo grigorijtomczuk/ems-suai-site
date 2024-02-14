@@ -17,6 +17,8 @@
       </div>
     </div>
 
+    <ProjectShowcase/>
+    <ContactForm/>
   </div>
 </template>
 
@@ -27,10 +29,10 @@ useHead({
 </script>
 
 <style lang="scss" scoped>
-h1 {
-  font-size: 2.5em;
-  margin-bottom: 10px;
-}
+// h1 {
+//   font-size: 2.5em;
+//   margin-bottom: 10px;
+// }
 
 .about {
   display: flex;
@@ -68,7 +70,7 @@ h1 {
 
 .content {
   margin-top: 60px;
-  margin-left: 10%;
-  margin-right: 10%;
+  margin-left: 15%;
+  margin-right: 15%;
 }
 </style>

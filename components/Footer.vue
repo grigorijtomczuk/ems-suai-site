@@ -17,19 +17,26 @@
       </div>
       <div class="info">
         <div class="info_item">
-          <div class="info_item_title">
-            Отдел информационно-стратегических коммуникаций и рекламы:
+          <div class="info_item_title">Контактная электронная почта:</div>
+          <div class="info_item_text">
+            <a class="link" href="mailto:emslab@guap.ru">emslab@guap.ru</a>
           </div>
-          <div class="info_item_text">pr@guap.ru</div>
         </div>
         <div class="info_item">
           <div class="info_item_title">Вопросы по работе сайта:</div>
-          <div class="info_item_text">ais_team@guap.ru</div>
+          <div class="info_item_text">
+            <a class="link" href="mailto:devemslab@guap.ru"
+              >devemslab@guap.ru</a
+            >
+          </div>
         </div>
         <div class="info_item">
-          <div class="info_item_title">Отдел делопроизводства:</div>
+          <div class="info_item_title">Отдел разработки:</div>
           <div class="info_item_text">
-            +7-812-494-70-05, +7-812-494-70-57 (факс), info@guap.ru
+            +7 (123) 456-78-90,
+            <a class="link" href="mailto:emsdevdept@guap.ru"
+              >emsdevdept@guap.ru</a
+            >
           </div>
         </div>
         <div class="info_item">
@@ -121,7 +128,8 @@ export default {
 .info {
   grid-area: 2 / 2;
   display: grid;
-  grid-template: 1fr 1fr / 12fr 11fr;
+  grid-template: 1fr 1fr / 1fr 1fr;
+  width: 70%;
   margin-top: 16px;
   line-height: 1.2;
   &_item {

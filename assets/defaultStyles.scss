@@ -8,7 +8,6 @@ $dark-primary: #f3f3f3;
 $dark-secondary: #999999;
 $dark-accent: #ffa500;
 $dark-transparent-accent: #ffa500aa;
-// $dark-input: #262729;
 
 $transition-normal: all ease 0.15s;
 
@@ -21,4 +20,29 @@ body {
   background-color: $dark-background;
   color: $dark-primary;
   font-family: "Roboto";
+}
+
+.link {
+  position: relative;
+  transition: $transition-normal;
+  color: $dark-primary;
+  text-decoration: none;
+  &::before {
+    display: block;
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    transition: $transition-normal;
+    background-color: $dark-primary;
+    width: 100%;
+    height: 2px;
+    content: "";
+  }
+  &:hover {
+    color: $dark-accent;
+  }
+  &:hover::before {
+    bottom: -3px;
+    background-color: $dark-accent;
+  }
 }

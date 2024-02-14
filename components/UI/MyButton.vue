@@ -6,7 +6,7 @@
 
 <style scoped lang="scss">
 button {
-  padding: 10px 20px;
+  padding: 10px 28px;
   background-color: transparent;
   border-radius: 63px;
   border: 5px solid $dark-primary;

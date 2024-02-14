@@ -40,9 +40,7 @@ img {
 }
 
 .more-btn {
-  margin-top: 20px;
-  padding-left: 40px;
-  padding-right: 40px;
+  margin-top: 40px;
 }
 
 .img-text {

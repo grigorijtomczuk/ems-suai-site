@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="slide">
     <div class="img-text">
       <p class="text">{{ label }}</p>
       <MyButtonVue class="more-btn">ПОДРОБНЕЕ</MyButtonVue>
@@ -28,6 +28,10 @@ export default {
 </script>
 
 <style scoped lang="scss">
+.slide {
+  user-select: none;
+}
+
 img {
   object-fit: cover;
   width: 100%;
@@ -55,10 +59,12 @@ img {
 
 /* Caption text */
 .text {
-  color: #f2f2f2;
-  font-size: 3em;
-  text-transform: uppercase;
+  color: $dark-primary;
+  font-size: 64px;
+  line-height: 74px;
+  text-transform: none;
   font-weight: bold;
-  max-width: 400px;
+  max-width: 900px;
+  text-shadow: $shadow-normal;
 }
 </style>

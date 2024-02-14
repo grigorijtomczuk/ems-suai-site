@@ -37,15 +37,15 @@ export default {
 
       news: [
         {
-          title: "Первая супер новость",
+          title: "Прогрессивные инновации в современном мире",
           img: "https://raw.githubusercontent.com/osef-art/osef-art.github.io/master/src/assets/wallpapers/canyon.jpg",
         },
         {
-          title: "Вторая супер новость",
+          title: "Искуственный интеллект поработит человечество",
           img: "https://m.media-amazon.com/images/I/31Y+R3Y3nvL._SL1000_.jpg",
         },
         {
-          title: "Третья супер новость",
+          title: "Нами управляют алгоритмы",
           img: "https://raw.githubusercontent.com/osef-art/osef-art.github.io/master/src/assets/wallpapers/smoke.jpg",
         },
       ],
@@ -107,10 +107,6 @@ export default {
 </script>
 
 <style scoped lang="scss">
-* {
-  box-sizing: border-box;
-}
-
 .my-slides {
   display: block;
 }
@@ -133,20 +129,19 @@ export default {
 }
 
 .dot {
-  height: 10px;
-  width: 10px;
+  height: 15px;
+  width: 15px;
   margin: 0 2px;
   background-color: $dark-background;
-  border-radius: 10%;
+  border-radius: 4px;
   transition: background-color 0.6s ease;
-}
-
-.dot:hover {
+  opacity: 80%;
   cursor: pointer;
 }
 
 .active {
   background-color: $dark-primary;
+  opacity: 100%;
 }
 
 .fade-out {

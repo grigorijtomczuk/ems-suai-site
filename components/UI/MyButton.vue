@@ -8,17 +8,20 @@
 button {
   padding: 10px 20px;
   background-color: transparent;
-  border-radius: 20px;
-  border-width: 3px;
-  border-color: white;
-  border-style: solid;
+  border-radius: 63px;
+  border: 5px solid $dark-primary;
   font-family: inherit;
   display: inline-block;
   font-weight: bold;
+  font-size: 24px;
   color: $dark-primary;
-}
-
-button:hover {
+  box-shadow: $shadow-normal;
+  text-shadow: $shadow-normal;
   cursor: pointer;
+  transition: $transition-normal;
+  &:hover {
+    border-color: $dark-accent;
+    color: $dark-accent;
+  }
 }
 </style>

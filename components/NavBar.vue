@@ -54,6 +54,7 @@ export default {
     padding: 10px;
     text-decoration: none;
     color: inherit;
+    transition: $transition-normal;
   }
 
   *:hover {

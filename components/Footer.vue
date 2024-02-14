@@ -108,6 +108,7 @@ export default {
   align-items: center;
   gap: 8px;
   &_button {
+    transition: $transition-normal;
     border: 1px solid $dark-primary;
     border-radius: 3px;
     font-size: 14px;

@@ -55,7 +55,7 @@
 <style scoped lang="scss">
 .about-us {
   position: relative;
-  margin-bottom: 30px;
+  margin-bottom: 80px;
 }
 
 .heading {

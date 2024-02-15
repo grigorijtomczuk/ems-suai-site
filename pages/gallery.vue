@@ -9,6 +9,9 @@
       <div class="image"></div>
       <div class="image"></div>
       <div class="image"></div>
+      <div class="image"></div>
+      <div class="image"></div>
+      <div class="image"></div>
     </div>
 
     <div class="page-control">
@@ -46,7 +49,7 @@ const images = (await useFetch("/api/images").then(
   display: flex;
   flex-wrap: wrap;
   gap: 22px;
-  margin-top: 20px;
+  margin-top: 62px;
 }
 
 .image {

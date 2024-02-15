@@ -46,9 +46,13 @@ export default {
 
   border: 4px solid $dark-primary;
   border-radius: 40px;
-  height: 350px;
+  height: 370px;
   position: relative;
   padding: 30px 36px;
+}
+
+.btn {
+  margin-top: 20px;
 }
 
 .project_card.left {
@@ -76,6 +80,7 @@ export default {
     right: -100px;
     margin-left: auto;
     overflow: hidden;
+
     & img {
       max-width: 100%;
       max-height: 100%;

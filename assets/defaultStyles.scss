@@ -25,7 +25,7 @@ body {
   font-family: "Roboto";
 }
 
-.link {
+.link-oneline {
   position: relative;
   transition: $transition-normal;
   color: $dark-primary;
@@ -38,7 +38,7 @@ body {
     transition: $transition-normal;
     background-color: $dark-primary;
     width: 100%;
-    height: 2px;
+    height: 0.125em;
     content: "";
   }
   &:hover {
@@ -47,5 +47,20 @@ body {
   &:hover::before {
     bottom: -3px;
     background-color: $dark-accent;
+  }
+}
+
+.link-multiline {
+  transition: $transition-normal, background-size 400ms;
+  background: linear-gradient(to right, $dark-primary, $dark-primary),
+    linear-gradient(to right, $dark-accent, $dark-accent);
+  background-position: 100% 100%, 0 100%;
+  background-size: 100% 0.125em, 0 0.125em;
+  background-repeat: no-repeat;
+  color: $dark-primary;
+  text-decoration: none;
+  &:hover {
+    background-size: 0 0.125em, 100% 0.125em;
+    color: $dark-accent;
   }
 }

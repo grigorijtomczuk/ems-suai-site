@@ -19,13 +19,15 @@
         <div class="info_item">
           <div class="info_item_title">Контактная электронная почта:</div>
           <div class="info_item_text">
-            <a class="link" href="mailto:emslab@guap.ru">emslab@guap.ru</a>
+            <a class="link-oneline" href="mailto:emslab@guap.ru"
+              >emslab@guap.ru</a
+            >
           </div>
         </div>
         <div class="info_item">
           <div class="info_item_title">Вопросы по работе сайта:</div>
           <div class="info_item_text">
-            <a class="link" href="mailto:devemslab@guap.ru"
+            <a class="link-oneline" href="mailto:devemslab@guap.ru"
               >devemslab@guap.ru</a
             >
           </div>
@@ -34,7 +36,7 @@
           <div class="info_item_title">Отдел разработки:</div>
           <div class="info_item_text">
             +7 (123) 456-78-90,
-            <a class="link" href="mailto:emsdevdept@guap.ru"
+            <a class="link-oneline" href="mailto:emsdevdept@guap.ru"
               >emsdevdept@guap.ru</a
             >
           </div>

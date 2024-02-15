@@ -45,7 +45,7 @@ const projects = (await useFetch("/api/projects").then(
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
-  margin-top: 20px;
+  margin-top: 62px;
 }
 
 .page-control {

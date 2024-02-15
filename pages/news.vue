@@ -58,7 +58,7 @@ const news = (await useFetch("/api/news").then((news) => news.data)) as INews[];
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 20px;
+  margin-top: 10px;
 }
 
 .news {

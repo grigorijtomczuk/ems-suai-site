@@ -1,8 +1,10 @@
 <template>
   <button class="button" style="transform: scaleX(-1)">
-    <img src="@/assets/arrow.svg" />
+    <img class="button_icon" src="@/assets/arrow.svg" />
   </button>
-  <button class="button"><img src="@/assets/arrow.svg" /></button>
+  <button class="button">
+    <img class="button_icon" src="@/assets/arrow.svg" />
+  </button>
 </template>
 
 <style scoped lang="scss">
@@ -16,8 +18,9 @@
   cursor: pointer;
   transition: $transition-normal;
   &_icon {
-    width: 21px;
-    height: 21px;
+    // width: 21px;
+    // height: 21px;
+    vertical-align: middle;
   }
   &:hover {
     border-color: $dark-primary;

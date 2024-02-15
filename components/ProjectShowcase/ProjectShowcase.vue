@@ -29,13 +29,13 @@ export default {
         {
           name: "Робот",
           description:
-            "Eu elit occaecat mollit culpa enim consectetur nulla. Proident tempor velit voluptate voluptate sint fugiat nisi ea fugiat sit quis proident incididunt. Laboris velit ex id ullamco excepteur consequat minim enim proident. Aliqua esse sint pariatur aliquip aliquip.",
+            "Eu elit occaecat mollit culpa enim consectetur nulla. Proident tempor velit voluptate voluptate sint fugiat nisi ea fugiat sit quis proident incididunt. Laboris velit ex id ullamco excepteur consequat minim enim proident. Aliqua esse sint.",
           img: "/circuit.png",
         },
         {
           name: "Проект",
           description:
-            "Elit anim in cupidatat enim. Laborum fugiat nostrud culpa dolor aliqua reprehenderit. Excepteur culpa Lorem mollit reprehenderit incididunt consequat eu.Lorem incididunt nulla laborum ad incididunt dolor eu ut ipsum laboris occaecat commodo officia amet.",
+            "Elit anim in cupidatat enim. Laborum fugiat nostrud culpa dolor aliqua reprehenderit. Excepteur culpa Lorem mollit reprehenderit incididunt consequat eu.Lorem incididunt nulla laborum ad incididunt dolor eu ut ipsum.",
           img: "/server.png",
         },
       ],

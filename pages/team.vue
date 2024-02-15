@@ -10,15 +10,15 @@
         </div>
         <div class="person-card">
           <div class="person-card_image"></div>
-          <div class="person-card_name">Иванов Иван Иванович</div>
+          <div class="person-card_name">Киселев Дмитрий Сергеевич</div>
         </div>
         <div class="person-card">
           <div class="person-card_image"></div>
-          <div class="person-card_name">Иванов Иван Иванович</div>
+          <div class="person-card_name">Иванова Оксана Даниловна</div>
         </div>
         <div class="person-card">
           <div class="person-card_image"></div>
-          <div class="person-card_name">Иванов Иван Иванович</div>
+          <div class="person-card_name">Иванова Оксана Даниловна</div>
         </div>
         <div class="person-card">
           <div class="person-card_image"></div>
@@ -93,15 +93,23 @@ useHead({
 }
 
 .person-card {
-  &:nth-child(odd) {
+  width: 380px;
+  &:nth-child(odd) &_image {
     transform: rotate(-1deg);
   }
-  &:nth-child(even) {
+  &:nth-child(even) &_image {
     transform: rotate(1deg);
   }
 }
 
 .person-card_name {
+  text-align: center;
+  font-size: 28px;
+  line-height: 34px;
+  margin-top: 24px;
+  max-width: 75%;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .person-card_image {
@@ -109,5 +117,10 @@ useHead({
   height: 430px;
   background-color: #3f3f3f;
   border-radius: 50px;
+  margin: 0 auto;
+  background-image: url("@/assets/person.svg");
+  background-repeat: no-repeat;
+  background-size: 75%;
+  background-position: 50% 50%;
 }
 </style>

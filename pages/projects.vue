@@ -23,7 +23,7 @@ useHead({
   title: "Проекты",
 });
 
-const projects = (await useFetch("/api/projects").then(
+const projects = (await useFetch("/api/projects?page=1&limit=12").then(
   (projects) => projects.data
 )) as IProject[];
 </script>

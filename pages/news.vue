@@ -38,7 +38,9 @@ useHead({
 });
 
 const tags = (await useFetch("/api/tags").then((tags) => tags.data)) as ITag[];
-const news = (await useFetch("/api/news").then((news) => news.data)) as INews[];
+const news = (await useFetch("/api/news?page=1&limit=12").then(
+  (news) => news.data
+)) as INews[];
 </script>
 
 <style scoped lang="scss">

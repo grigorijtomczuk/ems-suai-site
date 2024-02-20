@@ -46,7 +46,7 @@ export default {
 
   border: 4px solid $dark-primary;
   border-radius: 40px;
-  height: 370px;
+  min-height: 370px;
   position: relative;
   padding: 30px 36px;
 }

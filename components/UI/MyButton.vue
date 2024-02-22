@@ -26,5 +26,11 @@ button {
     border-color: $dark-accent;
     color: $dark-accent;
   }
+
+  @media (max-width: $media-mobile-breakpoint) {
+    padding: 8px 12px;
+    font-size: 16px;
+    border-width: 3px;
+  }
 }
 </style>

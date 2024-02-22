@@ -72,6 +72,11 @@ export default {
     font-size: 24px;
     line-height: 30px;
     padding-right: 350px;
+
+    @media (max-width: $media-mobile-breakpoint) {
+      font-size: 16px;
+      line-height: 20px;
+    }
   }
 
   .project_img {
@@ -87,6 +92,10 @@ export default {
       height: 430px;
       bottom: -50px;
       vertical-align: middle;
+    }
+
+    @media (max-width: $media-mobile-breakpoint) {
+      display: none;
     }
   }
 }

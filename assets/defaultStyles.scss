@@ -14,6 +14,8 @@ $shadow-normal: 2px 5px 8.6px #0000001d;
 
 $transition-normal: all ease 0.15s;
 
+$media-mobile-breakpoint: 1024px;
+
 ::selection {
   background-color: $dark-transparent-accent;
   color: $dark-primary;

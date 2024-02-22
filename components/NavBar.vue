@@ -64,6 +64,10 @@ export default {
   .router-link-exact-active {
     color: $dark-accent;
   }
+
+  @media (max-width: $media-mobile-breakpoint) {
+    display: none;
+  }
 }
 
 .logo {
@@ -87,6 +91,10 @@ export default {
 
   &_text {
     align-self: center;
+  }
+
+  @media (max-width: $media-mobile-breakpoint) {
+    margin-left: 0;
   }
 }
 </style>

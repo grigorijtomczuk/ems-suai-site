@@ -63,6 +63,11 @@
   line-height: 64px;
   font-weight: bold;
   margin-bottom: 30px;
+
+  @media (max-width: $media-mobile-breakpoint) {
+    font-size: 32px;
+    line-height: 28px;
+  }
 }
 
 .flex {
@@ -77,6 +82,12 @@
 
   &_paragraph + &_paragraph {
     margin-top: 20px;
+  }
+
+  @media (max-width: $media-mobile-breakpoint) {
+    flex-basis: 100%;
+    font-size: 16px;
+    line-height: 20px;
   }
 }
 
@@ -113,6 +124,10 @@
     bottom: 15%;
     left: 0;
   }
+
+  @media (max-width: $media-mobile-breakpoint) {
+    display: none;
+  }
 }
 
 .background {
@@ -122,5 +137,9 @@
   top: 0;
   z-index: -1;
   user-select: none;
+
+  @media (max-width: $media-mobile-breakpoint) {
+    display: none;
+  }
 }
 </style>

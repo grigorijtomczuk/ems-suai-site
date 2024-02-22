@@ -41,8 +41,6 @@ img {
 
 .more-btn {
   margin-top: 40px;
-  padding-left: 40px;
-  padding-right: 40px;
 }
 
 .img-text {
@@ -66,5 +64,10 @@ img {
   font-weight: bold;
   max-width: 900px;
   text-shadow: $shadow-normal;
+
+  @media (max-width: $media-mobile-breakpoint) {
+    font-size: 32px;
+    line-height: 28px;
+  }
 }
 </style>

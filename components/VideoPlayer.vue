@@ -87,6 +87,10 @@
 .video {
   max-width: 100%;
   border-radius: 53px;
+
+  @media (max-width: $media-mobile-breakpoint) {
+    border-radius: 12px;
+  }
 }
 
 // .controls {

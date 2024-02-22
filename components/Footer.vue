@@ -80,6 +80,10 @@ export default {
     grid-template: auto / 1fr 3fr;
     align-items: center;
   }
+
+  @media (max-width: $media-mobile-breakpoint) {
+    display: none;
+  }
 }
 
 .logo {

@@ -60,14 +60,14 @@ const news = (await useFetch("/api/news?page=1&limit=12").then(
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 10px;
+  margin-top: 25px;
 }
 
 .news {
   display: flex;
   flex-wrap: wrap;
   gap: 20px;
-  margin-top: 20px;
+  margin-top: 35px;
 }
 
 .page-control {

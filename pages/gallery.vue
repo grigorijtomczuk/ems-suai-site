@@ -49,7 +49,7 @@ const images = (await useFetch("/api/images").then(
   display: flex;
   flex-wrap: wrap;
   gap: 22px;
-  margin-top: 62px;
+  margin-top: 35px;
 }
 
 .image {

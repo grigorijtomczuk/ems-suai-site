@@ -1,5 +1,5 @@
 import { Prisma } from "@prisma/client";
-import StatusCode from "status-code-enum";
+import { StatusCode } from "status-code-enum";
 
 // readonly?
 

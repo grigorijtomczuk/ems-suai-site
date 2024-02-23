@@ -19,30 +19,35 @@
           максимальной эффективности и производительности.
         </p>
       </div>
+
       <div class="parallax">
-        <img
-          class="parallax_image"
-          id="top-image"
-          src="@/assets/controller1.png"
-          draggable="false"
-          alt=""
-        />
-        <img
-          class="parallax_image"
-          id="right-image"
-          src="@/assets/circuit.png"
-          draggable="false"
-          alt=""
-        />
-        <img
-          class="parallax_image"
-          id="left-image"
-          src="@/assets/controller2.png"
-          draggable="false"
-          alt=""
-        />
+        <KinesisElement id="top-image" class="parallax_item" :strength="30">
+          <img
+            class="parallax_item_image"
+            src="@/assets/controller1.png"
+            draggable="false"
+            alt=""
+          />
+        </KinesisElement>
+        <KinesisElement id="right-image" class="parallax_item" :strength="25">
+          <img
+            class="parallax_item_image"
+            src="@/assets/circuit.png"
+            draggable="false"
+            alt=""
+          />
+        </KinesisElement>
+        <KinesisElement id="left-image" class="parallax_item" :strength="20">
+          <img
+            class="parallax_item_image"
+            src="@/assets/controller2.png"
+            draggable="false"
+            alt=""
+          />
+        </KinesisElement>
       </div>
     </div>
+
     <img
       class="background"
       src="@/assets/background.png"
@@ -96,33 +101,48 @@
   flex-basis: 700px;
   height: 600px;
 
-  &_image {
+  &_item {
     position: absolute;
-    display: block;
-    object-fit: fill;
-    user-select: none;
-  }
 
-  & #top-image {
-    z-index: 3;
-    width: 380px;
-    transform: rotate(-14deg);
-    top: 20%;
-    left: 22%;
-  }
-  & #right-image {
-    z-index: 2;
-    width: 430px;
-    transform: rotate(11deg);
-    bottom: 15%;
-    right: 0;
-  }
-  & #left-image {
-    z-index: 1;
-    width: 450px;
-    transform: rotate(-5deg);
-    bottom: 15%;
-    left: 0;
+    &_image {
+      display: block;
+      max-width: 100%;
+      max-height: 100%;
+      user-select: none;
+    }
+
+    &#top-image {
+      z-index: 3;
+      width: 380px;
+      top: 20%;
+      left: 22%;
+
+      & .parallax_item_image {
+        transform: rotate(-14deg);
+      }
+    }
+
+    &#right-image {
+      z-index: 2;
+      width: 430px;
+      bottom: 15%;
+      right: 0;
+
+      & .parallax_item_image {
+        transform: rotate(11deg);
+      }
+    }
+
+    &#left-image {
+      z-index: 1;
+      width: 450px;
+      bottom: 15%;
+      left: 0;
+
+      & .parallax_item_image {
+        transform: rotate(-5deg);
+      }
+    }
   }
 
   @media (max-width: $media-mobile-breakpoint) {

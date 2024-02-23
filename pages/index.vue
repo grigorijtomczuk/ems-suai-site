@@ -1,11 +1,13 @@
 <template>
-  <NewsSlider />
-  <div class="content">
-    <AboutUs />
-    <VideoPlayer />
-    <ProjectShowcase />
-    <ContactForm />
-  </div>
+  <KinesisContainer>
+    <NewsSlider />
+    <div class="content">
+      <AboutUs />
+      <VideoPlayer />
+      <ProjectShowcase />
+      <ContactForm />
+    </div>
+  </KinesisContainer>
 </template>
 
 <script setup lang="ts">

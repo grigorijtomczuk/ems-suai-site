@@ -11,6 +11,7 @@
     "prisma:dev": "prisma db push"
   },
   "dependencies": {
+    "@letstri/kinesis": "^0.2.1",
     "@nuxt/image": "^1.2.0",
     "@prisma/client": "^5.8.1",
     "sass": "^1.70.0",

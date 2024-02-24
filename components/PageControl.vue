@@ -21,6 +21,7 @@
     // width: 21px;
     // height: 21px;
     vertical-align: middle;
+    user-select: none;
   }
   &:hover {
     border-color: $dark-primary;

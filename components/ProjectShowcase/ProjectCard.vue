@@ -92,6 +92,7 @@ export default {
       height: 430px;
       bottom: -50px;
       vertical-align: middle;
+      user-select: none;
     }
 
     @media (max-width: $media-mobile-breakpoint) {

@@ -55,6 +55,7 @@ export default {
     text-decoration: none;
     color: inherit;
     transition: $transition-normal;
+    user-select: none;
   }
 
   *:hover {

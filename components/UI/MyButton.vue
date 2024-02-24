@@ -21,6 +21,7 @@ button {
   box-shadow: $shadow-normal;
   text-shadow: $shadow-normal;
   cursor: pointer;
+  user-select: none;
   transition: $transition-normal;
   &:hover {
     border-color: $dark-accent;

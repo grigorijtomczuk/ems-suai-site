@@ -124,6 +124,7 @@ export default {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    user-select: none;
     &:hover {
       color: $dark-accent;
       border-color: $dark-accent;

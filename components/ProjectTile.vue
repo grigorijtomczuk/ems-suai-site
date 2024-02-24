@@ -1,11 +1,15 @@
 <template>
-  <div class="tile">
+  <div class="tile" @click="$router.push(`/projects/${id}`)">
     <div class="title">{{ title }}</div>
   </div>
 </template>
 
 <script setup lang="ts">
 defineProps({
+  id: {
+    type: Number,
+    required: true,
+  },
   title: {
     type: String,
     required: true,

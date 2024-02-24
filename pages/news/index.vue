@@ -11,6 +11,7 @@
     <div class="news">
       <NewsTile
         v-for="news_item in news"
+        :id="news_item.id"
         :title="news_item.title"
         :date="formatDateString(news_item.createdAt)"
         :image-id="news_item.imageIds ? news_item.imageIds[0] : undefined"

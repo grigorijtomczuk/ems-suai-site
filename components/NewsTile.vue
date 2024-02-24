@@ -1,5 +1,5 @@
 <template>
-  <div class="tile">
+  <div class="tile" @click="$router.push(`/news/${id}`)">
     <div class="title">{{ title }}</div>
     <div class="date">{{ date }}</div>
   </div>
@@ -7,6 +7,10 @@
 
 <script setup lang="ts">
 defineProps({
+  id: {
+    type: Number,
+    required: true,
+  },
   title: {
     type: String,
     required: true,

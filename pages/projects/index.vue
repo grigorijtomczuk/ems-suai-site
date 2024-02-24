@@ -5,6 +5,7 @@
     <div class="projects">
       <ProjectTile
         v-for="project_item in projects"
+        :id="project_item.id"
         :title="project_item.title"
         :image-id="project_item.imageIds ? project_item.imageIds[0] : undefined"
       />

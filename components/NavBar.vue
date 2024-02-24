@@ -73,10 +73,7 @@ export default {
 .logo {
   display: flex;
   margin-left: 15%;
-
-  -webkit-user-select: none; /* Safari */
-  -ms-user-select: none; /* IE 10 and IE 11 */
-  user-select: none; /* Standard syntax */
+  user-select: none;
 
   :hover {
     cursor: pointer;
@@ -86,7 +83,6 @@ export default {
     padding: 5px;
     height: 100%;
     object-fit: contain;
-    filter: brightness(0) invert(1);
   }
 
   &_text {

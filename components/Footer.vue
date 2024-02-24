@@ -99,7 +99,6 @@ export default {
     padding: 5px 0;
     height: 100%;
     object-fit: contain;
-    filter: brightness(0) invert(1);
   }
   &_text {
     margin-left: 15px;

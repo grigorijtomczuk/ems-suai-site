@@ -42,7 +42,7 @@ export default {
   justify-content: space-between;
 
   background-color: $dark-background-mid;
-  box-shadow: 0px 5px 25px 10px rgba(0, 0, 0, 0.5);
+  box-shadow: $shadow-intense;
 
   border: 4px solid $dark-primary;
   border-radius: 40px;

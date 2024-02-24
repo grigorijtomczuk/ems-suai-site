@@ -14,8 +14,10 @@
     "@letstri/kinesis": "^0.2.1",
     "@nuxt/image": "^1.2.0",
     "@prisma/client": "^5.8.1",
+    "@videojs-player/vue": "^1.0.0",
     "sass": "^1.70.0",
-    "status-code-enum": "^1.0.0"
+    "status-code-enum": "^1.0.0",
+    "video.js": "^8.10.0"
   },
   "devDependencies": {
     "nuxt": "^3.9.3",

@@ -3,7 +3,7 @@
     <NewsSlider />
     <div class="content">
       <AboutUs />
-      <VideoPlayer />
+      <Player />
       <ProjectShowcase />
       <ContactForm />
     </div>

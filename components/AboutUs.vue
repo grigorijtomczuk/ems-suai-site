@@ -109,6 +109,7 @@
       max-width: 100%;
       max-height: 100%;
       user-select: none;
+      filter: drop-shadow($shadow-normal);
     }
 
     &#top-image {

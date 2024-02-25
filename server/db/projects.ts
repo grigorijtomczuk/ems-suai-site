@@ -38,7 +38,9 @@ export const updateProjectById = async ({
   id,
   data,
 }: IUpdateProjectByIdRequest) => {
-  const showcaseImage = await getImageById({ id: data.showcaseImageId! });
+  const showcaseImage = data.showcaseImageId
+    ? await getImageById({ id: data.showcaseImageId! })
+    : null;
   return await prisma.project.update({
     where: { id },
     data: {

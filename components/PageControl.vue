@@ -34,4 +34,4 @@
 }
 </style>
 
-<!-- TODO: raw SVG injection -->
+<!-- TODO: Raw SVG injection (nuxt-svgo?) -->

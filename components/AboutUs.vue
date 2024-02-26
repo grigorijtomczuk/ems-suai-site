@@ -153,7 +153,7 @@
 
 .background {
   position: absolute;
-  // FIXME: выровнять background без отрицательного позиционирования
+  // FIXME: Выровнять background без отрицательного позиционирования
   right: -21%;
   top: 0;
   z-index: -1;

@@ -14,3 +14,5 @@ export default defineEventHandler(async (event) => {
 
   return projects;
 });
+
+// TODO: Type safe responses

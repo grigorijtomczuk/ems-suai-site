@@ -28,5 +28,3 @@ export const deleteUserById = async ({ id }: IDeleteUserByIdRequest) =>
   await prisma.user.delete({ where: { id } });
 export const deleteUserByLogin = async ({ login }: IDeleteUserByLoginRequest) =>
   await prisma.user.delete({ where: { login } });
-
-// TODO: type-safety responses

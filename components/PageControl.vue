@@ -1,9 +1,9 @@
 <template>
   <button class="button" style="transform: scaleX(-1)">
-    <img class="button_icon" src="@/assets/arrow.svg" />
+    <SvgoArrow/>
   </button>
   <button class="button">
-    <img class="button_icon" src="@/assets/arrow.svg" />
+    <SvgoArrow/>
   </button>
 </template>
 

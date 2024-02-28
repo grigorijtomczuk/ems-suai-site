@@ -22,5 +22,5 @@ export default defineNuxtConfig({
     enabled: true,
   },
 
-  modules: ["@nuxt/image", 'nuxt-svgo', "@nuxtjs/color-mode"]
+  modules: ["@nuxt/image", "nuxt-svgo", "@nuxtjs/color-mode"],
 });

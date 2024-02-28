@@ -16,8 +16,7 @@
     "@prisma/client": "^5.8.1",
     "@videojs-player/vue": "^1.0.0",
     "sass": "^1.70.0",
-    "status-code-enum": "^1.0.0",
-    "video.js": "^8.10.0"
+    "status-code-enum": "^1.0.0"
   },
   "devDependencies": {
     "@nuxtjs/color-mode": "^3.3.2",

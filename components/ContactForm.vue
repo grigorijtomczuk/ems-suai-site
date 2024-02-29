@@ -3,16 +3,10 @@
   <input class="myInput" type="text" placeholder="Имя" />
   <input class="myInput" type="email" placeholder="Почта" />
   <textarea class="myInput txtArea" placeholder="Сообщение" />
-  <MyButton class="btn">ОТПРАВИТЬ</MyButton>
+  <UIMyButton class="btn">ОТПРАВИТЬ</UIMyButton>
 </template>
 
-<script lang="ts">
-import MyButton from "./UI/MyButton.vue";
-
-export default {
-  components: { MyButton },
-};
-</script>
+<script setup lang="ts"></script>
 
 <style scoped lang="scss">
 .btn {

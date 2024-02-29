@@ -47,7 +47,7 @@ interface IResponseStatusCode {
 
 export interface IGetAllUsersRequest {}
 export interface IGetAllUsersResponse extends IResponseStatusCode {
-  users: IUser[];
+  data: IUser[];
 }
 
 export interface IGetAllTagsRequest {}
@@ -80,7 +80,7 @@ export interface IGetUserByLoginRequest {
   login: string;
 }
 export interface IGetUserResponse extends IResponseStatusCode {
-  user: IUser;
+  data: IUser;
 }
 
 export interface IGetTagByIdRequest {
@@ -107,7 +107,7 @@ export interface IGetNewsByTitleRequest {
   title: string;
 }
 export interface IGetNewsResponse extends IResponseStatusCode {
-  news: INews;
+  data: INews;
 }
 
 export interface IGetProjectByIdRequest {
@@ -117,7 +117,7 @@ export interface IGetProjectByTitleRequest {
   title: string;
 }
 export interface IGetProjectResponse extends IResponseStatusCode {
-  project: IProject;
+  data: IProject;
 }
 
 // -------------

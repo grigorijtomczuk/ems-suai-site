@@ -1,6 +1,6 @@
 import { getNewsById } from "@/server/db/news";
 
-export default defineEventHandler((event) => {
+export default defineEventHandler(async (event) => {
   const id = parseInt(getRouterParam(event, "id")!);
-  return getNewsById({ id });
+  return { data: await getNewsById({ id }) };
 });

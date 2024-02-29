@@ -10,7 +10,7 @@
   <div class="content">
     <h1 class="title">{{ news.title }}</h1>
 
-    <div class="tags">
+    <div v-if="news.tags.length !== 0" class="tags">
       <Tag
         v-for="(tagItem, index) in news.tags"
         :key="tagItem.id"
@@ -27,12 +27,16 @@
 </template>
 
 <script setup lang="ts">
-import type { INews } from "~/types/api-types";
+import type { IGetNewsResponse } from "~/types/api-types";
 
 const { id } = useRoute().params;
-const news = (await useFetch<INews>(`/api/news/${id}`).then(
-  (news) => news.data.value
-)) as INews;
+const news = await useFetch<IGetNewsResponse>(`/api/news/${id}`).then(
+  (news) => news.data.value?.data!
+);
+
+useHead({
+  title: news.title,
+});
 
 const formatedDate = formatDateString(news.createdAt);
 </script>
@@ -41,8 +45,7 @@ const formatedDate = formatDateString(news.createdAt);
 .image-container {
   position: relative;
   user-select: none;
-
-  img {
+  & img {
     object-fit: cover;
     width: 100%;
     height: 600px;
@@ -50,28 +53,31 @@ const formatedDate = formatDateString(news.createdAt);
   }
 }
 
-.tags {
-  margin-top: 10px;
-  display: flex;
-  gap: 5px;
+.content {
+  width: 1420px;
+  margin: 0 auto;
+  margin-bottom: 160px;
 }
 
 .title {
   font-size: 64px;
 }
 
+.tags {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .time {
-  margin-top: 10px;
+  margin-top: 16px;
   color: $color-secondary;
 }
 
 .text {
   margin-top: 20px;
   font-size: 24px;
-}
-
-.content {
-  margin-left: 15%;
-  margin-right: 15%;
+  line-height: 36px;
 }
 </style>

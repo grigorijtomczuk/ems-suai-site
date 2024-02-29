@@ -9,30 +9,28 @@
 
   <div class="content">
     <h1 class="title">{{ project.title }}</h1>
-
-    <p class="time">{{ formatedDate }}</p>
-
     <p class="text">{{ project.text }}</p>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { IProject } from "~/types/api-types";
+import type { IGetProjectResponse } from "~/types/api-types";
 
 const { id } = useRoute().params;
-const project = (await useFetch<IProject>(`/api/projects/${id}`).then(
-  (project) => project.data.value
-)) as IProject;
+const project = await useFetch<IGetProjectResponse>(`/api/projects/${id}`).then(
+  (project) => project.data.value?.data!
+);
 
-const formatedDate = formatDateString(project.createdAt);
+useHead({
+  title: project.title,
+});
 </script>
 
 <style scoped lang="scss">
 .image-container {
   position: relative;
   user-select: none;
-
-  img {
+  & img {
     object-fit: cover;
     width: 100%;
     height: 600px;
@@ -40,22 +38,19 @@ const formatedDate = formatDateString(project.createdAt);
   }
 }
 
-.title {
-  font-size: 64px;
+.content {
+  width: 1420px;
+  margin: 0 auto;
+  margin-bottom: 160px;
 }
 
-.time {
-  margin-top: 10px;
-  color: $color-secondary;
+.title {
+  font-size: 64px;
 }
 
 .text {
   margin-top: 20px;
   font-size: 24px;
-}
-
-.content {
-  margin-left: 15%;
-  margin-right: 15%;
+  line-height: 36px;
 }
 </style>

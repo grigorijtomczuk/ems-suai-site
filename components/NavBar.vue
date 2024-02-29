@@ -73,33 +73,6 @@ export default {
   background-color: $color-foreground;
 }
 
-#theme-switcher {
-  margin-right: 15px;
-  position: absolute;
-  right: 0;
-  background-color: transparent;
-  border: none;
-  margin-top: auto;
-  margin-bottom: auto;
-  height: 100%;
-  display: block;
-  cursor: pointer;
-
-  & .nuxt-icon {
-    height: 60%;
-    width: auto;
-    display: none;
-
-    &.active {
-      display: block;
-    }
-  }
-
-  & .theme-icon {
-    color: $color-primary;
-  }
-}
-
 .nav-buttons {
   /* color: var(--dark-text); */
   background-color: $color-foreground;
@@ -156,6 +129,37 @@ export default {
 
   @media (max-width: $media-mobile-breakpoint) {
     margin-left: 0;
+  }
+}
+
+#theme-switcher {
+  margin-right: 15px;
+  position: absolute;
+  right: 0;
+  background-color: transparent;
+  border: none;
+  margin-top: auto;
+  margin-bottom: auto;
+  height: 100%;
+  display: block;
+  cursor: pointer;
+
+  & .nuxt-icon {
+    height: 60%;
+    width: auto;
+    display: none;
+
+    &.active {
+      display: block;
+    }
+  }
+
+  & .theme-icon {
+    color: $color-primary;
+    transition: $transition-normal;
+    &:hover {
+      color: $color-accent;
+    }
   }
 }
 </style>

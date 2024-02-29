@@ -17,14 +17,15 @@ defineProps({
   font-size: 14px;
   height: 32px;
   border-radius: 30px;
-  border: 2px solid $color-primary;
+  color: $color-secondary;
+  border: 2px solid $color-secondary;
   padding: 8px 14px;
   cursor: pointer;
   user-select: none;
   transition: $transition-normal;
   &:hover {
-    color: $color-secondary;
-    border-color: $color-secondary;
+    color: $color-primary;
+    border-color: $color-primary;
   }
 }
 </style>

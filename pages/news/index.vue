@@ -19,7 +19,7 @@
     </div>
 
     <div class="page-control">
-      <PageControl v-if="!(news.length < limit)" />
+      <PageControl v-model="pageNumber" v-if="!(news.length < limit)" />
     </div>
   </div>
 </template>
@@ -27,12 +27,18 @@
 <script setup lang="ts">
 import type { INews, ITag } from "@/types/api-types";
 
+let pageNumber= ref(1);
+
 function formatDateString(dateString: string) {
   const date = new Date(dateString);
   return `
   ${date.toLocaleDateString("ru-RU")} ${date.toLocaleTimeString("ru-RU")}
   `;
 }
+
+watch(pageNumber, async (newVal, oldVal) => {
+  console.log(newVal);
+})
 
 useHead({
   title: "Новости",

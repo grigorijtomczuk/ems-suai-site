@@ -12,13 +12,19 @@
     </div>
 
     <div class="page-control">
-      <PageControl v-if="!(projects.length < limit)" />
+      <PageControl v-model="pageNumber" v-if="!(projects.length < limit)" />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import type { IProject } from "@/types/api-types";
+
+let pageNumber= ref(1);
+
+watch(pageNumber, async (newVal, oldVal) => {
+  console.log(newVal);
+})
 
 useHead({
   title: "Проекты",

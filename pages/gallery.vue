@@ -15,13 +15,19 @@
     </div>
 
     <div class="page-control">
-      <PageControl />
+      <PageControl v-model="pageNumber" />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import type { IImage } from "@/types/api-types";
+
+let pageNumber= ref(1);
+
+watch(pageNumber, async (newVal, oldVal) => {
+  console.log(newVal);
+})
 
 useHead({
   title: "Галерея",

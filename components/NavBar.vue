@@ -156,7 +156,6 @@ export default {
     height: 60%;
     width: auto;
     display: none;
-
     &.active {
       display: block;
     }
@@ -165,10 +164,10 @@ export default {
   & .theme-icon {
     color: $color-primary;
     transition: $transition-normal;
+  }
 
-    &:hover {
-      color: $color-accent;
-    }
+  &:hover .theme-icon {
+    color: $color-accent;
   }
 }
 </style>

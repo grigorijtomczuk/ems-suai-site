@@ -50,6 +50,10 @@ $ npm run preview
 
 ## API
 
+### Swagger UI
+
+`http://localhost:3000/_nitro/swagger`
+
 ### Images
 
 - `GET /api/images` (getAll)

@@ -23,4 +23,9 @@ export default defineNuxtConfig({
   },
 
   modules: ["@nuxt/image", "nuxt-svgo", "@nuxtjs/color-mode"],
+  nitro: {
+    experimental: {
+      openAPI: true,
+    },
+  },
 });

@@ -57,7 +57,7 @@ const images = (await useFetch("/api/images").then(
   width: 460px;
   height: 350px;
   border-radius: 25px;
-  background-color: #3f3f3f;
+  background-color: $color-background-mid;
   cursor: pointer;
   user-select: none;
   transition: $transition-normal;

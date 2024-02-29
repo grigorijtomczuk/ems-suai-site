@@ -12,15 +12,19 @@
 }
 
 .light-mode {
-  --color-foreground: #f6f8fa;
-  --color-background: #ffffff;
-  --color-background-mid: #e4e2e2;
+  --color-foreground: #ffffff;
+  --color-background: #edeef0;
+  --color-background-mid: #ffffff;
   --color-background-tr: #ffffff80;
-  --color-primary: #3d3d3d;
+  --color-primary: #191919;
   --color-secondary: #888888;
   --color-accent: #ffa500;
   --color-transparent-accent: #ffa500aa;
 }
+
+$color-news-text: #f3f3f3;
+$color-news-button: #f3f3f3;
+$color-news-dots: #2b2d31;
 
 $color-foreground: var(--color-foreground);
 $color-background: var(--color-background);

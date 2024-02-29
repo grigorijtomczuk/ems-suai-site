@@ -1,7 +1,7 @@
 <template>
   <nav class="navbar">
     <div class="logo" @click="toMain()">
-      <img class="logo_img" src="../assets/logo.svg" />
+      <SvgoLogo class="logo_img" />
       <p class="logo_text">ЛВВС<br />4 ИНСТИТУТА</p>
     </div>
     <div class="nav-buttons">
@@ -13,9 +13,9 @@
     </div>
 
     <button id="theme-switcher" @click="switchTheme">
-      <SvgoSystem class="theme-icon" :class="{ active: themeCookie == 2 }" />
-      <SvgoSun class="theme-icon" :class="{ active: themeCookie == 0 }" />
-      <SvgoMoon class="theme-icon" :class="{ active: themeCookie == 1 }" />
+      <SvgoSystem class="theme-icon" :class="{ active: themeCookie == 0 }" />
+      <SvgoSun class="theme-icon" :class="{ active: themeCookie == 1 }" />
+      <SvgoMoon class="theme-icon" :class="{ active: themeCookie == 2 }" />
     </button>
   </nav>
 </template>
@@ -24,7 +24,22 @@
 const colorMode = useColorMode();
 
 const themeCookie = useCookie<number>("theme", { maxAge: 259200 });
-themeCookie.value = themeCookie.value || 2;
+themeCookie.value = themeCookie.value || 0;
+
+switch (themeCookie.value) {
+  case 0:
+    colorMode.preference = "system";
+    break;
+  case 1:
+    colorMode.preference = "light";
+    break;
+  case 2:
+    colorMode.preference = "dark";
+    break;
+  default:
+    colorMode.preference = "dark";
+    break;
+}
 
 const switchTheme = () => {
   let theme = themeCookie.value;
@@ -120,7 +135,10 @@ export default {
   &_img {
     padding: 5px;
     height: 100%;
+    width: auto;
     object-fit: contain;
+    fill: inherit;
+    stroke: $color-primary;
   }
 
   &_text {
@@ -157,6 +175,7 @@ export default {
   & .theme-icon {
     color: $color-primary;
     transition: $transition-normal;
+
     &:hover {
       color: $color-accent;
     }

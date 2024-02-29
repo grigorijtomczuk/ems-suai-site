@@ -30,7 +30,7 @@ defineProps({
   gap: 8px;
   width: 340px;
   height: 340px;
-  background: linear-gradient(#3f3f3f, $color-foreground);
+  background: linear-gradient($color-background-mid, $color-foreground);
   border-radius: 50px;
   padding: 32px;
   cursor: pointer;

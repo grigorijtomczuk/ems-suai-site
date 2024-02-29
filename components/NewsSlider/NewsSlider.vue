@@ -132,7 +132,7 @@ export default {
   height: 15px;
   width: 15px;
   margin: 0 2px;
-  background-color: $color-background;
+  background-color: $color-news-dots;
   border-radius: 4px;
   transition: background-color 0.6s ease;
   opacity: 80%;
@@ -140,7 +140,7 @@ export default {
 }
 
 .active {
-  background-color: $color-primary;
+  background-color: $color-news-button;
   opacity: 100%;
 }
 

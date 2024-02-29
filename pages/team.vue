@@ -115,10 +115,10 @@ useHead({
 .person-card_image {
   width: 330px;
   height: 430px;
-  background-color: #3f3f3f;
+  background-color: $color-background-mid;
   border-radius: 50px;
   margin: 0 auto;
-  background-image: url("@/assets/person.svg");
+  background-image: url("../assets/person.svg");
   background-repeat: no-repeat;
   background-size: 75%;
   background-position: 50% 50%;

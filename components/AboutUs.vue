@@ -160,7 +160,7 @@
   user-select: none;
 
   .light-mode & {
-    filter: brightness(0.33) invert(1);
+    filter: brightness(0.66) invert(1);
   }
 
   @media (max-width: $media-mobile-breakpoint) {

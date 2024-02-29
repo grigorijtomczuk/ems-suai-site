@@ -41,6 +41,8 @@ img {
 
 .more-btn {
   margin-top: 40px;
+  color: $color-news-button;
+  border-color: $color-news-button;
 }
 
 .img-text {
@@ -57,7 +59,8 @@ img {
 
 /* Caption text */
 .text {
-  color: $color-primary;
+  color: $color-news-text;
+  height: 150px;
   font-size: 64px;
   line-height: 74px;
   text-transform: none;

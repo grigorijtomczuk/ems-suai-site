@@ -24,7 +24,7 @@
         <KinesisElement id="top-image" class="parallax_item" :strength="30">
           <img
             class="parallax_item_image"
-            src="@/assets/controller1.png"
+            src="@/assets/images/controller1.png"
             draggable="false"
             alt=""
           />
@@ -32,7 +32,7 @@
         <KinesisElement id="right-image" class="parallax_item" :strength="25">
           <img
             class="parallax_item_image"
-            src="@/assets/circuit.png"
+            src="@/assets/images/circuit.png"
             draggable="false"
             alt=""
           />
@@ -40,7 +40,7 @@
         <KinesisElement id="left-image" class="parallax_item" :strength="20">
           <img
             class="parallax_item_image"
-            src="@/assets/controller2.png"
+            src="@/assets/images/controller2.png"
             draggable="false"
             alt=""
           />
@@ -50,7 +50,7 @@
 
     <img
       class="background"
-      src="@/assets/background.png"
+      src="@/assets/images/background.png"
       draggable="false"
       alt=""
     />

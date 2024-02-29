@@ -1,47 +1,5 @@
 @import url("https://fonts.cdnfonts.com/css/roboto");
 
-.dark-mode {
-  --color-foreground: #151515;
-  --color-background: #2b2d31;
-  --color-background-mid: #262729;
-  --color-background-tr: #2b2d3180;
-  --color-primary: #f3f3f3;
-  --color-secondary: #c7c7c7;
-  --color-accent: #ffa500;
-  --color-transparent-accent: #ffa500aa;
-}
-
-.light-mode {
-  --color-foreground: #ffffff;
-  --color-background: #edeef0;
-  --color-background-mid: #ffffff;
-  --color-background-tr: #ffffff80;
-  --color-primary: #191919;
-  --color-secondary: #6d6d6d;
-  --color-accent: #ffa500;
-  --color-transparent-accent: #ffa500aa;
-}
-
-$color-news-text: #f3f3f3;
-$color-news-button: #f3f3f3;
-$color-news-dots: #2b2d31;
-
-$color-foreground: var(--color-foreground);
-$color-background: var(--color-background);
-$color-background-mid: var(--color-background-mid);
-$color-background-tr: var(--color-background-tr);
-$color-primary: var(--color-primary);
-$color-secondary: var(--color-secondary);
-$color-accent: var(--color-accent);
-$color-transparent-accent: var(--color-transparent-accent);
-
-$shadow-normal: 2px 5px 8.6px #0000001d;
-$shadow-intense: 2px 5px 25px #0000006d;
-
-$transition-normal: all ease 0.15s;
-
-$media-mobile-breakpoint: 1024px;
-
 ::selection {
   background-color: $color-transparent-accent;
   color: $color-primary;

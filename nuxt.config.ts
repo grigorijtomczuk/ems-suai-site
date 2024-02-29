@@ -1,13 +1,14 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
 
 export default defineNuxtConfig({
-  css: ["~/assets/reset.scss"],
+  css: ["~/assets/styles/_reset.scss"],
 
   vite: {
     css: {
       preprocessorOptions: {
         scss: {
-          additionalData: '@import "~/assets/defaultStyles.scss";',
+          additionalData: `@import "~/assets/styles/_variables.scss";
+          @import "~/assets/styles/_default.scss";`,
         },
       },
     },

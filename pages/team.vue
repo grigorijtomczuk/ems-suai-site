@@ -5,23 +5,33 @@
 
       <div class="people">
         <div class="person-card">
-          <div class="person-card_image"></div>
+          <div class="person-card_image">
+            <SvgoPerson class="person-card_icon" />
+          </div>
           <div class="person-card_name">Иванов Иван Иванович</div>
         </div>
         <div class="person-card">
-          <div class="person-card_image"></div>
+          <div class="person-card_image">
+            <SvgoPerson class="person-card_icon" />
+          </div>
           <div class="person-card_name">Киселев Дмитрий Сергеевич</div>
         </div>
         <div class="person-card">
-          <div class="person-card_image"></div>
+          <div class="person-card_image">
+            <SvgoPerson class="person-card_icon" />
+          </div>
           <div class="person-card_name">Иванова Оксана Даниловна</div>
         </div>
         <div class="person-card">
-          <div class="person-card_image"></div>
+          <div class="person-card_image">
+            <SvgoPerson class="person-card_icon" />
+          </div>
           <div class="person-card_name">Иванова Оксана Даниловна</div>
         </div>
         <div class="person-card">
-          <div class="person-card_image"></div>
+          <div class="person-card_image">
+            <SvgoPerson class="person-card_icon" />
+          </div>
           <div class="person-card_name">Иванов Иван Иванович</div>
         </div>
       </div>
@@ -32,27 +42,39 @@
 
       <div class="people">
         <div class="person-card">
-          <div class="person-card_image"></div>
+          <div class="person-card_image">
+            <SvgoPerson class="person-card_icon" />
+          </div>
           <div class="person-card_name">Иванов Иван Иванович</div>
         </div>
         <div class="person-card">
-          <div class="person-card_image"></div>
+          <div class="person-card_image">
+            <SvgoPerson class="person-card_icon" />
+          </div>
           <div class="person-card_name">Иванов Иван Иванович</div>
         </div>
         <div class="person-card">
-          <div class="person-card_image"></div>
+          <div class="person-card_image">
+            <SvgoPerson class="person-card_icon" />
+          </div>
           <div class="person-card_name">Иванов Иван Иванович</div>
         </div>
         <div class="person-card">
-          <div class="person-card_image"></div>
+          <div class="person-card_image">
+            <SvgoPerson class="person-card_icon" />
+          </div>
           <div class="person-card_name">Иванов Иван Иванович</div>
         </div>
         <div class="person-card">
-          <div class="person-card_image"></div>
+          <div class="person-card_image">
+            <SvgoPerson class="person-card_icon" />
+          </div>
           <div class="person-card_name">Иванов Иван Иванович</div>
         </div>
         <div class="person-card">
-          <div class="person-card_image"></div>
+          <div class="person-card_image">
+            <SvgoPerson class="person-card_icon" />
+          </div>
           <div class="person-card_name">Иванов Иван Иванович</div>
         </div>
       </div>
@@ -100,27 +122,32 @@ useHead({
   &:nth-child(even) &_image {
     transform: rotate(1deg);
   }
-}
 
-.person-card_name {
-  text-align: center;
-  font-size: 28px;
-  line-height: 34px;
-  margin-top: 24px;
-  max-width: 75%;
-  margin-left: auto;
-  margin-right: auto;
-}
+  &_name {
+    text-align: center;
+    font-size: 28px;
+    line-height: 34px;
+    margin-top: 24px;
+    max-width: 75%;
+    margin-left: auto;
+    margin-right: auto;
+  }
 
-.person-card_image {
-  width: 330px;
-  height: 430px;
-  background-color: $color-background-mid;
-  border-radius: 50px;
-  margin: 0 auto;
-  background-image: url("../assets/person.svg");
-  background-repeat: no-repeat;
-  background-size: 75%;
-  background-position: 50% 50%;
+  &_image {
+    width: 330px;
+    height: 430px;
+    background-color: $color-background-mid;
+    border-radius: 50px;
+    margin: 0 auto;
+  }
+
+  &_icon {
+    color: $color-secondary;
+    font-size: 225px;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
 }
 </style>

@@ -41,10 +41,10 @@ export default {
   align-items: baseline;
   justify-content: space-between;
 
-  background-color: $dark-background-mid;
+  background-color: $color-background-mid;
   box-shadow: $shadow-intense;
 
-  border: 4px solid $dark-primary;
+  border: 4px solid $color-primary;
   border-radius: 40px;
   min-height: 370px;
   position: relative;

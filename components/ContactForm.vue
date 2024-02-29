@@ -39,8 +39,8 @@ h1 {
   height: 60px;
   border: none;
   border-radius: 15px;
-  background-color: $dark-background-mid;
-  color: $dark-primary;
+  background-color: $color-background-mid;
+  color: $color-primary;
   font-family: inherit;
 
   padding-left: 20px;

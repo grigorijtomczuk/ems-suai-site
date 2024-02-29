@@ -11,21 +11,21 @@ button {
   border-radius: 25px;
   border-width: 4px;
   font-size: 1.1em;
-  border-color: $dark-primary;
+  border-color: $color-primary;
   border-style: solid;
   font-family: inherit;
   display: inline-block;
   font-weight: bold;
   font-size: 24px;
-  color: $dark-primary;
+  color: $color-primary;
   box-shadow: $shadow-normal;
   text-shadow: $shadow-normal;
   cursor: pointer;
   user-select: none;
   transition: $transition-normal;
   &:hover {
-    border-color: $dark-accent;
-    color: $dark-accent;
+    border-color: $color-accent;
+    color: $color-accent;
   }
 
   @media (max-width: $media-mobile-breakpoint) {

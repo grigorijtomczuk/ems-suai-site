@@ -2,7 +2,7 @@
   <footer class="footer">
     <div class="footer_content">
       <div class="logo" @click="toMain()">
-        <img class="logo_img" src="@/assets/logo.svg" />
+        <img class="logo_img" src="../assets/logo.svg" />
         <p class="logo_text">ЛВВС<br />4 ИНСТИТУТА</p>
       </div>
       <div class="nav-buttons">
@@ -69,10 +69,10 @@ export default {
   display: flex;
   align-items: center;
   justify-content: center;
-  border-top: 1px solid $dark-secondary;
+  border-top: 1px solid $color-secondary;
   width: 100%;
   height: 216px;
-  background-color: $dark-foreground;
+  background-color: $color-foreground;
   &_content {
     margin: 0 auto;
     width: 70%;
@@ -114,20 +114,20 @@ export default {
   gap: 8px;
   &_button {
     transition: $transition-normal;
-    border: 1px solid $dark-primary;
+    border: 1px solid $color-primary;
     border-radius: 3px;
     font-size: 14px;
     padding: 8px 10px;
     text-decoration: none;
-    color: $dark-primary;
+    color: $color-primary;
     // max-width: 175px;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
     user-select: none;
     &:hover {
-      color: $dark-accent;
-      border-color: $dark-accent;
+      color: $color-accent;
+      border-color: $color-accent;
     }
   }
 }
@@ -141,10 +141,10 @@ export default {
   line-height: 1.2;
   &_item {
     &_title {
-      color: $dark-secondary;
+      color: $color-secondary;
     }
     &_text {
-      color: $dark-primary;
+      color: $color-primary;
     }
   }
 }

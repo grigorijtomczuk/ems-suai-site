@@ -57,7 +57,7 @@ img {
 
 /* Caption text */
 .text {
-  color: $dark-primary;
+  color: $color-primary;
   font-size: 64px;
   line-height: 74px;
   text-transform: none;

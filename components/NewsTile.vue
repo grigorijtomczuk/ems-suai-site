@@ -35,7 +35,7 @@ defineProps({
   gap: 8px;
   width: 340px;
   height: 340px;
-  background: linear-gradient(#3f3f3f, $dark-foreground);
+  background: linear-gradient(#3f3f3f, $color-foreground);
   border-radius: 50px;
   padding: 32px;
   cursor: pointer;
@@ -54,6 +54,6 @@ defineProps({
 .date {
   font-weight: normal;
   font-size: 16px;
-  color: $dark-secondary;
+  color: $color-secondary;
 }
 </style>

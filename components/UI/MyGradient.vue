@@ -14,8 +14,8 @@
   background: linear-gradient(
     #ffffff00,
     #ffffff00,
-    $dark-background-tr,
-    $dark-background
+    $color-background-tr,
+    $color-background
   );
 }
 </style>

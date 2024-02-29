@@ -1,9 +1,9 @@
 <template>
   <button class="button" style="transform: scaleX(-1)">
-    <SvgoArrow/>
+    <SvgoArrow />
   </button>
   <button class="button">
-    <SvgoArrow/>
+    <SvgoArrow />
   </button>
 </template>
 
@@ -12,9 +12,9 @@
   width: 46px;
   height: 46px;
   border-radius: 13px;
-  border: 1px solid $dark-secondary;
-  background-color: $dark-foreground;
-  color: $dark-secondary;
+  border: 1px solid $color-secondary;
+  background-color: $color-foreground;
+  color: $color-secondary;
   cursor: pointer;
   transition: $transition-normal;
   &_icon {
@@ -24,8 +24,8 @@
     user-select: none;
   }
   &:hover {
-    border-color: $dark-primary;
-    color: $dark-primary;
+    border-color: $color-primary;
+    color: $color-primary;
   }
 }
 
@@ -33,5 +33,3 @@
   margin-left: 10px;
 }
 </style>
-
-<!-- TODO: Raw SVG injection (nuxt-svgo?) -->

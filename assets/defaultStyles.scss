@@ -1,14 +1,35 @@
 @import url("https://fonts.cdnfonts.com/css/roboto");
 
-$dark-foreground: #151515;
-$dark-background: #2b2d31;
-$dark-background-mid: #262729;
-$dark-background-tr: #2b2d3180;
+.dark-mode {
+  --color-foreground: #151515;
+  --color-background: #2b2d31;
+  --color-background-mid: #262729;
+  --color-background-tr: #2b2d3180;
+  --color-primary: #f3f3f3;
+  --color-secondary: #999999;
+  --color-accent: #ffa500;
+  --color-transparent-accent: #ffa500aa;
+}
 
-$dark-primary: #f3f3f3;
-$dark-secondary: #999999;
-$dark-accent: #ffa500;
-$dark-transparent-accent: #ffa500aa;
+.light-mode {
+  --color-foreground: #f6f8fa;
+  --color-background: #ffffff;
+  --color-background-mid: #e4e2e2;
+  --color-background-tr: #ffffff80;
+  --color-primary: #3d3d3d;
+  --color-secondary: #888888;
+  --color-accent: #ffa500;
+  --color-transparent-accent: #ffa500aa;
+}
+
+$color-foreground: var(--color-foreground);
+$color-background: var(--color-background);
+$color-background-mid: var(--color-background-mid);
+$color-background-tr: var(--color-background-tr);
+$color-primary: var(--color-primary);
+$color-secondary: var(--color-secondary);
+$color-accent: var(--color-accent);
+$color-transparent-accent: var(--color-transparent-accent);
 
 $shadow-normal: 2px 5px 8.6px #0000001d;
 $shadow-intense: 2px 5px 25px #0000006d;
@@ -18,20 +39,20 @@ $transition-normal: all ease 0.15s;
 $media-mobile-breakpoint: 1024px;
 
 ::selection {
-  background-color: $dark-transparent-accent;
-  color: $dark-primary;
+  background-color: $color-transparent-accent;
+  color: $color-primary;
 }
 
 body {
-  background-color: $dark-background;
-  color: $dark-primary;
+  background-color: $color-background;
+  color: $color-primary;
   font-family: "Roboto";
 }
 
 .link-oneline {
   position: relative;
   transition: $transition-normal;
-  color: $dark-primary;
+  color: $color-primary;
   text-decoration: none;
   &::before {
     display: block;
@@ -39,31 +60,31 @@ body {
     bottom: -1px;
     left: 0;
     transition: $transition-normal;
-    background-color: $dark-primary;
+    background-color: $color-primary;
     width: 100%;
     height: 0.125em;
     content: "";
   }
   &:hover {
-    color: $dark-accent;
+    color: $color-accent;
   }
   &:hover::before {
     bottom: -3px;
-    background-color: $dark-accent;
+    background-color: $color-accent;
   }
 }
 
 .link-multiline {
   transition: $transition-normal, background-size 400ms;
-  background: linear-gradient(to right, $dark-primary, $dark-primary),
-    linear-gradient(to right, $dark-accent, $dark-accent);
+  background: linear-gradient(to right, $color-primary, $color-primary),
+    linear-gradient(to right, $color-accent, $color-accent);
   background-position: 100% 100%, 0 100%;
   background-size: 100% 0.125em, 0 0.125em;
   background-repeat: no-repeat;
-  color: $dark-primary;
+  color: $color-primary;
   text-decoration: none;
   &:hover {
     background-size: 0 0.125em, 100% 0.125em;
-    color: $dark-accent;
+    color: $color-accent;
   }
 }

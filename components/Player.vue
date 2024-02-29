@@ -8,7 +8,6 @@
       :volume="0.6"
       :fluid="true"
       aspectRatio="16:9"
-      language="fr"
     />
   </div>
 </template>
@@ -21,7 +20,7 @@
   margin-bottom: 60px;
   border-radius: 53px;
   overflow: hidden;
-  border: 4px solid $dark-primary;
+  border: 4px solid $color-primary;
   box-shadow: $shadow-intense;
   user-select: none;
 }
@@ -32,5 +31,11 @@
   margin-right: auto;
   width: 75% !important;
   border-radius: 8px;
+}
+
+.vjs-big-play-button {
+  top: 50% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%);
 }
 </style>

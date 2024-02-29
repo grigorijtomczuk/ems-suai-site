@@ -49,6 +49,7 @@ defineProps({
 .title {
   font-size: 32px;
   font-weight: bold;
+  overflow-wrap: break-word;
 }
 
 .date {

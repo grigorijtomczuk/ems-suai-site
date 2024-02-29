@@ -15,27 +15,33 @@
     </div>
 
     <div class="page-control">
-      <PageControl v-model="pageNumber" />
+      <PageControl v-model="pageNumber" :max-value="images.max_page!" />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { IImage } from "@/types/api-types";
-
-let pageNumber= ref(1);
-
-watch(pageNumber, async (newVal, oldVal) => {
-  console.log(newVal);
-})
+import type { IGetAllImagesResponse } from "@/types/api-types";
 
 useHead({
   title: "Галерея",
 });
 
-const images = (await useFetch("/api/images").then(
-  (projects) => projects.data
-)) as IImage[];
+const limit = 12;
+const images = useState<IGetAllImagesResponse>("images");
+const pageNumber = useState("galleryPageNumber", () => 1);
+
+await callOnce(async () => {
+  images.value = await $fetch<IGetAllImagesResponse>(
+    `/api/images?page=1&limit=${limit}`
+  );
+});
+
+watch(pageNumber, async (newValue, oldValue) => {
+  images.value = await $fetch<IGetAllImagesResponse>(
+    `/api/images?page=${newValue}&limit=${limit}`
+  );
+});
 </script>
 
 <style scoped lang="scss">

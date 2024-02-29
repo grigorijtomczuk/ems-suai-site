@@ -10,7 +10,7 @@
 
     <div class="news">
       <NewsTile
-        v-for="news_item in news"
+        v-for="news_item in news.data"
         :id="news_item.id"
         :title="news_item.title"
         :date="formatDateString(news_item.createdAt)"
@@ -19,15 +19,13 @@
     </div>
 
     <div class="page-control">
-      <PageControl v-model="pageNumber" v-if="!(news.length < limit)" />
+      <PageControl v-model="pageNumber" :max-value="news.max_page!" />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { INews, ITag } from "@/types/api-types";
-
-let pageNumber= ref(1);
+import type { IGetAllNewsResponse, ITag } from "@/types/api-types";
 
 function formatDateString(dateString: string) {
   const date = new Date(dateString);
@@ -36,22 +34,29 @@ function formatDateString(dateString: string) {
   `;
 }
 
-watch(pageNumber, async (newVal, oldVal) => {
-  console.log(newVal);
-})
-
 useHead({
   title: "Новости",
 });
 
-const limit = 12;
-
 const tags = (await useFetch<ITag[]>("/api/tags").then(
   (tags) => tags.data.value
 )) as ITag[];
-const news = (await useFetch<INews[]>(`/api/news?page=1&limit=${limit}`).then(
-  (news) => news.data.value
-)) as INews[];
+
+const limit = 12;
+const news = useState<IGetAllNewsResponse>("news");
+const pageNumber = useState("newsPageNumber", () => 1);
+
+await callOnce(async () => {
+  news.value = await $fetch<IGetAllNewsResponse>(
+    `/api/news?page=1&limit=${limit}`
+  );
+});
+
+watch(pageNumber, async (newValue, oldValue) => {
+  news.value = await $fetch<IGetAllNewsResponse>(
+    `/api/news?page=${newValue}&limit=${limit}`
+  );
+});
 </script>
 
 <style scoped lang="scss">

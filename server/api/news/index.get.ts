@@ -9,8 +9,12 @@ export default defineEventHandler(async (event) => {
     limit = parseInt(limit.toString());
     const startIndex = (page - 1) * limit;
     const endIndex = startIndex + limit;
-    return news.slice(startIndex, endIndex);
+    const maxPage = Math.ceil(news.length / limit);
+    return {
+      max_page: maxPage,
+      data: news.slice(startIndex, endIndex),
+    };
   }
 
-  return news;
+  return { data: news };
 });

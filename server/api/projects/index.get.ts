@@ -9,10 +9,14 @@ export default defineEventHandler(async (event) => {
     limit = parseInt(limit.toString());
     const startIndex = (page - 1) * limit;
     const endIndex = startIndex + limit;
-    return projects.slice(startIndex, endIndex);
+    const maxPage = Math.ceil(projects.length / limit);
+    return {
+      max_page: maxPage,
+      data: projects.slice(startIndex, endIndex),
+    };
   }
 
-  return projects;
+  return { data: projects };
 });
 
 // TODO: Type safe responses

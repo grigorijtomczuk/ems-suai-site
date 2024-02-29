@@ -4,7 +4,7 @@
 
     <div class="projects">
       <ProjectTile
-        v-for="project_item in projects"
+        v-for="project_item in projects.data"
         :id="project_item.id"
         :title="project_item.title"
         :image-id="project_item.imageIds ? project_item.imageIds[0] : undefined"
@@ -12,29 +12,33 @@
     </div>
 
     <div class="page-control">
-      <PageControl v-model="pageNumber" v-if="!(projects.length < limit)" />
+      <PageControl v-model="pageNumber" :max-value="projects.max_page!" />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { IProject } from "@/types/api-types";
-
-let pageNumber= ref(1);
-
-watch(pageNumber, async (newVal, oldVal) => {
-  console.log(newVal);
-})
+import type { IGetAllProjectsResponse } from "@/types/api-types";
 
 useHead({
   title: "Проекты",
 });
 
 const limit = 12;
+const projects = useState<IGetAllProjectsResponse>("projects");
+const pageNumber = useState("projectsPageNumber", () => 1);
 
-const projects = (await useFetch<IProject[]>(
-  `/api/projects?page=1&limit=${limit}`
-).then((projects) => projects.data.value)) as IProject[];
+await callOnce(async () => {
+  projects.value = await $fetch<IGetAllProjectsResponse>(
+    `/api/projects?page=1&limit=${limit}`
+  );
+});
+
+watch(pageNumber, async (newValue, oldValue) => {
+  projects.value = await $fetch<IGetAllProjectsResponse>(
+    `/api/projects?page=${newValue}&limit=${limit}`
+  );
+});
 </script>
 
 <style scoped lang="scss">

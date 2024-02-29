@@ -59,17 +59,20 @@ export interface IGetAllTagsResponse extends IResponseStatusCode {
 
 export interface IGetAllImagesRequest {}
 export interface IGetAllImagesResponse extends IResponseStatusCode {
-  images: IImage[];
+  max_page: number | null;
+  data: IImage[];
 }
 
 export interface IGetAllNewsRequest {}
 export interface IGetAllNewsResponse extends IResponseStatusCode {
-  news: INews[];
+  max_page: number | null;
+  data: INews[];
 }
 
 export interface IGetAllProjectsRequest {}
 export interface IGetAllProjectsResponse extends IResponseStatusCode {
-  projects: IProject[];
+  max_page: number | null;
+  data: IProject[];
 }
 
 export interface IGetUserByIdRequest {

@@ -22,31 +22,11 @@
 
 <script setup lang="ts">
 const colorMode = useColorMode();
-
 const themeCookie = useCookie<number>("theme", { maxAge: 259200 });
 themeCookie.value = themeCookie.value || 0;
 
-switch (themeCookie.value) {
-  case 0:
-    colorMode.preference = "system";
-    break;
-  case 1:
-    colorMode.preference = "light";
-    break;
-  case 2:
-    colorMode.preference = "dark";
-    break;
-  default:
-    colorMode.preference = "dark";
-    break;
-}
-
-const switchTheme = () => {
-  let theme = themeCookie.value;
-  theme++;
-  if (theme > 2) theme = 0;
-
-  switch (theme) {
+const applyTheme = () => {
+  switch (themeCookie.value) {
     case 0:
       colorMode.preference = "system";
       break;
@@ -60,8 +40,17 @@ const switchTheme = () => {
       colorMode.preference = "dark";
       break;
   }
+};
 
+applyTheme();
+
+const switchTheme = () => {
+  let theme = themeCookie.value;
+  theme++;
+  if (theme > 2) theme = 0;
   themeCookie.value = theme;
+
+  applyTheme();
 };
 </script>
 
@@ -143,6 +132,7 @@ export default {
 
   &_text {
     align-self: center;
+    font-weight: 700;
   }
 
   @media (max-width: $media-mobile-breakpoint) {

@@ -8,13 +8,11 @@
         <NuxtImg :src="project_img" draggable="false" alt="" />
       </div>
     </div>
-    <MyButton class="btn">ПОДРОБНЕЕ</MyButton>
+    <UIMyButton class="btn">ПОДРОБНЕЕ</UIMyButton>
   </div>
 </template>
 
 <script lang="ts">
-import MyButton from "@/components/UI/MyButton.vue";
-
 export default {
   props: {
     project_name: {
@@ -30,7 +28,6 @@ export default {
       required: true,
     },
   },
-  components: { MyButton },
 };
 </script>
 
@@ -44,7 +41,7 @@ export default {
   background-color: $color-background-mid;
   box-shadow: $shadow-intense;
 
-  border: 4px solid $color-primary;
+  border: 4px solid $color-secondary;
   border-radius: 40px;
   min-height: 370px;
   position: relative;

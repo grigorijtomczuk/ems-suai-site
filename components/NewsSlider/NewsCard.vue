@@ -2,15 +2,13 @@
   <div class="slide">
     <div class="img-text">
       <p class="text">{{ label }}</p>
-      <MyButtonVue class="more-btn">ПОДРОБНЕЕ</MyButtonVue>
+      <UIMyButton class="more-btn">ПОДРОБНЕЕ</UIMyButton>
     </div>
     <img :src="img" alt="" />
   </div>
 </template>
 
 <script lang="ts">
-import MyButtonVue from "@/components/UI/MyButton.vue";
-
 export default {
   props: {
     label: {
@@ -22,8 +20,6 @@ export default {
       required: true,
     },
   },
-
-  components: { MyButtonVue },
 };
 </script>
 

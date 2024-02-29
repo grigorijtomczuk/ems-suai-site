@@ -20,7 +20,7 @@
   margin-bottom: 60px;
   border-radius: 53px;
   overflow: hidden;
-  border: 4px solid $color-primary;
+  border: 4px solid $color-secondary;
   box-shadow: $shadow-intense;
   user-select: none;
 }

@@ -1,6 +1,6 @@
 <template>
   <div class="slideshow-container">
-    <NewsCard
+    <NewsSliderNewsCard
       v-for="(newsItem, index) in news"
       :key="newsItem.title"
       class="my-slides"
@@ -9,7 +9,7 @@
       :img="newsItem.img"
     />
 
-    <MyGradient />
+    <UIMyGradient />
 
     <div class="dots">
       <span
@@ -25,9 +25,6 @@
 </template>
 
 <script lang="ts">
-import NewsCard from "@/components/NewsSlider/NewsCard.vue";
-import MyGradient from "@/components/UI/MyGradient.vue";
-
 export default {
   data() {
     return {
@@ -102,7 +99,6 @@ export default {
       this.showSlides();
     },
   },
-  components: { NewsCard, MyGradient },
 };
 </script>
 

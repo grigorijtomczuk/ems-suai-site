@@ -1,6 +1,6 @@
 <template>
   <h1>Наши проекты</h1>
-  <ProjectCard
+  <ProjectShowcaseProjectCard
     class="proj_card"
     v-for="(project, index) in projects"
     :key="index"
@@ -9,13 +9,10 @@
     :project_img="project.img"
     :class="{ left: (index + 1) % 2 == 0 }"
   />
-  <MyButton class="btn" @click="toProjects()">ПОКАЗАТЬ БОЛЬШЕ</MyButton>
+  <UIMyButton class="btn" @click="toProjects()">ПОКАЗАТЬ БОЛЬШЕ</UIMyButton>
 </template>
 
 <script lang="ts">
-import ProjectCard from "@/components/ProjectShowcase/ProjectCard.vue";
-import MyButton from "@/components/UI/MyButton.vue";
-
 export default {
   data() {
     return {
@@ -46,7 +43,6 @@ export default {
       this.$router.push("/projects");
     },
   },
-  components: { ProjectCard, MyButton },
 };
 </script>
 

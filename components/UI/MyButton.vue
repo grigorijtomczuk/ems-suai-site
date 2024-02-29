@@ -9,7 +9,7 @@ button {
   padding: 10px 30px;
   background-color: transparent;
   border-radius: 25px;
-  border-width: 4px;
+  border-width: 3px;
   font-size: 1.1em;
   border-color: $color-primary;
   border-style: solid;

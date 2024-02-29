@@ -12,7 +12,7 @@
     </div>
 
     <div class="page-control">
-      <PageControl />
+      <PageControl v-if="!(projects.length < limit)" />
     </div>
   </div>
 </template>
@@ -24,9 +24,11 @@ useHead({
   title: "Проекты",
 });
 
-const projects = (await useFetch("/api/projects?page=1&limit=12").then(
-  (projects) => projects.data
-)) as IProject[];
+const limit = 12;
+
+const projects = (await useFetch<IProject[]>(
+  `/api/projects?page=1&limit=${limit}`
+).then((projects) => projects.data.value)) as IProject[];
 </script>
 
 <style scoped lang="scss">

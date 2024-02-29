@@ -19,7 +19,7 @@
     </div>
 
     <div class="page-control">
-      <PageControl />
+      <PageControl v-if="!(news.length < limit)" />
     </div>
   </div>
 </template>
@@ -38,10 +38,15 @@ useHead({
   title: "Новости",
 });
 
-const tags = (await useFetch("/api/tags").then((tags) => tags.data)) as ITag[];
-const news = (await useFetch("/api/news?page=1&limit=12").then(
-  (news) => news.data
+const limit = 12;
+
+const tags = (await useFetch<ITag[]>("/api/tags").then(
+  (tags) => tags.data.value
+)) as ITag[];
+const news = (await useFetch<INews[]>(`/api/news?page=1&limit=${limit}`).then(
+  (news) => news.data.value
 )) as INews[];
+console.log(news.length > limit);
 </script>
 
 <style scoped lang="scss">

@@ -11,7 +11,7 @@ import prisma from "@/server/utils/prisma";
 
 export const getNews = async () => await prisma.news.findMany();
 export const getNewsById = async ({ id }: IGetNewsByIdRequest) =>
-  await prisma.news.findUnique({ where: { id } });
+  await prisma.news.findUnique({ where: { id }, include: { tags: true } });
 export const getNewsByTitle = async ({ title }: IGetNewsByTitleRequest) =>
   await prisma.news.findUnique({ where: { title } });
 
@@ -23,6 +23,11 @@ export const createNews = async (data: ICreateNewsRequest) =>
       images: {
         connect: data.imageIds.map((imageId) => ({
           id: imageId,
+        })),
+      },
+      tags: {
+        connect: data.tagIds.map((tagId) => ({
+          id: tagId,
         })),
       },
     },

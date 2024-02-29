@@ -23,7 +23,7 @@ export interface INews {
   id: number;
   title: string;
   text: string;
-  tagIds: number[];
+  tags: ITag[];
   imageIds: number[];
   createdAt: string;
   updatedAt: string | null;

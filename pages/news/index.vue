@@ -27,13 +27,6 @@
 <script setup lang="ts">
 import type { IGetAllNewsResponse, ITag } from "@/types/api-types";
 
-function formatDateString(dateString: string) {
-  const date = new Date(dateString);
-  return `
-  ${date.toLocaleDateString("ru-RU")} ${date.toLocaleTimeString("ru-RU")}
-  `;
-}
-
 useHead({
   title: "Новости",
 });

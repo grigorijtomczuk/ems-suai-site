@@ -1,9 +1,10 @@
 <template>
   <div class="image-container">
-    <img src="https://raw.githubusercontent.com/osef-art/osef-art.github.io/master/src/assets/wallpapers/canyon.jpg"
-      alt="" />
+    <img
+      src="https://raw.githubusercontent.com/osef-art/osef-art.github.io/master/src/assets/wallpapers/canyon.jpg"
+      alt=""
+    />
     <UIMyGradient />
-
   </div>
 
   <div class="content">
@@ -11,27 +12,19 @@
 
     <p class="time">{{ formatedDate }}</p>
 
-    <p class="text"> {{ project.text }} </p>
+    <p class="text">{{ project.text }}</p>
   </div>
 </template>
 
 <script setup lang="ts">
 import type { IProject } from "~/types/api-types";
 
-function formatDateString(dateString: string) {
-  const date = new Date(dateString);
-  return `
-  ${date.toLocaleDateString("ru-RU")} ${date.toLocaleTimeString("ru-RU")}
-  `;
-}
-
 const { id } = useRoute().params;
 const project = (await useFetch<IProject>(`/api/projects/${id}`).then(
   (project) => project.data.value
 )) as IProject;
 
-const formatedDate = formatDateString(project.createdAt)
-
+const formatedDate = formatDateString(project.createdAt);
 </script>
 
 <style scoped lang="scss">

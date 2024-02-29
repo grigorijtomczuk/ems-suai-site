@@ -1,7 +1,9 @@
 <template>
   <div class="image-container">
-    <img src="https://raw.githubusercontent.com/osef-art/osef-art.github.io/master/src/assets/wallpapers/canyon.jpg"
-      alt="" />
+    <img
+      src="https://raw.githubusercontent.com/osef-art/osef-art.github.io/master/src/assets/wallpapers/canyon.jpg"
+      alt=""
+    />
     <UIMyGradient />
   </div>
 
@@ -9,32 +11,30 @@
     <h1 class="title">{{ news.title }}</h1>
 
     <div class="tags">
-      <Tag v-for="(tagItem, index) in news.tags" :key="tagItem.id" :name="tagItem.name" class="tag">
+      <Tag
+        v-for="(tagItem, index) in news.tags"
+        :key="tagItem.id"
+        :name="tagItem.name"
+        class="tag"
+      >
       </Tag>
     </div>
 
     <p class="time">{{ formatedDate }}</p>
 
-    <p class="text"> {{ news.text }} </p>
+    <p class="text">{{ news.text }}</p>
   </div>
 </template>
 
 <script setup lang="ts">
-import type { INews, ITag } from "~/types/api-types";
-
-function formatDateString(dateString: string) {
-  const date = new Date(dateString);
-  return `
-  ${date.toLocaleDateString("ru-RU")} ${date.toLocaleTimeString("ru-RU")}
-  `;
-}
+import type { INews } from "~/types/api-types";
 
 const { id } = useRoute().params;
 const news = (await useFetch<INews>(`/api/news/${id}`).then(
   (news) => news.data.value
 )) as INews;
 
-const formatedDate = formatDateString(news.createdAt)
+const formatedDate = formatDateString(news.createdAt);
 </script>
 
 <style scoped lang="scss">
@@ -75,4 +75,3 @@ const formatedDate = formatDateString(news.createdAt)
   margin-right: 15%;
 }
 </style>
-

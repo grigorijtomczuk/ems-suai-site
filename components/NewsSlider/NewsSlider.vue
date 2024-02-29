@@ -55,7 +55,6 @@ export default {
       this.$data.sliderChangeInterval,
       "Start Slideshow"
     );
-    // console.log("mounted");
   },
 
   unmounted() {

@@ -1,4 +1,3 @@
-import { Prisma } from "@prisma/client";
 import { StatusCode } from "status-code-enum";
 
 // readonly?
@@ -39,7 +38,6 @@ export interface IProject {
   updatedAt: string | null;
 }
 
-// setResponseStatus(event, <code>)?
 interface IResponseStatusCode {
   status: StatusCode;
   message: keyof typeof StatusCode;
@@ -277,3 +275,14 @@ export interface IDeleteProjectResponse extends IResponseStatusCode {
 }
 
 // ----------------
+
+// ---- Contact -----
+
+export interface ISendFormEmailRequest {
+  name: string;
+  email: string;
+  message: string;
+}
+export interface ISendFormEmailResponse extends IResponseStatusCode {}
+
+// ------------------

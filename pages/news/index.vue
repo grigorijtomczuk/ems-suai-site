@@ -46,7 +46,6 @@ const tags = (await useFetch<ITag[]>("/api/tags").then(
 const news = (await useFetch<INews[]>(`/api/news?page=1&limit=${limit}`).then(
   (news) => news.data.value
 )) as INews[];
-console.log(news.length > limit);
 </script>
 
 <style scoped lang="scss">

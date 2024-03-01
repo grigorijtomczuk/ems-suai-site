@@ -18,8 +18,8 @@ useHead({
 
 <style scoped lang="scss">
 .content {
+  margin: 0 auto;
+  width: 1420px;
   margin-top: 60px;
-  margin-left: 15%;
-  margin-right: 15%;
 }
 </style>

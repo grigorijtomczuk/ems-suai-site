@@ -2,48 +2,28 @@
   <h1>Наши проекты</h1>
   <ProjectShowcaseProjectCard
     class="proj_card"
-    v-for="(project, index) in projects"
+    v-for="(project, index) in projects.data"
+    :id="project.id"
     :key="index"
-    :project_name="project.name"
-    :project_description="project.description"
-    :project_img="project.img"
+    :title="project.title"
+    :description="project.text"
+    :img="images[index]"
     :class="{ left: (index + 1) % 2 == 0 }"
   />
-  <UIMyButton class="btn" @click="toProjects()">ПОКАЗАТЬ БОЛЬШЕ</UIMyButton>
+  <UIMyButton class="btn" @click="$router.push('/projects')"
+    >ПОКАЗАТЬ БОЛЬШЕ</UIMyButton
+  >
 </template>
 
-<script lang="ts">
-export default {
-  data() {
-    return {
-      projects: [
-        {
-          name: "Звуковизор",
-          description:
-            "Lorem ipsum dolor sit amet consectetur adipisicing elit. Distinctio optio, provident voluptatibus voluptates nobis beatae aliquid doloribus ex modi aperiam fugiat laudantium quae sunt sapiente enim eaque neque perferendis aut?",
-          img: "/camera.png",
-        },
-        {
-          name: "Робот",
-          description:
-            "Eu elit occaecat mollit culpa enim consectetur nulla. Proident tempor velit voluptate voluptate sint fugiat nisi ea fugiat sit quis proident incididunt. Laboris velit ex id ullamco excepteur consequat minim enim proident. Aliqua esse sint.",
-          img: "/circuit.png",
-        },
-        {
-          name: "Проект",
-          description:
-            "Elit anim in cupidatat enim. Laborum fugiat nostrud culpa dolor aliqua reprehenderit. Excepteur culpa Lorem mollit reprehenderit incididunt consequat eu.Lorem incididunt nulla laborum ad incididunt dolor eu ut ipsum.",
-          img: "/server.png",
-        },
-      ],
-    };
-  },
-  methods: {
-    toProjects() {
-      this.$router.push("/projects");
-    },
-  },
-};
+<script setup lang="ts">
+import type { IGetAllProjectsResponse } from "~/types/api-types";
+
+const projects = await useFetch<IGetAllProjectsResponse>(
+  "/api/projects?page=1&limit=3"
+).then((projects) => projects.data.value!);
+
+// FIXME: Use Project main image
+const images = ["/camera.png", "/circuit.png", "/server.png"];
 </script>
 
 <style scoped lang="scss">

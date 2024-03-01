@@ -1,34 +1,26 @@
 <template>
   <div class="project_card">
     <div class="project_content">
-      <h1>{{ project_name }}</h1>
-      <p>{{ project_description }}</p>
+      <h1>{{ title }}</h1>
+      <p>{{ description }}</p>
 
       <div class="project_img">
-        <NuxtImg :src="project_img" draggable="false" alt="" />
+        <NuxtImg :src="img" draggable="false" alt="" />
       </div>
     </div>
-    <UIMyButton class="btn">ПОДРОБНЕЕ</UIMyButton>
+    <UIMyButton class="btn" @click="$router.push(`/projects/${id}`)"
+      >ПОДРОБНЕЕ</UIMyButton
+    >
   </div>
 </template>
 
-<script lang="ts">
-export default {
-  props: {
-    project_name: {
-      type: String,
-      required: true,
-    },
-    project_description: {
-      type: String,
-      required: true,
-    },
-    project_img: {
-      type: String,
-      required: true,
-    },
-  },
-};
+<script setup lang="ts">
+defineProps<{
+  id: number;
+  title: string;
+  description: string;
+  img?: string;
+}>();
 </script>
 
 <style scoped lang="scss">

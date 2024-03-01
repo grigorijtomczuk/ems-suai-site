@@ -7,14 +7,25 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "postinstall": "nuxt prepare",
-    "preview": "nuxt preview"
+    "preview": "nuxt preview",
+    "prisma:dev": "prisma db push"
   },
   "dependencies": {
+    "@letstri/kinesis": "^0.2.1",
+    "@nuxt/image": "^1.2.0",
     "@prisma/client": "^5.8.1",
-    "sass": "^1.70.0"
+    "@videojs-player/vue": "^1.0.0",
+    "nodemailer": "^6.9.10",
+    "sass": "^1.70.0",
+    "status-code-enum": "^1.0.0",
+    "validator": "^13.11.0"
   },
   "devDependencies": {
+    "@nuxtjs/color-mode": "^3.3.2",
+    "@types/nodemailer": "^6.4.14",
+    "@types/validator": "^13.11.9",
     "nuxt": "^3.9.3",
+    "nuxt-svgo": "^4.0.0",
     "prisma": "^5.8.1",
     "typescript": "^5.3.3",
     "vue": "^3.4.14",

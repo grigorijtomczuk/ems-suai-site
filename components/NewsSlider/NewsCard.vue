@@ -2,25 +2,20 @@
   <div class="slide">
     <div class="img-text">
       <p class="text">{{ label }}</p>
-      <UIMyButton class="more-btn">ПОДРОБНЕЕ</UIMyButton>
+      <UIMyButton class="more-btn" @click="$router.push(`/news/${id}`)"
+        >ПОДРОБНЕЕ</UIMyButton
+      >
     </div>
     <img :src="img" alt="" />
   </div>
 </template>
 
-<script lang="ts">
-export default {
-  props: {
-    label: {
-      type: String,
-      required: true,
-    },
-    img: {
-      type: String,
-      required: true,
-    },
-  },
-};
+<script setup lang="ts">
+defineProps<{
+  id: number;
+  label: string;
+  img?: string;
+}>();
 </script>
 
 <style scoped lang="scss">

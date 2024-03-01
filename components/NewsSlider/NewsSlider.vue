@@ -1,19 +1,20 @@
 <template>
   <div class="slideshow-container">
     <NewsSliderNewsCard
-      v-for="(newsItem, index) in news"
-      :key="newsItem.title"
+      v-for="(newsItem, index) in news.data"
       class="my-slides"
       :class="{ 'fade-out': index != 0 }"
+      :id="newsItem.id"
+      :key="newsItem.title"
       :label="newsItem.title"
-      :img="newsItem.img"
+      :img="images[index]"
     />
 
     <UIMyGradient />
 
     <div class="dots">
       <span
-        v-for="(newsItem, index) in news"
+        v-for="(newsItem, index) in news.data"
         :key="newsItem.title + index"
         @click="changeSlide(index)"
         tabindex="0"
@@ -24,81 +25,69 @@
   </div>
 </template>
 
-<script lang="ts">
-export default {
-  data() {
-    return {
-      slideIndex: -1,
-      sliderChangeInterval: 5000,
-      sliderTimeout: 0,
+<script setup lang="ts">
+import type { IGetAllNewsResponse } from "~/types/api-types";
 
-      news: [
-        {
-          title: "Прогрессивные инновации в современном мире",
-          img: "https://raw.githubusercontent.com/osef-art/osef-art.github.io/master/src/assets/wallpapers/canyon.jpg",
-        },
-        {
-          title: "Искуственный интеллект поработит человечество",
-          img: "https://m.media-amazon.com/images/I/31Y+R3Y3nvL._SL1000_.jpg",
-        },
-        {
-          title: "Нами управляют алгоритмы",
-          img: "https://raw.githubusercontent.com/osef-art/osef-art.github.io/master/src/assets/wallpapers/smoke.jpg",
-        },
-      ],
-    };
-  },
+const slideIndex = -1;
+const sliderChangeInterval = 5000;
+let sliderTimeout = 0;
+const news = await useFetch<IGetAllNewsResponse>(
+  "/api/news?page=1&limit=3"
+).then((news) => news.data.value!);
 
-  mounted() {
-    this.$data.sliderTimeout = setTimeout(
-      () => this.showSlides(),
-      this.$data.sliderChangeInterval,
-      "Start Slideshow"
-    );
-  },
+// FIXME: Use News main image
+const images = [
+  "https://raw.githubusercontent.com/osef-art/osef-art.github.io/master/src/assets/wallpapers/canyon.jpg",
+  "https://m.media-amazon.com/images/I/31Y+R3Y3nvL._SL1000_.jpg",
+  "https://raw.githubusercontent.com/osef-art/osef-art.github.io/master/src/assets/wallpapers/smoke.jpg",
+];
 
-  unmounted() {
-    clearTimeout(this.$data.sliderTimeout);
-  },
+onMounted(() => {
+  sliderTimeout = setTimeout(
+    () => showSlides(slideIndex),
+    sliderChangeInterval,
+    "Start Slideshow"
+  );
+});
 
-  methods: {
-    showSlides() {
-      let slideIndex = this.$data.slideIndex;
-      let slides = document.getElementsByClassName("my-slides");
-      let dots = document.getElementsByClassName("dot");
+onUnmounted(() => {
+  clearTimeout(sliderTimeout);
+});
 
-      for (let i = 0; i < slides.length; i++) {
-        slides[i].classList.add("fade-out");
-      }
+function showSlides(slideIndex: number) {
+  let slides = document.getElementsByClassName("my-slides");
+  let dots = document.getElementsByClassName("dot");
 
-      for (let i = 0; i < dots.length; i++) {
-        dots[i].classList.remove("active");
-      }
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].classList.add("fade-out");
+  }
 
-      slideIndex++;
-      if (slideIndex > slides.length - 1) {
-        slideIndex = 0;
-      }
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].classList.remove("active");
+  }
 
-      slides[slideIndex]?.classList.remove("fade-out");
+  slideIndex++;
+  if (slideIndex > slides.length - 1) {
+    slideIndex = 0;
+  }
 
-      dots[slideIndex]?.classList.add("active");
+  slides[slideIndex]?.classList.remove("fade-out");
 
-      this.$data.slideIndex = slideIndex;
-      this.$data.sliderTimeout = setTimeout(
-        () => this.showSlides(),
-        this.$data.sliderChangeInterval,
-        "Slideshow"
-      );
-    },
+  dots[slideIndex]?.classList.add("active");
 
-    changeSlide(slideIndex: number) {
-      clearTimeout(this.$data.sliderTimeout);
-      this.$data.slideIndex = slideIndex - 1;
-      this.showSlides();
-    },
-  },
-};
+  slideIndex = slideIndex;
+  sliderTimeout = setTimeout(
+    () => showSlides(slideIndex),
+    sliderChangeInterval,
+    "Slideshow"
+  );
+}
+
+function changeSlide(slideIndex: number) {
+  clearTimeout(sliderTimeout);
+  slideIndex = slideIndex - 1;
+  showSlides(slideIndex);
+}
 </script>
 
 <style scoped lang="scss">

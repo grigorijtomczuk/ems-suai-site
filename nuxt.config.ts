@@ -23,10 +23,28 @@ export default defineNuxtConfig({
     enabled: true,
   },
 
-  modules: ["@nuxt/image", "nuxt-svgo", "@nuxtjs/color-mode"],
+  modules: [
+    "@nuxt/image",
+    "nuxt-svgo",
+    "@nuxtjs/color-mode",
+    "@sidebase/nuxt-auth",
+  ],
   nitro: {
     experimental: {
       openAPI: true,
+    },
+  },
+  auth: {
+    baseURL: "/api/auth",
+    provider: {
+      type: "local",
+      endpoints: {
+        signIn: { path: "/login", method: "post" },
+        signOut: { path: "/logout", method: "post" },
+        signUp: { path: "/register", method: "post" },
+        getSession: { path: "/session", method: "get" },
+      },
+      token: { signInResponseTokenPointer: "/token/accessToken" },
     },
   },
 });

@@ -123,8 +123,8 @@ export default {
 
   &_img {
     padding: 5px;
-    height: 100%;
-    width: auto;
+    height: 45px;
+    width: 45px;
     object-fit: contain;
     fill: inherit;
     stroke: $color-primary;

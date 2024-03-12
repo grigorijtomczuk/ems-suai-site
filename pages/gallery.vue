@@ -69,7 +69,7 @@ watch(pageNumber, async (newValue, oldValue) => {
 }
 
 .image {
-  flex: 0 0 100%;
+  flex: 0 0 calc(33.3% - 20px);
   width: 460px;
   height: 350px;
   border-radius: 25px;
@@ -77,8 +77,13 @@ watch(pageNumber, async (newValue, oldValue) => {
   cursor: pointer;
   user-select: none;
   transition: $transition-normal;
+
   &:hover {
     filter: brightness(90%);
+  }
+
+  @media (max-width: $media-mobile-breakpoint) {
+    flex: 0 0 100%;
   }
 }
 

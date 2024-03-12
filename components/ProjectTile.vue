@@ -39,6 +39,10 @@ defineProps({
   &:hover {
     filter: brightness(90%);
   }
+
+  @media (max-width: $media-mobile-breakpoint) {
+    flex: 0 0 100%;
+  }
 }
 
 .title {

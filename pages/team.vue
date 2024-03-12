@@ -90,9 +90,9 @@ useHead({
 
 <style scoped lang="scss">
 .container {
-  // width: 75%;
-  width: 1420px;
   margin: 0 auto;
+  width: 90%;
+  max-width: 1420px;
 }
 
 .heading {
@@ -100,10 +100,19 @@ useHead({
   font-weight: bold;
   font-size: 64px;
   text-align: center;
+
+  @media (max-width: $media-mobile-breakpoint) {
+    margin-top: 32px;
+  }
 }
 
-.people-block:last-child {
-  margin-bottom: 100px;
+.people-block {
+  & + & {
+    margin-top: 90px;
+  }
+  &:last-child {
+    margin-bottom: 100px;
+  }
 }
 
 .people {

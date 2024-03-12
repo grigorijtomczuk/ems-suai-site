@@ -43,15 +43,15 @@ h1 {
 .proj_card {
   margin-bottom: 100px;
   margin-right: 5%;
+
+  @media (max-width: $media-mobile-breakpoint) {
+    margin-bottom: 36px;
+  }
 }
 
-.proj_card:nth-child(2n + 1) {
+.proj_card:nth-child(odd) {
   display: flex;
   margin-left: 5%;
   margin-right: 0%;
-}
-
-.proj_card:nth-last-child(2) {
-  margin-bottom: 30px;
 }
 </style>

@@ -42,6 +42,10 @@ defineProps<{
 
 .btn {
   margin-top: 20px;
+
+  @media (max-width: $media-mobile-breakpoint) {
+    margin: 0 auto;
+  }
 }
 
 .project_card.left {
@@ -109,6 +113,17 @@ defineProps<{
   p {
     padding-right: 0;
     padding-left: 350px;
+  }
+}
+
+@media (max-width: $media-mobile-breakpoint) {
+  h1 {
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  p {
+    margin: 16px 0 !important;
+    padding: 0 !important;
   }
 }
 </style>

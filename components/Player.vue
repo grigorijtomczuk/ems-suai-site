@@ -18,7 +18,7 @@
 .video-js-container {
   width: 100%;
   margin-bottom: 60px;
-  border-radius: 53px;
+  border-radius: 5vw;
   overflow: hidden;
   border: 4px solid $color-secondary;
   box-shadow: $shadow-intense;

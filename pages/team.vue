@@ -140,6 +140,9 @@ useHead({
     max-width: 75%;
     margin-left: auto;
     margin-right: auto;
+    @media (max-width: $media-mobile-breakpoint) {
+      font-size: 22px;
+    }
   }
 
   &_image {

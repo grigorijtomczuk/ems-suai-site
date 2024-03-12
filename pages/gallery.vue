@@ -46,15 +46,19 @@ watch(pageNumber, async (newValue, oldValue) => {
 
 <style scoped lang="scss">
 .container {
-  // width: 75%;
-  width: 1420px;
   margin: 0 auto;
+  width: 90%;
+  max-width: 1420px;
 }
 
 .heading {
   margin-top: 90px;
   font-weight: bold;
   font-size: 64px;
+
+  @media (max-width: $media-mobile-breakpoint) {
+    margin-top: 32px;
+  }
 }
 
 .images {
@@ -65,7 +69,7 @@ watch(pageNumber, async (newValue, oldValue) => {
 }
 
 .image {
-  flex: 0 0 calc(33.3% - 20px);
+  flex: 0 0 100%;
   width: 460px;
   height: 350px;
   border-radius: 25px;

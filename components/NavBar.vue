@@ -10,11 +10,15 @@
         </div>
       </div>
       <div class="mobile-menu_nav-buttons">
-        <NuxtLink to="/">Главная</NuxtLink>
-        <NuxtLink to="/news">Новости</NuxtLink>
-        <NuxtLink to="/projects">Проекты</NuxtLink>
-        <NuxtLink to="/team">Команда</NuxtLink>
-        <NuxtLink to="/gallery">Галерея</NuxtLink>
+        <NuxtLink to="/" @click="mobileMenuShown = false">Главная</NuxtLink>
+        <NuxtLink to="/news" @click="mobileMenuShown = false">Новости</NuxtLink>
+        <NuxtLink to="/projects" @click="mobileMenuShown = false"
+          >Проекты</NuxtLink
+        >
+        <NuxtLink to="/team" @click="mobileMenuShown = false">Команда</NuxtLink>
+        <NuxtLink to="/gallery" @click="mobileMenuShown = false"
+          >Галерея</NuxtLink
+        >
       </div>
     </div>
     <div class="logo" @click="toMain">

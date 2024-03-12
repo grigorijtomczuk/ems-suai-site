@@ -50,13 +50,16 @@ const formatedDate = formatDateString(news.createdAt);
     width: 100%;
     height: 600px;
     z-index: -2;
+    @media (max-width: $media-mobile-breakpoint) {
+      height: 300px;
+    }
   }
 }
 
 .content {
-  width: 1420px;
   margin: 0 auto;
-  margin-bottom: 160px;
+  width: 90%;
+  max-width: 1420px;
 }
 
 .title {
@@ -76,7 +79,7 @@ const formatedDate = formatDateString(news.createdAt);
 }
 
 .text {
-  margin-top: 20px;
+  margin: 20px 0;
   font-size: 24px;
   line-height: 36px;
 }

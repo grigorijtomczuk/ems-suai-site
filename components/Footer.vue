@@ -82,6 +82,7 @@ export default {
     align-items: center;
   }
 
+  // FIXME: mobile footer
   @media (max-width: $media-mobile-breakpoint) {
     display: none;
   }

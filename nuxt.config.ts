@@ -3,6 +3,10 @@
 export default defineNuxtConfig({
   css: ["~/assets/styles/_reset.scss"],
 
+  build: {
+    transpile: ["jsonwebtoken"],
+  },
+
   vite: {
     css: {
       preprocessorOptions: {
@@ -29,11 +33,13 @@ export default defineNuxtConfig({
     "@nuxtjs/color-mode",
     "@sidebase/nuxt-auth",
   ],
+
   nitro: {
     experimental: {
       openAPI: true,
     },
   },
+
   auth: {
     baseURL: "/api/auth",
     provider: {
@@ -41,10 +47,12 @@ export default defineNuxtConfig({
       endpoints: {
         signIn: { path: "/login", method: "post" },
         signOut: { path: "/logout", method: "post" },
-        signUp: { path: "/register", method: "post" },
         getSession: { path: "/session", method: "get" },
       },
       token: { signInResponseTokenPointer: "/token/accessToken" },
+      pages: {
+        login: "/admin/login",
+      },
     },
   },
 });

@@ -22,26 +22,29 @@
 </template>
 
 <script setup lang="ts">
+import type { ISubmitCredentialsRequest } from "~/types/api-types";
+
 const { signIn } = useAuth();
+const router = useRouter();
 
 const login = ref("");
 const password = ref("");
 
 async function signInWithCredentials() {
-  const credentials = {
+  const credentials: ISubmitCredentialsRequest = {
     login: login.value,
     password: password.value,
   };
   try {
-    await signIn(credentials);
-    alert("Successfully logged in!");
+    await signIn(credentials, { callbackUrl: "/admin", external: false });
+    alert("Вход выполнен успешно!");
   } catch (error) {
     console.error(error);
   }
 }
 
 useHead({
-  title: "Логин",
+  title: "Авторизация",
 });
 </script>
 

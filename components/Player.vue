@@ -2,7 +2,7 @@
   <div class="video-js-container">
     <VideoPlayer
       class="video-player"
-      src="/video.mp4"
+      :src="PlayerVideo"
       controls
       :loop="false"
       :volume="0.6"
@@ -12,17 +12,22 @@
   </div>
 </template>
 
-<script setup lang="ts"></script>
+<script setup lang="ts">
+import PlayerVideo from "~/assets/video/video.mp4";
+</script>
 
 <style lang="scss">
 .video-js-container {
-  width: 100%;
   margin-bottom: 60px;
   border-radius: 5vw;
   overflow: hidden;
   border: 4px solid $color-secondary;
   box-shadow: $shadow-intense;
   user-select: none;
+  & .v-video-player {
+    width: 100%;
+    height: 620px;
+  }
 }
 
 .vjs-control-bar {

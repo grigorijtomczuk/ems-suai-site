@@ -5,7 +5,7 @@
       <p>{{ description }}</p>
 
       <div class="project_img">
-        <NuxtImg :src="img" draggable="false" alt="" />
+        <img :src="img" draggable="false" alt="" />
       </div>
     </div>
     <UIMyButton class="btn" @click="$router.push(`/projects/${id}`)"
@@ -19,7 +19,7 @@ defineProps<{
   id: number;
   title: string;
   description: string;
-  img?: string;
+  img: string;
 }>();
 </script>
 

@@ -27,12 +27,7 @@ export default defineNuxtConfig({
     enabled: false,
   },
 
-  modules: [
-    "@nuxt/image",
-    "nuxt-svgo",
-    "@nuxtjs/color-mode",
-    "@sidebase/nuxt-auth",
-  ],
+  modules: ["nuxt-svgo", "@nuxtjs/color-mode", "@sidebase/nuxt-auth"],
 
   nitro: {
     experimental: {

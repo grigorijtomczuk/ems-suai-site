@@ -2,20 +2,12 @@
   <form class="form" @submit.prevent="signInWithCredentials">
     <h1>Авторизация</h1>
     <input
-      v-model="email"
+      v-model="login"
       class="input-field"
-      name="email"
-      type="email"
+      name="login"
+      type="text"
       required
-      placeholder="Email"
-    />
-    <input
-      v-model="phone"
-      class="input-field"
-      name="tel"
-      type="tel"
-      required
-      placeholder="Phone number"
+      placeholder="Логин"
     />
     <input
       v-model="password"
@@ -23,26 +15,24 @@
       name="password"
       type="password"
       required
-      placeholder="Password"
+      placeholder="Пароль"
     />
-    <UIMyButton>ВОЙТИ</UIMyButton>
+    <UIMyButton class="button">ВОЙТИ</UIMyButton>
   </form>
 </template>
 
-<script setup>
-async function signInWithCredentials() {
-  // Probably you'll do some validation here before submitting to the backend
-  // ...
+<script setup lang="ts">
+const { signIn } = useAuth();
 
-  // This is the object that our backend expects for the `signIn` endpoint
+const login = ref("");
+const password = ref("");
+
+async function signInWithCredentials() {
   const credentials = {
-    email: email.value,
-    phone: phone.value,
+    login: login.value,
     password: password.value,
   };
-
   try {
-    // This sends a POST request to the `auth.provider.endpoints.signIn` endpoint with `credentials` as the body
     await signIn(credentials);
     alert("Successfully logged in!");
   } catch (error) {
@@ -53,10 +43,42 @@ async function signInWithCredentials() {
 useHead({
   title: "Логин",
 });
-
-const email = ref("");
-const phone = ref("");
-const password = ref("");
-
-const { signIn } = useAuth();
 </script>
+
+<style scoped lang="scss">
+.form {
+  position: absolute;
+  top: 25%;
+  left: 50%;
+  width: 660px;
+  height: 370px;
+  transform: translate(-50%, -25%);
+}
+
+h1 {
+  font-size: 48px;
+  line-height: 64px;
+  margin-top: 100px;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.input-field {
+  display: block;
+  width: 100%;
+  height: 60px;
+  border: none;
+  border-radius: 15px;
+  background-color: $color-background-mid;
+  color: $color-primary;
+  font-family: inherit;
+  padding-left: 20px;
+  font-size: 1.1em;
+  margin-bottom: 30px;
+}
+
+.button {
+  display: block;
+  margin: 0 auto;
+}
+</style>

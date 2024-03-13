@@ -17,13 +17,16 @@
 
 <script setup lang="ts">
 import type { IGetAllProjectsResponse } from "~/types/api-types";
+import CameraImage from "~/assets/images/project-showcase/camera.png";
+import CircuitImage from "~/assets/images/project-showcase/circuit.png";
+import ServerImage from "~/assets/images/project-showcase/server.png";
 
 const projects = await useFetch<IGetAllProjectsResponse>(
   "/api/projects?page=1&limit=3"
 ).then((projects) => projects.data.value!);
 
 // FIXME: Use Project main image
-const images = ["/camera.png", "/circuit.png", "/server.png"];
+const images = [CameraImage, CircuitImage, ServerImage];
 </script>
 
 <style scoped lang="scss">
@@ -43,15 +46,15 @@ h1 {
 .proj_card {
   margin-bottom: 100px;
   margin-right: 5%;
+
+  @media (max-width: $media-mobile-breakpoint) {
+    margin-bottom: 36px;
+  }
 }
 
-.proj_card:nth-child(2n + 1) {
+.proj_card:nth-child(odd) {
   display: flex;
   margin-left: 5%;
   margin-right: 0%;
-}
-
-.proj_card:nth-last-child(2) {
-  margin-bottom: 30px;
 }
 </style>

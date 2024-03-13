@@ -28,12 +28,20 @@ img {
   width: 100%;
   height: 600px;
   z-index: -2;
+
+  @media (max-width: $media-mobile-breakpoint) {
+    height: 300px;
+  }
 }
 
 .more-btn {
   margin-top: 40px;
   color: $color-news-button;
   border-color: $color-news-button;
+
+  @media (max-width: $media-mobile-breakpoint) {
+    margin-top: 0;
+  }
 }
 
 .img-text {
@@ -60,6 +68,7 @@ img {
   text-shadow: $shadow-normal;
 
   @media (max-width: $media-mobile-breakpoint) {
+    height: 75px;
     font-size: 32px;
     line-height: 28px;
   }

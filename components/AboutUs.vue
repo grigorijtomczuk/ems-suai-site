@@ -68,11 +68,6 @@
   line-height: 64px;
   font-weight: bold;
   margin-bottom: 30px;
-
-  @media (max-width: $media-mobile-breakpoint) {
-    font-size: 32px;
-    line-height: 28px;
-  }
 }
 
 .flex {

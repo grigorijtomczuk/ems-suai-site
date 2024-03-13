@@ -286,3 +286,13 @@ export interface ISendFormEmailRequest {
 export interface ISendFormEmailResponse extends IResponseStatusCode {}
 
 // ------------------
+
+// ------ AUTH ------
+
+export interface ISubmitCredentialsRequest {
+  login: string;
+  password: string;
+}
+export interface ISubmitCredentialsResponse extends IResponseStatusCode {}
+
+// ------------------

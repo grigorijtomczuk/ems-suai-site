@@ -82,11 +82,14 @@ h1 {
   display: flex;
   justify-content: center;
   margin-bottom: 20px;
+
+  @media (max-width: $media-mobile-breakpoint) {
+    margin-top: 32px;
+  }
 }
 
 .input-field {
-  margin-right: auto;
-  margin-left: auto;
+  margin: 0 auto;
   display: block;
   width: 70%;
   height: 60px;
@@ -98,14 +101,24 @@ h1 {
   padding-left: 20px;
   font-size: 1.1em;
   margin-bottom: 30px;
+
+  @media (max-width: $media-mobile-breakpoint) {
+    width: 100%;
+    margin-bottom: 20px;
+  }
 }
 
 .text-area {
   min-height: 300px;
   height: 300px;
-  max-width: 70%;
   min-width: 70%;
+  max-width: 70%;
   padding-top: 17px;
+
+  @media (max-width: $media-mobile-breakpoint) {
+    min-width: 100%;
+    max-width: 100%;
+  }
 }
 
 .message {

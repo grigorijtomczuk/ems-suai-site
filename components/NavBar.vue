@@ -1,6 +1,27 @@
 <template>
   <nav class="navbar">
-    <div class="logo" @click="toMain()">
+    <div class="mobile-menu-open-button" @click="mobileMenuShown = true">
+      <SvgoMenu />
+    </div>
+    <div class="mobile-menu" v-if="mobileMenuShown">
+      <div class="mobile-menu_top">
+        <div class="mobile-menu_close-button" @click="mobileMenuShown = false">
+          <SvgoCross />
+        </div>
+      </div>
+      <div class="mobile-menu_nav-buttons">
+        <NuxtLink to="/" @click="mobileMenuShown = false">Главная</NuxtLink>
+        <NuxtLink to="/news" @click="mobileMenuShown = false">Новости</NuxtLink>
+        <NuxtLink to="/projects" @click="mobileMenuShown = false"
+          >Проекты</NuxtLink
+        >
+        <NuxtLink to="/team" @click="mobileMenuShown = false">Команда</NuxtLink>
+        <NuxtLink to="/gallery" @click="mobileMenuShown = false"
+          >Галерея</NuxtLink
+        >
+      </div>
+    </div>
+    <div class="logo" @click="toMain">
       <SvgoLogo class="logo_img" />
       <p class="logo_text">ЛВВС<br />4 ИНСТИТУТА</p>
     </div>
@@ -52,6 +73,8 @@ const switchTheme = () => {
 
   applyTheme();
 };
+
+const mobileMenuShown = ref(false);
 </script>
 
 <script lang="ts">
@@ -75,12 +98,82 @@ export default {
   justify-content: space-between;
   filter: drop-shadow(2px 0px 10px rgba(0, 0, 0, 0.5));
   background-color: $color-foreground;
+
+  @media (max-width: $media-mobile-breakpoint) {
+    justify-content: flex-start;
+  }
+}
+
+.mobile-menu-open-button {
+  display: none;
+  position: relative;
+  width: 45px;
+  height: 45px;
+  svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    stroke: $color-primary;
+    font-size: 32px;
+  }
+  @media (max-width: $media-mobile-breakpoint) {
+    display: block;
+  }
+}
+
+.mobile-menu {
+  position: absolute;
+  left: 0;
+  width: 30%;
+  height: 100vh;
+  background-color: $color-background;
+
+  &_top {
+    height: 45px;
+  }
+
+  &_close-button {
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    right: 0;
+    svg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      color: $color-primary;
+      font-size: 32px;
+    }
+  }
+
+  &_nav-buttons {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-weight: bold;
+
+    * {
+      padding: 10px;
+      text-decoration: none;
+      color: inherit;
+      transition: $transition-normal;
+      user-select: none;
+    }
+
+    *:hover {
+      color: $color-accent;
+    }
+
+    .router-link-exact-active {
+      color: $color-accent;
+    }
+  }
 }
 
 .nav-buttons {
-  /* color: var(--dark-text); */
   background-color: $color-foreground;
-  /* border-radius: 30px 30px 0 0; */
   margin-top: 18px;
   margin-right: 15%;
   height: 45px;
@@ -123,8 +216,8 @@ export default {
 
   &_img {
     padding: 5px;
-    height: 100%;
-    width: auto;
+    height: 45px;
+    width: 45px;
     object-fit: contain;
     fill: inherit;
     stroke: $color-primary;

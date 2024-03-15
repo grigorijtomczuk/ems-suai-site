@@ -8,7 +8,7 @@
     "dev": "dotenv -e .env.development -- nuxt dev",
     "generate": "nuxt generate",
     "postinstall": "nuxt prepare",
-    "preview": "nuxt preview",
+    "preview": "dotenv -e .env.development -- nuxt preview",
     "prisma:dev": "dotenv -e .env.development -- prisma db push"
   },
   "dependencies": {

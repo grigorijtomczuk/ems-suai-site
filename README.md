@@ -8,20 +8,23 @@
 $ npm install
 ```
 
-### Dev
+### Development
 
-#### .env
+#### Dev-сервер
 
-```properties
-# /.env
-DATABASE_URL="file:./dev.db"
-```
+1. Скопируйте `.env.example` в `.env.development` и укажите необходимые переменные в файле.
 
-#### Генерация БД и PrismaClient из схемы
+2. Генерация/ресет БД и генерация PrismaClient из схемы:
 
-```bash
-$ npm run prisma:dev
-```
+	```bash
+	$ npm run prisma:dev
+	```
+
+3. Запустите сервер в development среде:
+
+	```bash
+	$ npm run dev
+	```
 
 #### Mock-данные для БД
 
@@ -30,23 +33,29 @@ $ npm run prisma:dev
 await populateDatabase();
 ```
 
-#### Dev-сервер на `http://localhost:3000`
-
-```bash
-$ npm run dev
-```
-
 ### Сборка
+
+Сборка проекта:
 
 ```bash
 $ npm run build
 ```
 
-### Превью сборки
+Для локального предпросмотра сборки используйте development среду (cкопируйте `.env.example` в `.env.development` и укажите необходимые переменные в файле):
 
 ```bash
 $ npm run preview
 ```
+
+## Deploy
+
+1. Скопируйте `.env.example` в `.env.production` и укажите необходимые переменные в файле.
+
+2. Запустите `deploy.sh` (собирает проект, применяет миграции к БД и запускает сервер в production среде):
+
+	```bash
+	$ npm run deploy
+	```
 
 ## API
 

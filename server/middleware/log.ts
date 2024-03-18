@@ -1,3 +1,5 @@
 export default defineEventHandler((event) => {
-  console.log(`${event.method} ${getRequestURL(event).pathname}`);
+  if (process.env.NODE_ENV === "development") {
+    console.log(`${event.method} ${getRequestURL(event).pathname}`);
+  }
 });

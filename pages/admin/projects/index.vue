@@ -1,0 +1,23 @@
+<template>
+    <div class="container">
+        <h1 class="heading">Админ-панель</h1>
+    </div>
+</template>
+
+<script setup lang="ts">
+
+</script>
+
+<style scoped lang="scss">
+.container {
+    width: 1420px;
+    margin: 0 auto;
+    width: 90%;
+}
+
+.heading {
+    margin-top: 90px;
+    font-weight: bold;
+    font-size: 64px;
+}
+</style>

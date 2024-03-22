@@ -11,11 +11,35 @@ body {
   font-family: "Roboto";
 }
 
+.input-field,
+.text-area {
+  display: block;
+  width: 70%;
+  height: 60px;
+  border: none;
+  border-radius: 15px;
+  background-color: $color-background-mid;
+  color: $color-primary;
+  font-family: inherit;
+  padding-left: 20px;
+  font-size: 1.1em;
+
+}
+
+.text-area {
+  min-height: 300px;
+  height: 300px;
+  min-width: 70%;
+  max-width: 70%;
+  padding-top: 17px;
+}
+
 .link-oneline {
   position: relative;
   transition: $transition-normal;
   color: $color-primary;
   text-decoration: none;
+
   &::before {
     display: block;
     position: absolute;
@@ -27,9 +51,11 @@ body {
     height: 0.125em;
     content: "";
   }
+
   &:hover {
     color: $color-accent;
   }
+
   &:hover::before {
     bottom: -3px;
     background-color: $color-accent;
@@ -45,6 +71,7 @@ body {
   background-repeat: no-repeat;
   color: $color-primary;
   text-decoration: none;
+
   &:hover {
     background-size: 0 0.125em, 100% 0.125em;
     color: $color-accent;

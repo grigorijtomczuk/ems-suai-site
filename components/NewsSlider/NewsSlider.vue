@@ -75,7 +75,6 @@ function showSlides(slideIndex: number) {
 
   dots[slideIndex]?.classList.add("active");
 
-  slideIndex = slideIndex;
   sliderTimeout = setTimeout(
     () => showSlides(slideIndex),
     sliderChangeInterval,

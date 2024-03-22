@@ -7,6 +7,11 @@
   --color-secondary: #c7c7c7;
   --color-accent: #ffa500;
   --color-transparent-accent: #ffa500aa;
+
+  --mmd-editor-color: #c7c7c7;
+  --mmd-background-cell: #37393e;
+  --mmd-background-cell-include: #585a63;
+  --mmd-border-color: #37393e;
 }
 
 .light-mode {
@@ -18,6 +23,11 @@
   --color-secondary: #6d6d6d;
   --color-accent: #ffa500;
   --color-transparent-accent: #ffa500aa;
+
+  --mmd-editor-color: #3f4a54;
+  --mmd-background-cell: #e0e0e0;
+  --mmd-background-cell-include: #aaa;
+  --mmd-border-color: #e6e6e6;
 }
 
 $color-news-text: #f3f3f3;
@@ -32,6 +42,11 @@ $color-primary: var(--color-primary);
 $color-secondary: var(--color-secondary);
 $color-accent: var(--color-accent);
 $color-transparent-accent: var(--color-transparent-accent);
+
+$mmd-editor-color: var(--mmd-editor-color);
+$mmd-background-cell: var(--md-background-cell);
+$mmd-background-cell-include: var(--md-background-cell-include);
+$mmd-border-color: var(--md-border-color);
 
 $shadow-normal: 2px 5px 8.6px #0000001d;
 $shadow-intense: 2px 5px 25px #0000006d;

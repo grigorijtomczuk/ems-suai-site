@@ -6,7 +6,8 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, onUnmounted, reactive, computed } from 'vue'
+import { onMounted, onUnmounted, reactive } from 'vue'
+
 const imageFile = reactive<{ file: undefined | File, src: string }>({ file: undefined, src: '' });
 const emit = defineEmits(['files-uploaded'])
 
@@ -54,7 +55,7 @@ function onSelect(e: MouseEvent) {
     input.click();
 }
 
-function preventDefaults(e: any) {
+function preventDefaults(e: Event) {
     e.preventDefault()
 }
 
@@ -79,19 +80,16 @@ onUnmounted(() => {
     justify-content: center;
     align-items: center;
     background-color: $color-background-mid;
-    border-radius: 8px;
-    height: 480px;
-    width: 950px;
+    border-radius: 15px;
+    // width: 950px;
+    // height: 480px;
+    cursor: pointer;
 
     img {
         height: 100%;
         width: 100%;
         border-radius: 8px;
         object-fit: cover;
-    }
-
-    &:hover {
-        cursor: pointer;
     }
 }
 </style>

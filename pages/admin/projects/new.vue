@@ -107,8 +107,9 @@ const text = ref("");
 
 <style scoped lang="scss">
 .container {
-  width: 1420px;
   margin: 0 auto;
+  width: 90%;
+  max-width: 1420px;
 }
 
 .setting + .setting {

@@ -3,24 +3,24 @@
     <h1 class="heading">Новый проект</h1>
 
     <div class="setting">
-      <h2>Заглавное изображение</h2>
+      <h2 class="setting_name">Заглавное изображение</h2>
       <UIFileDnD class="file_dnd_main" @files-dropped=""
         >Нажмите или перетащите изображение
       </UIFileDnD>
     </div>
 
     <div class="setting">
-      <h2>Заголовок</h2>
+      <h2 class="setting_name">Заголовок</h2>
       <input class="input-field" type="text" placeholder="Заголовок" />
     </div>
 
     <div class="setting">
-      <h2>Изображения</h2>
+      <h2 class="setting_name">Изображения</h2>
       <UIFileDnD class="file_dnd_add" @files-dropped="">+</UIFileDnD>
     </div>
 
     <div class="setting">
-      <h2>Текст</h2>
+      <h2 class="setting_name">Текст</h2>
       <ClientOnly>
         <MdEditor
           class="md-editor"
@@ -121,7 +121,7 @@ const text = ref("");
   font-size: 64px;
 }
 
-h2 {
+.setting_name {
   font-size: 48px;
   line-height: 64px;
   margin-bottom: 8px;

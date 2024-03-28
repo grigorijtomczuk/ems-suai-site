@@ -1,6 +1,27 @@
 <template>
   <div class="container">
     <h1 class="heading">Админ-панель</h1>
+
+    <div class="setting">
+      <h2 class="setting_name">Новости</h2>
+      <UIMyButton class="button" @click="$router.push('/admin/news/new')"
+        >ДОБАВИТЬ</UIMyButton
+      >
+      <UIMyButton class="button" @click="$router.push('/admin/news')"
+        >ИЗМЕНИТЬ</UIMyButton
+      >
+    </div>
+
+    <div class="setting">
+      <h2 class="setting_name">Проекты</h2>
+      <UIMyButton class="button" @click="$router.push('/admin/projects/new')"
+        >ДОБАВИТЬ</UIMyButton
+      >
+      <UIMyButton class="button" @click="$router.push('/admin/projects')"
+        >ИЗМЕНИТЬ</UIMyButton
+      >
+      <UIMyButton class="button" @click="$router.push('')">ВИТРИНА</UIMyButton>
+    </div>
   </div>
 </template>
 
@@ -21,8 +42,22 @@ useHead({
 }
 
 .heading {
-  margin-top: 90px;
+  margin: 90px 0 29px 0;
   font-weight: bold;
   font-size: 64px;
+}
+
+.setting_name {
+  font-size: 48px;
+  line-height: 64px;
+  margin-bottom: 8px;
+}
+
+.setting + .setting {
+  margin-top: 54px;
+}
+
+.button + .button {
+  margin-left: 22px;
 }
 </style>

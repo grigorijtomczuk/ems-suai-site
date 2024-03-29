@@ -51,6 +51,7 @@ function addTag(newTag: string) {
 
 .multiselect__tag {
   background-color: $color-background;
+  color: $color-primary;
   &-icon::after {
     color: $color-accent;
   }
@@ -65,7 +66,6 @@ function addTag(newTag: string) {
   color: $color-secondary;
   font-family: inherit;
   font-size: 18px;
-  // line-height: 60px;
 }
 
 .multiselect__input {
@@ -75,7 +75,6 @@ function addTag(newTag: string) {
   color: $color-primary;
   font-family: inherit;
   font-size: 18px;
-  // line-height: 60px;
   &::placeholder {
     color: $color-secondary;
   }
@@ -84,10 +83,13 @@ function addTag(newTag: string) {
 .multiselect__select {
   padding: 0;
   top: 50%;
-  transform: translateY(-50%) !important;
+  transform: translateY(-50%);
   &::before {
     margin: 0;
     border-color: $color-secondary transparent transparent transparent;
+  }
+  .multiselect--active & {
+    transform: translateY(-50%) rotateZ(180deg);
   }
 }
 

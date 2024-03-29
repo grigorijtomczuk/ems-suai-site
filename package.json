@@ -22,7 +22,8 @@
     "nodemailer": "^6.9.10",
     "sass": "^1.70.0",
     "status-code-enum": "^1.0.0",
-    "validator": "^13.11.0"
+    "validator": "^13.11.0",
+    "vue-multiselect": "^3.0.0-beta.3"
   },
   "devDependencies": {
     "@nuxtjs/color-mode": "^3.3.2",

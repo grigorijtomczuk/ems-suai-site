@@ -14,24 +14,28 @@ body {
 .input-field,
 .text-area {
   display: block;
-  width: 70%;
-  height: 60px;
   border: none;
   border-radius: 15px;
   background-color: $color-background-mid;
-  color: $color-primary;
-  font-family: inherit;
   padding-left: 20px;
-  font-size: 1.1em;
-
+  width: 70%;
+  height: 60px;
+  color: $color-primary;
+  font-size: 18px;
+  font-family: inherit;
 }
 
 .text-area {
-  min-height: 300px;
-  height: 300px;
+  padding-top: 17px;
   min-width: 70%;
   max-width: 70%;
-  padding-top: 17px;
+  height: 300px;
+  min-height: 300px;
+}
+
+.input-field::placeholder,
+.text-area::placeholder {
+  color: $color-secondary;
 }
 
 .link-oneline {

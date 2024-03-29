@@ -16,7 +16,7 @@
 
     <div class="setting">
       <h2 class="setting_name">Теги</h2>
-      <input class="input-field" type="text" placeholder="Теги" />
+      <UIMultiselect v-model="selected" placeholder="Теги" :options="options" />
     </div>
 
     <div class="setting">
@@ -43,9 +43,9 @@
 </template>
 
 <script setup lang="ts">
+import { MdEditor, config as editorConfig, type Themes } from "md-editor-v3";
 import "md-editor-v3/lib/style.css";
 import RU from "@vavt/cm-extension/dist/locale/ru";
-import { MdEditor, config as editorConfig, type Themes } from "md-editor-v3";
 
 definePageMeta({
   middleware: "auth",
@@ -65,6 +65,9 @@ editorConfig({
 
 const colorMode = useColorMode();
 const text = ref("");
+
+const options = ["Tag 1", "Tag 2"];
+const selected = ref<string[]>([]);
 </script>
 
 <style lang="scss">

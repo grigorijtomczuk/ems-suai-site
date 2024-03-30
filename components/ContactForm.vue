@@ -1,22 +1,41 @@
 <template>
-  <form class="form" @submit.prevent="submit(form)">
+  <form class="form" :novalidate="true" @submit.prevent="submit(form)">
     <h1>Связаться с нами</h1>
-    <input v-model="form.name" class="input-field" name="name" type="text" required placeholder="Имя" />
-    <input v-model="form.email" class="input-field" name="email" type="email" required placeholder="Почта" />
-    <textarea v-model="form.message" class="input-field text-area" name="message" required placeholder="Сообщение" />
+    <input
+      v-model="form.name"
+      class="input-field"
+      name="name"
+      type="text"
+      required
+      placeholder="Имя"
+    />
+    <input
+      v-model="form.email"
+      class="input-field"
+      name="email"
+      type="email"
+      required
+      placeholder="Почта"
+    />
+    <textarea
+      v-model="form.message"
+      class="input-field text-area"
+      name="message"
+      required
+      placeholder="Сообщение"
+    />
     <UIMyButton class="btn">ОТПРАВИТЬ</UIMyButton>
-    <div class="message">
-      <p v-if="succeed">✉️ Спасибо! Ваше сообщение отправлено.</p>
-      <p v-if="failed">🚫 Что-то пошло не так...</p>
-    </div>
   </form>
 </template>
 
 <script setup lang="ts">
+import { useToast } from "vue-toastification";
 import type {
   ISendFormEmailRequest,
   ISendFormEmailResponse,
 } from "~/types/api-types";
+
+const toast = useToast();
 
 async function submit(form: ISendFormEmailRequest) {
   await $fetch<ISendFormEmailResponse>("/api/contact", {
@@ -24,15 +43,13 @@ async function submit(form: ISendFormEmailRequest) {
     body: form,
   })
     .then(() => {
-      succeed.value = true;
-      failed.value = false;
       form.name = "";
       form.email = "";
       form.message = "";
+      toast.success("Спасибо! Ваше сообщение отправлено.");
     })
     .catch(() => {
-      failed.value = true;
-      succeed.value = false;
+      toast.error("Что-то пошло не так...");
     });
 }
 
@@ -41,9 +58,6 @@ const form = useState("form", () => ({
   email: "",
   message: "",
 }));
-
-const succeed = ref(false);
-const failed = ref(false);
 </script>
 
 <style scoped lang="scss">
@@ -67,7 +81,6 @@ const failed = ref(false);
 }
 
 .text-area {
-
   @media (max-width: $media-mobile-breakpoint) {
     min-width: 100%;
     max-width: 100%;

@@ -1,5 +1,5 @@
 <template>
-  <form class="form" @submit.prevent="signInWithCredentials">
+  <form class="form" :novalidate="true" @submit.prevent="signInWithCredentials">
     <h1>Авторизация</h1>
     <input
       v-model="login"
@@ -22,13 +22,15 @@
 </template>
 
 <script setup lang="ts">
+import { useToast } from "vue-toastification";
 import type { ISubmitCredentialsRequest } from "~/types/api-types";
 
 const { signIn } = useAuth();
-const router = useRouter();
 
 const login = ref("");
 const password = ref("");
+
+const toast = useToast();
 
 async function signInWithCredentials() {
   const credentials: ISubmitCredentialsRequest = {
@@ -37,9 +39,9 @@ async function signInWithCredentials() {
   };
   try {
     await signIn(credentials, { callbackUrl: "/admin", external: false });
-    alert("Вход выполнен успешно!");
+    toast.success("Вход выполнен успешно!");
   } catch (error) {
-    console.error(error);
+    toast.error("Неверные данные для входа.");
   }
 }
 

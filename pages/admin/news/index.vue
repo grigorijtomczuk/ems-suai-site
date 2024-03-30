@@ -27,10 +27,6 @@
 <script setup lang="ts">
 import type { IGetAllNewsResponse, ITag } from "@/types/api-types";
 
-definePageMeta({
-  middleware: "auth",
-});
-
 useHead({
   title: "Новости",
 });

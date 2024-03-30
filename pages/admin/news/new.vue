@@ -47,10 +47,6 @@ import { MdEditor, config as editorConfig, type Themes } from "md-editor-v3";
 import "md-editor-v3/lib/style.css";
 import RU from "@vavt/cm-extension/dist/locale/ru";
 
-definePageMeta({
-  middleware: "auth",
-});
-
 useHead({
   title: "Создание новости",
 });

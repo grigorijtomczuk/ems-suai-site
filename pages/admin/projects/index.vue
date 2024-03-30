@@ -20,10 +20,6 @@
 <script setup lang="ts">
 import type { IGetAllProjectsResponse } from "@/types/api-types";
 
-definePageMeta({
-  middleware: "auth",
-});
-
 useHead({
   title: "Проекты",
 });

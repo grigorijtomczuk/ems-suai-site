@@ -20,7 +20,9 @@
       <UIMyButton class="button" @click="$router.push('/admin/projects')"
         >ИЗМЕНИТЬ</UIMyButton
       >
-      <UIMyButton class="button" @click="$router.push('')">ВИТРИНА</UIMyButton>
+      <UIMyButton class="button" @click="$router.push('/admin/showcase')"
+        >ВИТРИНА</UIMyButton
+      >
     </div>
   </div>
 </template>

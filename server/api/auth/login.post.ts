@@ -13,7 +13,7 @@ export default defineEventHandler(async (event) => {
     });
   }
 
-  const expiresIn = "1h";
+  const expiresIn = "12h";
   const refreshToken =
     Math.floor(Math.random() * (1000000000000000 - 1 + 1)) + 1;
   const { login } = body;

@@ -1,0 +1,112 @@
+<template>
+  <div class="container">
+    <h1 class="heading">Витрина</h1>
+
+    <draggable
+      class="list"
+      v-model="projectList"
+      item-key="name"
+      tag="ul"
+      handle=".project_item_handle"
+      :animation="300"
+      @start="isDragging = true"
+      @end="isDragging = false"
+    >
+      <template #item="{ element, index }">
+        <li class="project_item">
+          <div class="project_item_handle">
+            <SvgoDrag class="project_item_handle_icon" />
+          </div>
+          <span class="project_item_name">{{ element.name }}</span>
+          <div class="buttons">
+            <UIMyButton class="button" @click="">ИЗМЕНИТЬ ФОТО</UIMyButton>
+            <UIMyButton class="button" @click="removeListItem(index)"
+              >УДАЛИТЬ</UIMyButton
+            >
+          </div>
+        </li>
+      </template>
+    </draggable>
+
+    <UIMyButton class="button" @click="">ДОБАВИТЬ</UIMyButton>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { useToast } from "vue-toastification";
+import draggable from "vuedraggable";
+
+useHead({
+  title: "Витрина",
+});
+
+const toast = useToast();
+
+let isDragging = false;
+
+const projectList = ref([
+  { name: "test" },
+  { name: "test1" },
+  { name: "test2" },
+]);
+
+function removeListItem(id: number) {
+  projectList.value.splice(id, 1);
+  toast.info("Проект убран с витрины.");
+}
+</script>
+
+<style scoped lang="scss">
+.container {
+  margin: 0 auto;
+  width: 90%;
+  max-width: 1420px;
+}
+
+.heading {
+  margin: 90px 0 29px 0;
+  font-weight: bold;
+  font-size: 64px;
+}
+
+.list {
+  margin-bottom: 32px;
+}
+
+.project_item {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  height: 64px;
+
+  & + & {
+    margin-top: 16px;
+  }
+
+  &_handle {
+    position: relative;
+    width: 64px;
+    height: 64px;
+    cursor: grab;
+    &_icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: auto;
+      height: 50%;
+      color: $color-secondary;
+    }
+  }
+
+  &_name {
+    font-size: 48px;
+    font-weight: bold;
+    line-height: 64px;
+  }
+}
+
+.button + .button {
+  margin-left: 22px;
+}
+</style>

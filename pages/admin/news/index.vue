@@ -1,12 +1,15 @@
 <template>
   <div class="container">
-    <h1 class="heading">Новости</h1>
+    <h1 class="heading">
+      <span>Новости</span>
+      <SvgoEdit class="heading_icon" />
+    </h1>
 
-    <div class="tags">
+    <!-- <div class="tags">
       <div class="tag" v-for="tag_item in tags">
         <Tag :name="tag_item.name" />
       </div>
-    </div>
+    </div> -->
 
     <div class="news">
       <NewsTile
@@ -15,6 +18,7 @@
         :title="news_item.title"
         :date="formatDateString(news_item.createdAt)"
         :image-id="news_item.imageIds ? news_item.imageIds[0] : undefined"
+        is-admin
       />
     </div>
 
@@ -31,9 +35,9 @@ useHead({
   title: "Новости",
 });
 
-const tags = (await useFetch<ITag[]>("/api/tags").then(
-  (tags) => tags.data.value
-)) as ITag[];
+// const tags = (await useFetch<ITag[]>("/api/tags").then(
+//   (tags) => tags.data.value
+// )) as ITag[];
 
 const limit = 12;
 const news = useState<IGetAllNewsResponse>("news");
@@ -61,20 +65,26 @@ watch(pageNumber, async (newValue, oldValue) => {
 
 .heading {
   margin-top: 90px;
-  font-weight: bold;
   font-size: 64px;
+  font-weight: bold;
+  &_icon {
+    margin-bottom: 18px;
+    margin-left: 24px;
+    font-size: 72px;
+    stroke: $color-primary;
+  }
 
   @media (max-width: $media-mobile-breakpoint) {
     margin-top: 32px;
   }
 }
 
-.tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 25px;
-}
+// .tags {
+//   display: flex;
+//   flex-wrap: wrap;
+//   gap: 8px;
+//   margin-top: 25px;
+// }
 
 .news {
   display: flex;

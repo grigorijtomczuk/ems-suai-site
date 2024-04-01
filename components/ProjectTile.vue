@@ -1,11 +1,23 @@
 <template>
-  <div class="tile" @click="$router.push(`/projects/${id}`)">
-    <div class="title">{{ title }}</div>
+  <div class="tile_container">
+    <div class="tile_buttons">
+      <div class="tile_button" v-if="isAdmin" @click="editProject">
+        <SvgoEdit class="tile_button_icon" />
+      </div>
+      <div class="tile_button" v-if="isAdmin" @click="deleteProject">
+        <SvgoDelete class="tile_button_icon" />
+      </div>
+    </div>
+    <div class="tile" @click="$router.push(`/projects/${id}`)">
+      <div class="title">{{ title }}</div>
+    </div>
   </div>
 </template>
 
 <script setup lang="ts">
-defineProps({
+import { useToast } from "vue-toastification";
+
+const props = defineProps({
   id: {
     type: Number,
     required: true,
@@ -18,10 +30,31 @@ defineProps({
     type: Number,
     // required: true,
   },
+  isAdmin: {
+    type: Boolean,
+  },
 });
+
+const toast = useToast();
+
+function editProject() {
+  return;
+}
+
+function deleteProject() {
+  if (confirm("Это действие безвозвратно удалит проект.")) {
+    toast.info("Проект удален.");
+  }
+}
 </script>
 
 <style scoped lang="scss">
+.tile_container {
+  position: relative;
+  width: 340px;
+  height: 340px;
+}
+
 .tile {
   flex: 0 0 calc(25% - 20px);
   display: flex;
@@ -38,6 +71,39 @@ defineProps({
   transition: $transition-normal;
   &:hover {
     filter: brightness(90%);
+  }
+
+  &_buttons {
+    position: absolute;
+    z-index: 1;
+    top: 32px;
+    right: 32px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-bottom: auto;
+  }
+
+  &_button {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    background-color: $color-background-mid;
+    border-radius: 19px;
+    transition: $transition-normal;
+    cursor: pointer;
+    &_icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 26px;
+      color: $color-secondary;
+      stroke: $color-secondary;
+    }
+    &:hover {
+      filter: brightness(90%);
+    }
   }
 
   @media (max-width: $media-mobile-breakpoint) {

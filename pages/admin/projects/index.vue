@@ -1,6 +1,9 @@
 <template>
   <div class="container">
-    <h1 class="heading">Проекты</h1>
+    <h1 class="heading">
+      <span>Проекты</span>
+      <SvgoEdit class="heading_icon" />
+    </h1>
 
     <div class="projects">
       <ProjectTile
@@ -8,6 +11,7 @@
         :id="project_item.id"
         :title="project_item.title"
         :image-id="project_item.imageIds ? project_item.imageIds[0] : undefined"
+        is-admin
       />
     </div>
 
@@ -50,8 +54,14 @@ watch(pageNumber, async (newValue, oldValue) => {
 
 .heading {
   margin-top: 90px;
-  font-weight: bold;
   font-size: 64px;
+  font-weight: bold;
+  &_icon {
+    margin-bottom: 18px;
+    margin-left: 24px;
+    font-size: 72px;
+    stroke: $color-primary;
+  }
 
   @media (max-width: $media-mobile-breakpoint) {
     margin-top: 32px;

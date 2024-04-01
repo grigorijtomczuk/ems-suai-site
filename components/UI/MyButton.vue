@@ -1,8 +1,14 @@
 <template>
-  <button>
+  <button :class="{ disabled }">
     <slot></slot>
   </button>
 </template>
+
+<script setup lang="ts">
+defineProps<{
+  disabled?: boolean;
+}>();
+</script>
 
 <style scoped lang="scss">
 button {
@@ -26,6 +32,12 @@ button {
   &:hover {
     border-color: $color-accent;
     color: $color-accent;
+  }
+
+  &.disabled {
+    border-color: $color-secondary;
+    color: $color-secondary;
+    cursor: not-allowed;
   }
 
   @media (max-width: $media-mobile-breakpoint) {

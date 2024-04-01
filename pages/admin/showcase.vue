@@ -29,7 +29,9 @@
       </template>
     </draggable>
 
-    <UIMyButton class="button" @click="">ДОБАВИТЬ</UIMyButton>
+    <UIMyButton class="button" @click="" :disabled="projectList.length >= 3"
+      >ДОБАВИТЬ</UIMyButton
+    >
   </div>
 </template>
 

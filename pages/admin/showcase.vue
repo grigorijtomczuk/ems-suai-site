@@ -18,6 +18,7 @@
             <SvgoDrag class="project_item_handle_icon" />
           </div>
           <span class="project_item_name">{{ element.name }}</span>
+          <div class="project_item_image"></div>
           <div class="buttons">
             <UIMyButton class="button" @click="">ИЗМЕНИТЬ ФОТО</UIMyButton>
             <UIMyButton class="button" @click="removeListItem(index)"
@@ -76,6 +77,7 @@ function removeListItem(id: number) {
 .project_item {
   display: flex;
   justify-content: space-between;
+  gap: 16px;
   width: 100%;
   height: 64px;
 
@@ -100,9 +102,16 @@ function removeListItem(id: number) {
   }
 
   &_name {
+    margin-right: auto;
     font-size: 48px;
     font-weight: bold;
     line-height: 64px;
+  }
+
+  &_image {
+    width: 64px;
+    background-color: $color-background-mid;
+    border-radius: 8px;
   }
 }
 

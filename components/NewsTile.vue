@@ -108,6 +108,10 @@ function deleteNews() {
     }
     &:hover {
       filter: brightness(90%);
+      & .tile_button_icon {
+        color: $color-accent;
+        stroke: $color-accent;
+      }
     }
   }
 

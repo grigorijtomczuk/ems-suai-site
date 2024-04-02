@@ -29,7 +29,23 @@
       </template>
     </draggable>
 
-    <UIMyButton class="button" @click="" :disabled="projectList.length >= 3"
+    <UIModal v-if="isModalActive" @close="toggleModal">
+      <template v-slot:header></template>
+
+      <template v-slot:body
+        >Adipisicing do laborum consectetur aute officia. Pariatur do est magna
+        nisi. Laborum aute Lorem ullamco nulla nostrud aute aute dolor nulla.
+        Exercitation aliqua in proident excepteur laboris. Deserunt ullamco ad
+        non esse nisi cupidatat deserunt anim do sint do.</template
+      >
+
+      <template v-slot:footer></template>
+    </UIModal>
+
+    <UIMyButton
+      class="button"
+      @click="toggleModal"
+      :disabled="projectList.length >= 3"
       >ДОБАВИТЬ</UIMyButton
     >
   </div>
@@ -46,16 +62,17 @@ useHead({
 const toast = useToast();
 
 let isDragging = false;
-
-const projectList = ref([
-  { name: "test" },
-  { name: "test1" },
-  { name: "test2" },
-]);
+const projectList = ref([{ name: "test" }, { name: "test1" }]);
 
 function removeListItem(id: number) {
   projectList.value.splice(id, 1);
   toast.info("Проект убран с витрины.");
+}
+
+const isModalActive = ref(false);
+
+function toggleModal() {
+  isModalActive.value = !isModalActive.value;
 }
 </script>
 

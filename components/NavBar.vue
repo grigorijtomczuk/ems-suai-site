@@ -81,7 +81,7 @@ const mobileMenuShown = ref(false);
 export default {
   methods: {
     toMain() {
-      this.$router.push("/");
+      navigateTo("/");
     },
   },
 };

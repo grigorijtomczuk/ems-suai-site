@@ -10,7 +10,7 @@
     :img="images[index]"
     :class="{ left: (index + 1) % 2 == 0 }"
   />
-  <UIMyButton class="btn" @click="$router.push('/projects')"
+  <UIMyButton class="btn" @click="navigateTo('/projects')"
     >ПОКАЗАТЬ БОЛЬШЕ</UIMyButton
   >
 </template>

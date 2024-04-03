@@ -57,7 +57,7 @@
 export default {
   methods: {
     toMain() {
-      this.$router.push("/");
+      navigateTo("/");
     },
   },
 };

@@ -8,7 +8,7 @@
         <img :src="img" draggable="false" alt="" />
       </div>
     </div>
-    <UIMyButton class="btn" @click="$router.push(`/projects/${id}`)"
+    <UIMyButton class="btn" @click="navigateTo(`/projects/${id}`)"
       >ПОДРОБНЕЕ</UIMyButton
     >
   </div>

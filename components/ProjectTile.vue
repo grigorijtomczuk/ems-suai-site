@@ -8,7 +8,7 @@
         <SvgoDelete class="tile_button_icon" />
       </div>
     </div>
-    <div class="tile" @click="$router.push(`/projects/${id}`)">
+    <div class="tile" @click="navigateTo(`/projects/${id}`)">
       <div class="title">{{ title }}</div>
     </div>
 

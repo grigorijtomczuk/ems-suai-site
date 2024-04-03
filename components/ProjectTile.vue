@@ -4,13 +4,21 @@
       <div class="tile_button" v-if="isAdmin" @click="editProject">
         <SvgoEdit class="tile_button_icon" />
       </div>
-      <div class="tile_button" v-if="isAdmin" @click="deleteProject">
+      <div class="tile_button" v-if="isAdmin" @click="toggleModal">
         <SvgoDelete class="tile_button_icon" />
       </div>
     </div>
     <div class="tile" @click="$router.push(`/projects/${id}`)">
       <div class="title">{{ title }}</div>
     </div>
+
+    <UIModal v-model="isModalActive" @close="toggleModal">
+      <template v-slot:header>Внимание!</template>
+      <template v-slot:body>Это действие безвозвратно удалит проект.</template>
+      <template v-slot:footer>
+        <UIMyButton @click="deleteProject">УДАЛИТЬ</UIMyButton>
+      </template>
+    </UIModal>
   </div>
 </template>
 
@@ -42,9 +50,14 @@ function editProject() {
 }
 
 function deleteProject() {
-  if (confirm("Это действие безвозвратно удалит проект.")) {
-    toast.info("Проект удален.");
-  }
+  toast.info("Проект удален.");
+  toggleModal();
+}
+
+const isModalActive = ref(false);
+
+function toggleModal() {
+  isModalActive.value = !isModalActive.value;
 }
 </script>
 

@@ -4,9 +4,6 @@
       <div class="modal">
         <header class="modal_header">
           <slot name="header"></slot>
-          <UIMyButton class="modal_close_button" @click="closeModal"
-            >x</UIMyButton
-          >
         </header>
         <section class="modal_body">
           <slot name="body"></slot>
@@ -48,22 +45,28 @@ function closeModal() {
   flex-direction: column;
   justify-content: space-between;
   width: 600px;
-  height: 400px;
+  min-height: 400px;
+  max-height: 90%;
   border-radius: 24px;
   padding: 32px;
   overflow-x: auto;
   background-color: $color-background;
   box-shadow: $shadow-intense;
 
+  &_header {
+    font-size: 24px;
+    font-weight: bold;
+    text-align: center;
+  }
+
+  &_body {
+    font-size: 18px;
+  }
+
   &_footer {
     display: flex;
     justify-content: center;
-  }
-
-  &_close_button {
-    position: absolute;
-    top: 32px;
-    right: 32px;
+    gap: 8px;
   }
 
   &_fade-enter-from,

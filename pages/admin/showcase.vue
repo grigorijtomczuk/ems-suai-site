@@ -30,7 +30,7 @@
     </draggable>
 
     <UIModal v-model="isModalActive" @close="toggleModal">
-      <template v-slot:header></template>
+      <template v-slot:header>Выберите проекты на витрину</template>
       <template v-slot:body
         >Adipisicing do laborum consectetur aute officia. Pariatur do est magna
         nisi. Laborum aute Lorem ullamco nulla nostrud aute aute dolor nulla.

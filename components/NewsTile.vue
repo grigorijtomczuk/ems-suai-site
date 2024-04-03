@@ -4,7 +4,7 @@
       <div class="tile_button" v-if="isAdmin" @click="editNews">
         <SvgoEdit class="tile_button_icon" />
       </div>
-      <div class="tile_button" v-if="isAdmin" @click="deleteNews">
+      <div class="tile_button" v-if="isAdmin" @click="toggleModal">
         <SvgoDelete class="tile_button_icon" />
       </div>
     </div>
@@ -12,6 +12,14 @@
       <div class="title">{{ title }}</div>
       <div class="date">{{ date }}</div>
     </div>
+
+    <UIModal v-model="isModalActive" @close="toggleModal">
+      <template v-slot:header>Внимание!</template>
+      <template v-slot:body>Это действие безвозвратно удалит новость.</template>
+      <template v-slot:footer>
+        <UIMyButton @click="deleteNews">УДАЛИТЬ</UIMyButton>
+      </template>
+    </UIModal>
   </div>
 </template>
 
@@ -47,9 +55,14 @@ function editNews() {
 }
 
 function deleteNews() {
-  if (confirm("Это действие безвозвратно удалит новость.")) {
-    toast.info("Новость удалена.");
-  }
+  toast.info("Новость удалена.");
+  toggleModal();
+}
+
+const isModalActive = ref(false);
+
+function toggleModal() {
+  isModalActive.value = !isModalActive.value;
 }
 </script>
 

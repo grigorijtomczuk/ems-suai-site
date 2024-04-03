@@ -51,7 +51,7 @@ const props = defineProps({
 const toast = useToast();
 
 function editNews() {
-  return;
+  navigateTo(`/admin/news/edit/${props.id}`);
 }
 
 function deleteNews() {

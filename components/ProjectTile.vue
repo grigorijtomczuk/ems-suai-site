@@ -46,7 +46,7 @@ const props = defineProps({
 const toast = useToast();
 
 function editProject() {
-  return;
+  navigateTo(`/admin/projects/edit/${props.id}`);
 }
 
 function deleteProject() {

@@ -24,11 +24,13 @@ button {
   font-weight: bold;
   font-size: 24px;
   color: $color-primary;
+  text-transform: uppercase;
   box-shadow: $shadow-normal;
   text-shadow: $shadow-normal;
   cursor: pointer;
   user-select: none;
   transition: $transition-normal;
+
   &:hover {
     border-color: $color-accent;
     color: $color-accent;

@@ -29,23 +29,21 @@
       </template>
     </draggable>
 
-    <UIModal v-if="isModalActive" @close="toggleModal">
+    <UIModal v-model="isModalActive" @close="toggleModal">
       <template v-slot:header></template>
-
       <template v-slot:body
         >Adipisicing do laborum consectetur aute officia. Pariatur do est magna
         nisi. Laborum aute Lorem ullamco nulla nostrud aute aute dolor nulla.
         Exercitation aliqua in proident excepteur laboris. Deserunt ullamco ad
         non esse nisi cupidatat deserunt anim do sint do.</template
       >
-
       <template v-slot:footer></template>
     </UIModal>
 
     <UIMyButton
       class="button"
-      @click="toggleModal"
       :disabled="projectList.length >= 3"
+      @click="toggleModal"
       >ДОБАВИТЬ</UIMyButton
     >
   </div>
@@ -109,6 +107,7 @@ function toggleModal() {
     width: 64px;
     height: 64px;
     cursor: grab;
+
     &_icon {
       position: absolute;
       top: 50%;
@@ -117,6 +116,13 @@ function toggleModal() {
       width: auto;
       height: 50%;
       color: $color-secondary;
+      transition: $transition-normal;
+    }
+
+    &:hover {
+      .project_item_handle_icon {
+        color: $color-accent;
+      }
     }
   }
 

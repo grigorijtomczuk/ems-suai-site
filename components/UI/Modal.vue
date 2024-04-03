@@ -1,29 +1,34 @@
 <template>
-  <div class="backdrop" @click="$emit('close')">
-    <div class="modal">
-      <header class="modal_header">
-        <slot name="header"></slot>
-        <UIMyButton class="modal_close_button" @click="$emit('close')"
-          >x</UIMyButton
-        >
-      </header>
-
-      <section class="modal_body">
-        <slot name="body"></slot>
-      </section>
-
-      <footer class="modal_footer">
-        <slot name="footer"></slot>
-        <UIMyButton class="modal_button" @click="$emit('close')">
-          Закрыть
-        </UIMyButton>
-      </footer>
+  <transition name="modal_fade">
+    <div class="backdrop" v-if="isModalActive">
+      <div class="modal">
+        <header class="modal_header">
+          <slot name="header"></slot>
+          <UIMyButton class="modal_close_button" @click="closeModal"
+            >x</UIMyButton
+          >
+        </header>
+        <section class="modal_body">
+          <slot name="body"></slot>
+        </section>
+        <footer class="modal_footer">
+          <slot name="footer"></slot>
+          <UIMyButton class="modal_button" @click="closeModal">
+            ЗАКРЫТЬ
+          </UIMyButton>
+        </footer>
+      </div>
     </div>
-  </div>
+  </transition>
 </template>
 
 <script setup lang="ts">
-defineEmits(["close"]);
+const emit = defineEmits(["close"]);
+const isModalActive = defineModel<boolean>({ required: true });
+
+function closeModal() {
+  emit("close");
+}
 </script>
 
 <style scoped lang="scss">
@@ -59,6 +64,16 @@ defineEmits(["close"]);
     position: absolute;
     top: 32px;
     right: 32px;
+  }
+
+  &_fade-enter-from,
+  &_fade-leave-to {
+    opacity: 0;
+  }
+
+  &_fade-enter-active,
+  &_fade-leave-active {
+    transition: $transition-normal;
   }
 }
 </style>

@@ -13,12 +13,13 @@
 
     <div class="news">
       <NewsTile
-        v-for="news_item in news.data"
+        v-for="(news_item, index) in news.data"
         :id="news_item.id"
         :title="news_item.title"
         :date="formatDateString(news_item.createdAt)"
         :image-id="news_item.imageIds ? news_item.imageIds[0] : undefined"
         is-admin
+        @delete="removeListItem(index)"
       />
     </div>
 
@@ -54,6 +55,11 @@ watch(pageNumber, async (newValue, oldValue) => {
     `/api/news?page=${newValue}&limit=${limit}`
   );
 });
+
+function removeListItem(index: number) {
+  // FIXME: Удаленные позиции оставлют пустое место, даже если есть записи на следующей странице
+  news.value.data.splice(index, 1);
+}
 </script>
 
 <style scoped lang="scss">

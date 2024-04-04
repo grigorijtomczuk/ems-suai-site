@@ -7,11 +7,12 @@
 
     <div class="projects">
       <ProjectTile
-        v-for="project_item in projects.data"
+        v-for="(project_item, index) in projects.data"
         :id="project_item.id"
         :title="project_item.title"
         :image-id="project_item.imageIds ? project_item.imageIds[0] : undefined"
         is-admin
+        @delete="removeListItem(index)"
       />
     </div>
 
@@ -43,6 +44,11 @@ watch(pageNumber, async (newValue, oldValue) => {
     `/api/projects?page=${newValue}&limit=${limit}`
   );
 });
+
+function removeListItem(index: number) {
+  // FIXME: Удаленные позиции оставлют пустое место, даже если есть записи на следующей странице
+  projects.value.data.splice(index, 1);
+}
 </script>
 
 <style scoped lang="scss">

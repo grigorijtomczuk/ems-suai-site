@@ -44,6 +44,8 @@ const props = defineProps({
   },
 });
 
+const emit = defineEmits(["delete"]);
+
 const toast = useToast();
 
 function editProject() {
@@ -51,10 +53,11 @@ function editProject() {
 }
 
 async function deleteProject() {
-  await $fetch<IDeleteProjectResponse>(`/api/projects/${props.id}`, {
+  $fetch<IDeleteProjectResponse>(`/api/projects/${props.id}`, {
     method: "DELETE",
   })
     .then((response) => {
+      emit("delete");
       toast.info("Проект удален.");
     })
     .catch((error) => toast.error("Что-то пошло не так..."));

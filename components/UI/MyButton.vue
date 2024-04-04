@@ -8,6 +8,7 @@
 defineProps<{
   disabled?: boolean;
 }>();
+defineEmits(["click"]);
 </script>
 
 <style scoped lang="scss">

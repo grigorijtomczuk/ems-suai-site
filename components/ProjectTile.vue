@@ -24,6 +24,7 @@
 
 <script setup lang="ts">
 import { useToast } from "vue-toastification";
+import type { IDeleteProjectResponse } from "~/types/api-types";
 
 const props = defineProps({
   id: {
@@ -49,8 +50,14 @@ function editProject() {
   navigateTo(`/admin/projects/edit/${props.id}`);
 }
 
-function deleteProject() {
-  toast.info("Проект удален.");
+async function deleteProject() {
+  await $fetch<IDeleteProjectResponse>(`/api/projects/${props.id}`, {
+    method: "DELETE",
+  })
+    .then((response) => {
+      toast.info("Проект удален.");
+    })
+    .catch((error) => toast.error("Что-то пошло не так..."));
   toggleModal();
 }
 

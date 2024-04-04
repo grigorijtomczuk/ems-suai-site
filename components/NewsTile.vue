@@ -25,6 +25,7 @@
 
 <script setup lang="ts">
 import { useToast } from "vue-toastification";
+import type { IDeleteNewsResponse } from "~/types/api-types";
 
 const props = defineProps({
   id: {
@@ -54,8 +55,14 @@ function editNews() {
   navigateTo(`/admin/news/edit/${props.id}`);
 }
 
-function deleteNews() {
-  toast.info("Новость удалена.");
+async function deleteNews() {
+  await $fetch<IDeleteNewsResponse>(`/api/news/${props.id}`, {
+    method: "DELETE",
+  })
+    .then((response) => {
+      toast.info("Новость удалена.");
+    })
+    .catch((error) => toast.error("Что-то пошло не так..."));
   toggleModal();
 }
 

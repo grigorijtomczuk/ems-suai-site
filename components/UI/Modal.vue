@@ -60,6 +60,8 @@ function closeModal() {
   }
 
   &_body {
+    margin-top: 32px;
+    overflow-y: scroll;
     font-size: 18px;
   }
 
@@ -67,6 +69,7 @@ function closeModal() {
     display: flex;
     justify-content: center;
     gap: 8px;
+    margin-top: 32px;
   }
 
   &_fade-enter-from,

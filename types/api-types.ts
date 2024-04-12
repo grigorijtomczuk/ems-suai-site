@@ -32,6 +32,7 @@ export interface IProject {
   id: number;
   title: string;
   text: string;
+  isOnShowcase: boolean;
   showcaseImageId: number | null;
   imageIds: number[];
   createdAt: string;
@@ -215,6 +216,7 @@ export interface IUpdateProjectByIdRequest {
   data: {
     title: string | null;
     text: string | null;
+    isOnShowcase: boolean | null;
     showcaseImageId: number | null;
     imageIds: number[];
   };

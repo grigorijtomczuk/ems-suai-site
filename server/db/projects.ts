@@ -46,6 +46,7 @@ export const updateProjectById = async ({
     data: {
       title: data.title!,
       text: data.text!,
+      isOnShowcase: data.isOnShowcase,
       showcaseImage: showcaseImage?.image,
       updatedAt: new Date(),
     },

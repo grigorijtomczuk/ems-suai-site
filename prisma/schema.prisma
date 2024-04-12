@@ -51,6 +51,7 @@ model Project {
   id            Int       @id @default(autoincrement())
   title         String    @unique
   text          String
+  isOnShowcase  Boolean?  @default(false) @map("is_on_showcase")
   showcaseImage Bytes?    @map("showcase_image")
   images        Image[]
   createdAt     DateTime  @default(now()) @map("created_at")

@@ -4,13 +4,13 @@
 
     <draggable
       class="list"
-      v-model="projectList"
+      v-model="showcasedProjects"
       item-key="name"
       tag="ul"
       handle=".project_item_handle"
       :animation="300"
-      @start="isDragging = true"
-      @end="isDragging = false"
+      @start="toogleDragging"
+      @end="toogleDragging"
     >
       <template #item="{ element, index }">
         <li class="project_item">
@@ -31,18 +31,41 @@
 
     <UIModal v-model="isModalActive" @close="toggleModal">
       <template v-slot:header>Выберите проекты на витрину</template>
-      <template v-slot:body
-        >Adipisicing do laborum consectetur aute officia. Pariatur do est magna
-        nisi. Laborum aute Lorem ullamco nulla nostrud aute aute dolor nulla.
-        Exercitation aliqua in proident excepteur laboris. Deserunt ullamco ad
-        non esse nisi cupidatat deserunt anim do sint do.</template
+      <template v-slot:body>
+        <ul>
+          <li
+            class="modal_project_item"
+            v-for="project_item in notShowcasedProjects"
+          >
+            <input
+              class="modal_project_item_checkbox"
+              type="checkbox"
+              :value="project_item.id"
+              v-model="checkedProjects"
+              :id="project_item.id.toString()"
+              :disabled="
+                checkedProjects.includes(project_item.id)
+                  ? false
+                  : hasReachedSelectionMaximum()
+              "
+            />
+            <label
+              class="modal_project_item_label"
+              :for="project_item.id.toString()"
+            >
+              {{ project_item.title }}
+            </label>
+          </li>
+        </ul>
+      </template>
+      <template v-slot:footer
+        ><UIMyButton @click="updateProjects">ДОБАВИТЬ</UIMyButton></template
       >
-      <template v-slot:footer></template>
     </UIModal>
 
     <UIMyButton
       class="button"
-      :disabled="projectList.length >= 3"
+      :disabled="showcasedProjects.length >= 3"
       @click="toggleModal"
       >ДОБАВИТЬ</UIMyButton
     >
@@ -52,6 +75,11 @@
 <script setup lang="ts">
 import { useToast } from "vue-toastification";
 import draggable from "vuedraggable";
+import type {
+  IGetAllProjectsResponse,
+  IUpdateProjectByIdResponse,
+  IUpdateProjectByIdRequest,
+} from "~/types/api-types";
 
 useHead({
   title: "Витрина",
@@ -59,11 +87,14 @@ useHead({
 
 const toast = useToast();
 
-let isDragging = false;
-const projectList = ref([{ name: "test" }, { name: "test1" }]);
+let isDragging: boolean = false;
+
+function toogleDragging() {
+  isDragging = !isDragging;
+}
 
 function removeListItem(id: number) {
-  projectList.value.splice(id, 1);
+  showcasedProjects.value.splice(id, 1);
   toast.info("Проект убран с витрины.");
 }
 
@@ -71,6 +102,41 @@ const isModalActive = ref(false);
 
 function toggleModal() {
   isModalActive.value = !isModalActive.value;
+}
+
+const allProjects = useState<IGetAllProjectsResponse>();
+
+await callOnce(async () => {
+  allProjects.value = await $fetch<IGetAllProjectsResponse>(`/api/projects`);
+});
+
+const showcasedProjects = ref(
+  allProjects.value.data.filter((project) => project.isOnShowcase)
+);
+
+const notShowcasedProjects = ref(
+  allProjects.value.data.filter((project) => !project.isOnShowcase)
+);
+
+const checkedProjects = ref<Array<number>>([]);
+
+function hasReachedSelectionMaximum(): boolean {
+  if (showcasedProjects.value.length + checkedProjects.value.length >= 3) {
+    return true;
+  }
+  return false;
+}
+
+function updateProjects() {
+  checkedProjects.value.forEach((id) => {
+    console.log(`Updating id=${id}`);
+    $fetch<IUpdateProjectByIdResponse>(`/api/projects/${id}`, {
+      method: "PATCH",
+      body: {
+        data: { isOnShowcase: true },
+      } as IUpdateProjectByIdRequest,
+    });
+  });
 }
 </script>
 
@@ -142,5 +208,13 @@ function toggleModal() {
 
 .button + .button {
   margin-left: 22px;
+}
+
+.modal_project_item {
+  padding: 4px 0;
+  &_label {
+    margin-left: 8px;
+    user-select: none;
+  }
 }
 </style>

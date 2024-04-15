@@ -1,5 +1,5 @@
 <template>
-  <button :class="{ disabled }" @click="$emit('click')">
+  <button :class="{ disabled }" @click="!disabled ? $emit('click') : null">
     <slot></slot>
   </button>
 </template>

@@ -9,19 +9,21 @@
       tag="ul"
       handle=".project_item_handle"
       :animation="300"
-      @start="toogleDragging"
-      @end="toogleDragging"
+      @start="toggleDragging"
+      @end="toggleDragging"
     >
       <template #item="{ element, index }">
         <li class="project_item">
           <div class="project_item_handle">
             <SvgoDrag class="project_item_handle_icon" />
           </div>
-          <span class="project_item_name">{{ element.name }}</span>
+          <span class="project_item_name">{{ element.title }}</span>
           <div class="project_item_image"></div>
           <div class="buttons">
             <UIMyButton class="button" @click="">ИЗМЕНИТЬ ФОТО</UIMyButton>
-            <UIMyButton class="button" @click="removeListItem(index)"
+            <UIMyButton
+              class="button"
+              @click="handleShowcaseProjectRemoval(element.id, index)"
               >УДАЛИТЬ</UIMyButton
             >
           </div>
@@ -59,7 +61,9 @@
         </ul>
       </template>
       <template v-slot:footer
-        ><UIMyButton @click="updateProjects">ДОБАВИТЬ</UIMyButton></template
+        ><UIMyButton @click="handleShowcaseProjectAdd"
+          >ДОБАВИТЬ</UIMyButton
+        ></template
       >
     </UIModal>
 
@@ -79,6 +83,7 @@ import type {
   IGetAllProjectsResponse,
   IUpdateProjectByIdResponse,
   IUpdateProjectByIdRequest,
+  IProject,
 } from "~/types/api-types";
 
 useHead({
@@ -89,13 +94,20 @@ const toast = useToast();
 
 let isDragging: boolean = false;
 
-function toogleDragging() {
+function toggleDragging() {
   isDragging = !isDragging;
 }
 
-function removeListItem(id: number) {
-  showcasedProjects.value.splice(id, 1);
-  toast.info("Проект убран с витрины.");
+async function handleShowcaseProjectRemoval(projectId: number, index: number) {
+  $fetch<IUpdateProjectByIdResponse>(`/api/projects/${projectId}`, {
+    method: "PATCH",
+    body: {
+      data: { isOnShowcase: false },
+    } as IUpdateProjectByIdRequest,
+  }).then(() => {
+    showcasedProjects.value.splice(index, 1);
+    toast.info("Проект убран с витрины.");
+  });
 }
 
 const isModalActive = ref(false);
@@ -110,11 +122,11 @@ await callOnce(async () => {
   allProjects.value = await $fetch<IGetAllProjectsResponse>(`/api/projects`);
 });
 
-const showcasedProjects = ref(
+const showcasedProjects = ref<IProject[]>(
   allProjects.value.data.filter((project) => project.isOnShowcase)
 );
 
-const notShowcasedProjects = ref(
+const notShowcasedProjects = ref<IProject[]>(
   allProjects.value.data.filter((project) => !project.isOnShowcase)
 );
 
@@ -127,16 +139,21 @@ function hasReachedSelectionMaximum(): boolean {
   return false;
 }
 
-function updateProjects() {
-  checkedProjects.value.forEach((id) => {
-    console.log(`Updating id=${id}`);
-    $fetch<IUpdateProjectByIdResponse>(`/api/projects/${id}`, {
+function handleShowcaseProjectAdd() {
+  checkedProjects.value.forEach(async (id) => {
+    await $fetch<IUpdateProjectByIdResponse>(`/api/projects/${id}`, {
       method: "PATCH",
       body: {
         data: { isOnShowcase: true },
       } as IUpdateProjectByIdRequest,
     });
+    const projectToAdd = allProjects.value.data.find(
+      (project) => project.id === id
+    )!;
+    showcasedProjects.value.push(projectToAdd);
   });
+  toggleModal();
+  toast.info("Проекты добавлены на витрину.");
 }
 </script>
 

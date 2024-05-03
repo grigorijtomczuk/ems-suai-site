@@ -2,7 +2,7 @@
   <h1>Наши проекты</h1>
   <ProjectShowcaseProjectCard
     class="proj_card"
-    v-for="(project, index) in projects.data"
+    v-for="(project, index) in showcasedProjects"
     :id="project.id"
     :key="index"
     :title="project.title"
@@ -16,14 +16,21 @@
 </template>
 
 <script setup lang="ts">
-import type { IGetAllProjectsResponse } from "~/types/api-types";
+import type { IGetAllProjectsResponse, IProject } from "~/types/api-types";
 import CameraImage from "~/assets/images/project-showcase/camera.png";
 import CircuitImage from "~/assets/images/project-showcase/circuit.png";
 import ServerImage from "~/assets/images/project-showcase/server.png";
 
-const projects = await useFetch<IGetAllProjectsResponse>(
-  "/api/projects?page=1&limit=3"
-).then((projects) => projects.data.value!);
+const allProjects = useState<IGetAllProjectsResponse>();
+
+await callOnce(async () => {
+  allProjects.value = await $fetch<IGetAllProjectsResponse>(`/api/projects`);
+});
+
+// FIXME: getProjectsShowcase API call
+const showcasedProjects = ref<IProject[]>(
+  allProjects.value.data.filter((project) => project.isOnShowcase)
+);
 
 // FIXME: Use Project main image
 const images = [CameraImage, CircuitImage, ServerImage];

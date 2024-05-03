@@ -139,21 +139,27 @@ function hasReachedSelectionMaximum(): boolean {
   return false;
 }
 
-function handleShowcaseProjectAdd() {
+async function handleShowcaseProjectAdd() {
+  const promises: Promise<IUpdateProjectByIdResponse>[] = [];
   checkedProjects.value.forEach(async (id) => {
-    await $fetch<IUpdateProjectByIdResponse>(`/api/projects/${id}`, {
-      method: "PATCH",
-      body: {
-        data: { isOnShowcase: true },
-      } as IUpdateProjectByIdRequest,
-    });
+    promises.push(
+      $fetch<IUpdateProjectByIdResponse>(`/api/projects/${id}`, {
+        method: "PATCH",
+        body: {
+          data: { isOnShowcase: true },
+        } as IUpdateProjectByIdRequest,
+      })
+    );
     const projectToAdd = allProjects.value.data.find(
       (project) => project.id === id
     )!;
     showcasedProjects.value.push(projectToAdd);
   });
+  // FIXME: showcase.vue:146 PATCH http://localhost:3000/api/projects/3 500 (Internal Server Error)
+  Promise.all(promises)
+    .then(() => toast.info("Проекты добавлены на витрину."))
+    .catch((error) => toast.error("Что-то пошло не так..."));
   toggleModal();
-  toast.info("Проекты добавлены на витрину.");
 }
 </script>
 

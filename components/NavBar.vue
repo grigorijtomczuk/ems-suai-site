@@ -21,10 +21,10 @@
         >
       </div>
     </div>
-    <div class="logo" @click="toMain">
+    <NuxtLink class="logo" to="/">
       <SvgoLogo class="logo_img" />
       <p class="logo_text">ЛВВС<br />4 ИНСТИТУТА</p>
-    </div>
+    </NuxtLink>
     <div class="nav-buttons">
       <NuxtLink to="/">Главная</NuxtLink>
       <NuxtLink to="/news">Новости</NuxtLink>
@@ -75,16 +75,6 @@ const switchTheme = () => {
 };
 
 const mobileMenuShown = ref(false);
-</script>
-
-<script lang="ts">
-export default {
-  methods: {
-    toMain() {
-      navigateTo("/");
-    },
-  },
-};
 </script>
 
 <style scoped lang="scss">
@@ -208,11 +198,10 @@ export default {
 .logo {
   display: flex;
   margin-left: 15%;
+  color: $color-primary;
+  text-decoration: none;
   user-select: none;
-
-  :hover {
-    cursor: pointer;
-  }
+  cursor: pointer;
 
   &_img {
     padding: 5px;

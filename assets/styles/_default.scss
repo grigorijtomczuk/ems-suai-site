@@ -14,7 +14,8 @@ body {
 .input-field,
 .text-area {
   display: block;
-  border: none;
+  transition: $transition-normal;
+  border: 3px solid $color-background-mid;
   border-radius: 15px;
   background-color: $color-background-mid;
   padding-left: 20px;
@@ -23,6 +24,15 @@ body {
   color: $color-primary;
   font-size: 18px;
   font-family: inherit;
+
+  &:hover {
+    border-color: $color-secondary;
+  }
+
+  &:focus {
+    outline: 0;
+    border-color: $color-primary;
+  }
 }
 
 .text-area {

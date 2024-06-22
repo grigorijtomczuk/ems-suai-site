@@ -66,12 +66,9 @@ export default {
 <style scoped lang="scss">
 .footer {
   margin-top: auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
   border-top: 1px solid $color-secondary;
   width: 100%;
-  height: 216px;
+  padding: 24px 0;
   background-color: $color-foreground;
 
   &_content {

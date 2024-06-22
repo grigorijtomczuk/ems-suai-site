@@ -114,6 +114,7 @@ export default {
 .nav-buttons {
   grid-area: 1 / 2;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
 
@@ -125,10 +126,6 @@ export default {
     padding: 8px 10px;
     text-decoration: none;
     color: $color-primary;
-    // max-width: 175px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
     user-select: none;
 
     &:hover {
@@ -142,7 +139,6 @@ export default {
   grid-area: 2 / 2;
   display: grid;
   grid-template: 1fr 1fr / 1fr 1fr;
-  width: 70%;
   margin-top: 16px;
   line-height: 1.2;
 

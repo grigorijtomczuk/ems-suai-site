@@ -49,6 +49,7 @@ body {
 }
 
 .link-oneline {
+  display: inline-block;
   position: relative;
   transition: $transition-normal;
   color: $color-primary;

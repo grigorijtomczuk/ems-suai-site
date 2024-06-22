@@ -19,7 +19,7 @@ import PlayerVideo from "~/assets/video/video.mp4";
 <style lang="scss">
 .video-js-container {
   margin-bottom: 60px;
-  border-radius: 5vw;
+  border-radius: 24px;
   overflow: hidden;
   border: 4px solid $color-secondary;
   box-shadow: $shadow-intense;

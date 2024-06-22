@@ -165,7 +165,7 @@ const mobileMenuShown = ref(false);
 .nav-buttons {
   background-color: $color-foreground;
   margin-top: 18px;
-  margin-right: 15%;
+  margin-right: max(calc((100% - 1420px) / 2), 5%);
   height: 45px;
   border-radius: 30px;
   padding: 0 20px;
@@ -197,7 +197,7 @@ const mobileMenuShown = ref(false);
 
 .logo {
   display: flex;
-  margin-left: 15%;
+  margin-left: max(calc((100% - 1420px) / 2), 5%);
   color: $color-primary;
   text-decoration: none;
   user-select: none;

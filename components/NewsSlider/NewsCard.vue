@@ -46,10 +46,9 @@ img {
 
 .img-text {
   z-index: 1;
-
   position: absolute;
   top: 50%;
-  left: 15%;
+  left: max(calc((100% - 1420px) / 2), 5%);
   transform: translateY(-50%);
   display: flex;
   flex-direction: column;

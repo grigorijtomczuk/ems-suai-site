@@ -73,7 +73,8 @@ export default {
 
   &_content {
     margin: 0 auto;
-    width: 70%;
+    width: 90%;
+    max-width: 1420px;
     display: grid;
     grid-template: auto / 1fr 3fr;
     align-items: center;
@@ -139,7 +140,9 @@ export default {
   grid-area: 2 / 2;
   display: grid;
   grid-template: 1fr 1fr / 1fr 1fr;
+  gap: 4px;
   margin-top: 16px;
+  width: 70%;
   line-height: 1.2;
 
   &_item {

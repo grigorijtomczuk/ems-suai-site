@@ -41,6 +41,11 @@ body {
   max-width: 70%;
   height: 300px;
   min-height: 300px;
+  resize: none;
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
 }
 
 .input-field::placeholder,

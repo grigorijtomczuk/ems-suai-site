@@ -74,18 +74,21 @@ function toggleModal() {
 <style scoped lang="scss">
 .tile_container {
   position: relative;
-  width: 340px;
-  height: 340px;
+  flex-grow: 1;
+  min-width: 340px;
+  aspect-ratio: 1;
+
+  @media (max-width: $media-mobile-breakpoint) {
+    flex-basis: 100%;
+  }
 }
 
 .tile {
-  flex: 0 0 calc(25% - 20px);
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
   gap: 8px;
-  width: 340px;
-  height: 340px;
+  height: 100%;
   background: linear-gradient($color-background-mid, $color-foreground);
   border-radius: 50px;
   padding: 32px;
@@ -131,10 +134,6 @@ function toggleModal() {
         stroke: $color-accent;
       }
     }
-  }
-
-  @media (max-width: $media-mobile-breakpoint) {
-    flex: 0 0 100%;
   }
 }
 

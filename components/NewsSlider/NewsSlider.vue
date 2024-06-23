@@ -104,7 +104,7 @@ function changeSlide(slideIndex: number) {
 .dots {
   position: absolute;
   top: 50%;
-  right: 10px;
+  right: 15px;
   transform: translateY(-50%);
   display: flex;
   gap: 5px;

@@ -32,15 +32,19 @@ button {
   user-select: none;
   transition: $transition-normal;
 
-  &:hover {
-    border-color: $color-accent;
-    color: $color-accent;
-  }
-
   &.disabled {
     border-color: $color-secondary;
     color: $color-secondary;
     cursor: not-allowed;
+  }
+
+  &:not(.disabled):hover {
+    border-color: $color-accent;
+    color: $color-accent;
+  }
+
+  &:not(.disabled):active {
+    transform: translateY(6px);
   }
 
   @media (max-width: $media-mobile-breakpoint) {

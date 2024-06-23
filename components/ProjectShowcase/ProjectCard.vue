@@ -25,19 +25,24 @@ defineProps<{
 
 <style scoped lang="scss">
 .project_card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: baseline;
   justify-content: space-between;
-
-  background-color: $color-background-mid;
-  box-shadow: $shadow-intense;
-
+  min-height: 370px;
   border: 4px solid $color-secondary;
   border-radius: 40px;
-  min-height: 370px;
-  position: relative;
   padding: 30px 36px;
+  background-color: $color-background-mid;
+  box-shadow: $shadow-intense;
+  transition: $transition-normal;
+
+  &:has(.btn:hover) {
+    transform: translateY(-8px);
+    border-color: $color-accent;
+    box-shadow: $shadow-normal;
+  }
 }
 
 .btn {
@@ -62,9 +67,10 @@ defineProps<{
   }
 
   p {
+    padding-right: 350px;
     font-size: 24px;
     line-height: 30px;
-    padding-right: 350px;
+    color: $color-secondary;
 
     @media (max-width: $media-mobile-breakpoint) {
       font-size: 16px;

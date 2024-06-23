@@ -112,18 +112,22 @@ function changeSlide(slideIndex: number) {
 }
 
 .dot {
-  height: 15px;
   width: 15px;
-  margin: 0 2px;
+  height: 15px;
   background-color: $color-news-dots;
   border-radius: 4px;
   transition: background-color 0.6s ease;
   opacity: 80%;
   cursor: pointer;
+  transition: $transition-normal;
+
+  &:hover {
+    background-color: $color-accent;
+  }
 }
 
 .active {
-  background-color: $color-news-button;
+  background-color: $color-news-button !important;
   opacity: 100%;
 }
 

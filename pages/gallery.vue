@@ -74,7 +74,7 @@ watch(pageNumber, async (newValue, oldValue) => {
   height: 350px;
   border-radius: 25px;
   background-color: $color-background-mid;
-  cursor: pointer;
+  cursor: zoom-in;
   user-select: none;
   transition: $transition-normal;
 

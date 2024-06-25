@@ -100,8 +100,14 @@ function toggleModal() {
   cursor: pointer;
   user-select: none;
   transition: $transition-normal;
+
   &:hover {
     filter: brightness(90%);
+  }
+
+  &:active {
+    transform: scale(0.95);
+    filter: brightness(85%);
   }
 
   &_buttons {

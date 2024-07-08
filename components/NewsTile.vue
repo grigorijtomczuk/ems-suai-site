@@ -81,6 +81,7 @@ function toggleModal() {
   position: relative;
   flex-grow: 1;
   min-width: 340px;
+  min-height: 340px;
   aspect-ratio: 1;
 
   @media (max-width: $media-mobile-breakpoint) {

@@ -1,5 +1,8 @@
 <template>
-  <button :class="{ disabled }" @click="!disabled ? $emit('click') : null">
+  <button
+    :class="{ disabled: disabled, opaque: opaque }"
+    @click="!disabled ? $emit('click') : null"
+  >
     <slot></slot>
   </button>
 </template>
@@ -7,6 +10,7 @@
 <script setup lang="ts">
 defineProps<{
   disabled?: boolean;
+  opaque?: boolean;
 }>();
 defineEmits(["click"]);
 </script>
@@ -45,6 +49,10 @@ button {
 
   &:not(.disabled):active {
     transform: translateY(6px);
+  }
+
+  &.opaque {
+    background-color: $color-background-mid;
   }
 
   @media (max-width: $media-mobile-breakpoint) {

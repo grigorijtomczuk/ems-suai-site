@@ -24,7 +24,7 @@
       required
       placeholder="Сообщение"
     />
-    <UIMyButton class="btn">ОТПРАВИТЬ</UIMyButton>
+    <UIMyButton class="btn" opaque>ОТПРАВИТЬ</UIMyButton>
   </form>
 </template>
 

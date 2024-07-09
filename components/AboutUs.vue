@@ -48,12 +48,15 @@
       </div>
     </div>
 
-    <img
-      class="background"
-      src="@/assets/images/background.png"
-      draggable="false"
-      alt=""
-    />
+    <div class="background">
+      <div class="background_gradient" />
+      <img
+        class="background_image"
+        src="@/assets/images/background.png"
+        draggable="false"
+        alt=""
+      />
+    </div>
   </div>
 </template>
 
@@ -148,18 +151,29 @@
 
 .background {
   position: absolute;
-  // FIXME: Выровнять background без отрицательного позиционирования
   right: -21%;
   top: 0;
-  z-index: -1;
-  user-select: none;
 
-  .light-mode & {
-    filter: brightness(0.66) invert(1);
+  &_gradient {
+    position: absolute;
+    left: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, transparent, $color-background);
   }
 
-  @media (max-width: $media-mobile-breakpoint) {
-    display: none;
+  &_image {
+    position: relative;
+    z-index: -2;
+    user-select: none;
+    .light-mode & {
+      filter: brightness(0.66) invert(1);
+    }
+
+    @media (max-width: $media-mobile-breakpoint) {
+      display: none;
+    }
   }
 }
 </style>

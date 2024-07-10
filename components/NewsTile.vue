@@ -17,7 +17,7 @@
     <template v-slot:header>Внимание!</template>
     <template v-slot:body>Это действие безвозвратно удалит новость.</template>
     <template v-slot:footer>
-      <UIMyButton opaque @click="deleteNews">УДАЛИТЬ</UIMyButton>
+      <UIMyButton @click="deleteNews">УДАЛИТЬ</UIMyButton>
     </template>
   </UIModal>
 </template>

@@ -2,7 +2,10 @@
   <div class="slide">
     <div class="img-text">
       <p class="text">{{ label }}</p>
-      <UIMyButton class="more-btn" @click="navigateTo(`/news/${id}`)"
+      <UIMyButton
+        class="more-btn"
+        transparent
+        @click="navigateTo(`/news/${id}`)"
         >ПОДРОБНЕЕ</UIMyButton
       >
     </div>

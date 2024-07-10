@@ -20,12 +20,9 @@
           <span class="project_item_name">{{ element.title }}</span>
           <div class="project_item_image"></div>
           <div class="buttons">
-            <UIMyButton class="button" opaque @click=""
-              >ИЗМЕНИТЬ ФОТО</UIMyButton
-            >
+            <UIMyButton class="button" @click="">ИЗМЕНИТЬ ФОТО</UIMyButton>
             <UIMyButton
               class="button"
-              opaque
               @click="handleShowcaseProjectRemoval(element.id, index)"
               >УДАЛИТЬ</UIMyButton
             >
@@ -64,15 +61,12 @@
         </ul>
       </template>
       <template v-slot:footer>
-        <UIMyButton opaque @click="handleShowcaseProjectAdd">
-          ДОБАВИТЬ
-        </UIMyButton>
+        <UIMyButton @click="handleShowcaseProjectAdd"> ДОБАВИТЬ </UIMyButton>
       </template>
     </UIModal>
 
     <UIMyButton
       class="button"
-      opaque
       :disabled="showcasedProjects.length >= 3"
       @click="toggleModal"
       >ДОБАВИТЬ</UIMyButton

@@ -16,7 +16,7 @@
     <template v-slot:header>Внимание!</template>
     <template v-slot:body>Это действие безвозвратно удалит проект.</template>
     <template v-slot:footer>
-      <UIMyButton opaque @click="deleteProject">УДАЛИТЬ</UIMyButton>
+      <UIMyButton @click="deleteProject">УДАЛИТЬ</UIMyButton>
     </template>
   </UIModal>
 </template>

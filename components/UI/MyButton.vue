@@ -1,6 +1,6 @@
 <template>
   <button
-    :class="{ disabled: disabled, opaque: opaque }"
+    :class="{ disabled: disabled, transparent: transparent }"
     @click="!disabled ? $emit('click') : null"
   >
     <slot></slot>
@@ -10,7 +10,7 @@
 <script setup lang="ts">
 defineProps<{
   disabled?: boolean;
-  opaque?: boolean;
+  transparent?: boolean;
 }>();
 defineEmits(["click"]);
 </script>
@@ -18,7 +18,7 @@ defineEmits(["click"]);
 <style scoped lang="scss">
 button {
   padding: 10px 30px;
-  background-color: transparent;
+  background-color: $color-background-mid;
   border-radius: 25px;
   border-width: 3px;
   font-size: 1.1em;
@@ -51,8 +51,8 @@ button {
     transform: translateY(6px);
   }
 
-  &.opaque {
-    background-color: $color-background-mid;
+  &.transparent {
+    background-color: transparent;
   }
 
   @media (max-width: $media-mobile-breakpoint) {

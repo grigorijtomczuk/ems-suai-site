@@ -4,26 +4,23 @@
 
     <div class="setting">
       <h2 class="setting_name">Новости</h2>
-      <UIMyButton class="button" opaque @click="navigateTo('/admin/news/new')"
+      <UIMyButton class="button" @click="navigateTo('/admin/news/new')"
         >ДОБАВИТЬ</UIMyButton
       >
-      <UIMyButton class="button" opaque @click="navigateTo('/admin/news')"
+      <UIMyButton class="button" @click="navigateTo('/admin/news')"
         >ИЗМЕНИТЬ</UIMyButton
       >
     </div>
 
     <div class="setting">
       <h2 class="setting_name">Проекты</h2>
-      <UIMyButton
-        class="button"
-        opaque
-        @click="navigateTo('/admin/projects/new')"
+      <UIMyButton class="button" @click="navigateTo('/admin/projects/new')"
         >ДОБАВИТЬ</UIMyButton
       >
-      <UIMyButton class="button" opaque @click="navigateTo('/admin/projects')"
+      <UIMyButton class="button" @click="navigateTo('/admin/projects')"
         >ИЗМЕНИТЬ</UIMyButton
       >
-      <UIMyButton class="button" opaque @click="navigateTo('/admin/showcase')"
+      <UIMyButton class="button" @click="navigateTo('/admin/showcase')"
         >ВИТРИНА</UIMyButton
       >
     </div>

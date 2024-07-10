@@ -33,7 +33,9 @@
       </ClientOnly>
     </div>
 
-    <UIMyButton class="btn" @click="console.log(text)">СОХРАНИТЬ</UIMyButton>
+    <UIMyButton class="btn" opaque @click="console.log(text)"
+      >СОХРАНИТЬ</UIMyButton
+    >
   </div>
 </template>
 

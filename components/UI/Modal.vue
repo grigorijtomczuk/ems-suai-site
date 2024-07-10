@@ -10,7 +10,7 @@
         </section>
         <footer class="modal_footer">
           <slot name="footer"></slot>
-          <UIMyButton class="modal_button" @click="closeModal">
+          <UIMyButton class="modal_button" opaque @click="closeModal">
             ЗАКРЫТЬ
           </UIMyButton>
         </footer>

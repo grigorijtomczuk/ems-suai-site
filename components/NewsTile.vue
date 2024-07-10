@@ -12,15 +12,14 @@
       <div class="title">{{ title }}</div>
       <div class="date">{{ date }}</div>
     </div>
-
-    <UIModal v-model="isModalActive" @close="toggleModal">
-      <template v-slot:header>Внимание!</template>
-      <template v-slot:body>Это действие безвозвратно удалит новость.</template>
-      <template v-slot:footer>
-        <UIMyButton @click="deleteNews">УДАЛИТЬ</UIMyButton>
-      </template>
-    </UIModal>
   </div>
+  <UIModal v-model="isModalActive" @close="toggleModal">
+    <template v-slot:header>Внимание!</template>
+    <template v-slot:body>Это действие безвозвратно удалит новость.</template>
+    <template v-slot:footer>
+      <UIMyButton opaque @click="deleteNews">УДАЛИТЬ</UIMyButton>
+    </template>
+  </UIModal>
 </template>
 
 <script setup lang="ts">
@@ -83,6 +82,16 @@ function toggleModal() {
   min-width: 340px;
   min-height: 340px;
   aspect-ratio: 1;
+  transition: $transition-normal;
+
+  &:hover {
+    filter: brightness(90%);
+  }
+
+  &:active {
+    transform: scale(0.95);
+    filter: brightness(85%);
+  }
 
   @media (max-width: $media-mobile-breakpoint) {
     flex-basis: 100%;
@@ -100,16 +109,6 @@ function toggleModal() {
   padding: 32px;
   cursor: pointer;
   user-select: none;
-  transition: $transition-normal;
-
-  &:hover {
-    filter: brightness(90%);
-  }
-
-  &:active {
-    transform: scale(0.95);
-    filter: brightness(85%);
-  }
 
   &_buttons {
     position: absolute;

@@ -69,16 +69,8 @@ h1 {
 }
 
 .input-field {
-  display: block;
   width: 100%;
   height: 60px;
-  border: none;
-  border-radius: 15px;
-  background-color: $color-background-mid;
-  color: $color-primary;
-  font-family: inherit;
-  padding-left: 20px;
-  font-size: 1.1em;
   margin-bottom: 30px;
 }
 

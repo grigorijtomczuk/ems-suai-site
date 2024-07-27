@@ -82,7 +82,9 @@ function removeListItem(index: number) {
 }
 
 .page-control {
-  width: fit-content;
+  position: sticky;
+  bottom: 48px;
   margin: 60px auto;
+  width: fit-content;
 }
 </style>
